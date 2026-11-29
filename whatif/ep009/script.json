@@ -1,0 +1,139 @@
+[
+{
+"who": "N",
+"mode": "vo",
+"scene": "hook_sun",
+"dev": "[excited] صبح کے سات بجے… اور باہر گھپ اندھیرا! سورج نکلا ہی نہیں!",
+"rom": "Subah ke 7 baje… aur bahar ghup andhera! Suraj nikla hi nahi!",
+"sfx": [
+"hum"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "title",
+"dev": "[curious] سوچو… اگر تین دن سورج نہ نکلے… تو کیا ہوگا؟",
+"rom": "Socho… agar 3 din suraj na nikle… toh kya hoga?",
+"sfx": [
+"whoosh"
+],
+"pause": 0.4
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "bed_sun",
+"dev": "امی، اندھیرا ہے… مطلب ابھی رات ہے! سونے دو۔",
+"rom": "Ammi, andhera hai… matlab abhi raat hai! Sone do.",
+"stamp": "1 GHANTA BAAD"
+},
+{
+"who": "A",
+"voice": "W",
+"mode": "talk",
+"scene": "bed_sun",
+"dev": "[angry] رات ہو یا دن… اٹھو، کالج جاؤ!",
+"rom": "Raat ho ya din… utho, college jao!",
+"sfx": [
+"ring@0.2"
+]
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "bed_sun",
+"dev": "",
+"rom": "",
+"sfx": [
+"kick"
+],
+"dur": 0.9
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "street_sun",
+"dev": "[excited] سورج غائب؟ بلال کی ٹارچ لو… صرف پچاس روپے!",
+"rom": "Suraj gayab? Bilal ki torch lo… sirf 50 rupay!",
+"stamp": "1 DIN BAAD",
+"sfx": [
+"cash@1.8"
+]
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "cold_sun",
+"dev": "[curious] لیکن پھر… سردی بڑھنے لگی… مرغے بھی کنفیوز… صبح کب ہوگی؟",
+"rom": "Lekin phir… sardi badhne lagi… murghe bhi confuse… subah kab hogi?",
+"stamp": "2 DIN BAAD",
+"pause": 0.3
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "cold_sun",
+"dev": "تین رضائیاں… پھر بھی دانت بج رہے ہیں!",
+"rom": "Teen razaiyan… phir bhi daant baj rahe hain!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "cold_sun",
+"dev": "",
+"rom": "",
+"sfx": [
+"tick"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "twist_sun",
+"dev": "[excited] اور پھر… سورج واپس! پورا محلہ چھت پر… تالیاں!",
+"rom": "Aur phir… SURAJ WAPIS! Poora mohalla chhat pe… taaliyan!",
+"stamp": "3 DIN BAAD",
+"sfx": [
+"chime"
+],
+"pause": 0.4
+},
+{
+"who": "A",
+"voice": "W",
+"mode": "talk",
+"scene": "twist_sun",
+"dev": "[excited] شاباش! اب تین دن کے کپڑے دھونے ہیں… سب کے!",
+"rom": "Shabash! Ab 3 din ke kapde dhone hain… sab ke!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "twist_sun",
+"dev": "",
+"rom": "",
+"sfx": [
+"boom"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "truth_sun",
+"dev": "[curious] ویسے، ناسا کے نام سے تین دن اندھیرے کی خبر… پرانی افواہ ہے!",
+"rom": "Waise, NASA ke naam se 3 din andhere ki khabar… purani afwah hai!",
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "end_sun",
+"dev": "[curious] اب آپ بتاؤ… تین دن بنا سورج… آپ سب سے پہلے کیا کرو گے؟ کمنٹ کرو… اور فالو کرو!",
+"rom": "Ab aap batao… 3 din bina suraj… aap sabse pehle kya karoge? Comment karo… aur follow karo!",
+"final": true
+}
+]

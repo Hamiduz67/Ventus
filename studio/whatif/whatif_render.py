@@ -1371,6 +1371,176 @@ def sc_end_bij(img, t, lt):
     img.alpha_composite(bg_room("night")); candle(img, 860, 1180, t); dark(img, 30)
     draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
 
+# ======================= EPISODE 9: Suraj Gayab (the "NASA: 3 days of darkness" message = an old recurring hoax; NASA never said it)
+def window9(img, t, sky=(8, 10, 30), sun=0.0):
+    d = ImageDraw.Draw(img); wx = 640
+    d.rectangle([wx, 330, wx + 330, 700], fill=mixc(sky, (150, 210, 250), sun), outline=INK, width=10)
+    if sun < 0.5:
+        rs = np.random.default_rng(9)
+        for j in range(14):
+            x, y, r = rs.uniform(wx + 15, wx + 315), rs.uniform(345, 690), rs.uniform(2, 4)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=mixc((60, 70, 110), (230, 230, 255), 0.5 + 0.5 * math.sin(t * 3 + j)))
+    else:
+        d.ellipse([wx + 200, 360, wx + 300, 460], fill=(255, 220, 80), outline=(255, 170, 40), width=6)
+    for k in range(1, 6): d.line([(wx + k * 55, 330), (wx + k * 55, 700)], fill=(60, 60, 70), width=5)
+    d.line([(wx, 515), (wx + 330, 515)], fill=(60, 60, 70), width=5)
+def nomoon_street(img):
+    img.alpha_composite(bg_street("night"))
+    d = ImageDraw.Draw(img); d.ellipse([770, 190, 890, 310], fill=mixc((10, 14, 35), (45, 45, 85), 0.25))
+def sun_disc(img, cx, cy, r, t, a=1.0):
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.ellipse([cx - r * 2.2, cy - r * 2.2, cx + r * 2.2, cy + r * 2.2], fill=(255, 210, 90, int(110 * a)))
+    img.alpha_composite(g.filter(ImageFilter.GaussianBlur(60)))
+    d = ImageDraw.Draw(img)
+    for k in range(12):
+        an = k / 12 * 2 * math.pi + t * 0.6
+        d.line([(cx + math.cos(an) * r * 1.15, cy + math.sin(an) * r * 1.15), (cx + math.cos(an) * r * 1.55, cy + math.sin(an) * r * 1.55)], fill=(255, 200, 50), width=16)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 215, 70), outline=(240, 150, 30), width=8)
+def razai(img, x, y, n=3, t=0.0):
+    d = ImageDraw.Draw(img); cols = [(200, 60, 80), (60, 140, 90), (230, 170, 50)]
+    for j in range(n):
+        w = 400 - j * 40; yy = y - j * 70 + math.sin(t * 30 + j) * 3
+        d.rounded_rectangle([x - w / 2, yy, x + w / 2, yy + 300], radius=60, fill=cols[j % 3], outline=INK, width=7)
+        for k in range(3): d.line([(x - w / 2 + 40, yy + 60 + k * 80), (x + w / 2 - 40, yy + 60 + k * 80)], fill=mixc(cols[j % 3], (255, 255, 255), 0.3), width=5)
+def laundry(img, x, y, k):
+    d = ImageDraw.Draw(img); rs = np.random.default_rng(4)
+    n = int(26 * min(1, k))
+    for j in range(n):
+        cx, cy = x + rs.uniform(-230, 230) * (1 - j / 40), y - j * 16 + rs.uniform(-20, 20)
+        col = tuple(int(c) for c in rs.choice([(230, 80, 90), (80, 150, 230), (250, 210, 70), (120, 200, 120), (240, 240, 240), (170, 110, 200)]))
+        d.rounded_rectangle([cx - 90, cy - 30, cx + 90, cy + 30], radius=24, fill=col, outline=INK, width=5)
+@lru_cache(None)
+def hoax9():
+    im = Image.new("RGBA", (800, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 799, 599], radius=32, fill=(252, 250, 245), outline=INK, width=8)
+    d.rounded_rectangle([0, 0, 799, 120], radius=32, fill=INK); d.rectangle([0, 80, 799, 120], fill=INK)
+    d.text((400, 62), "VIRAL MESSAGE • FORWARDED", font=fnt("Anton-Regular.ttf", 56), fill=WHITE, anchor="mm")
+    d.text((400, 210), "3 DIN TAK", font=fnt("Anton-Regular.ttf", 90), fill=INK, anchor="mm")
+    d.text((400, 310), "ANDHERA!", font=fnt("Anton-Regular.ttf", 90), fill=INK, anchor="mm")
+    d.line([(100, 150), (700, 350)], fill=(230, 60, 70, 200), width=9); d.line([(100, 350), (700, 150)], fill=(230, 60, 70, 200), width=9)
+    d.text((400, 440), "ASAL MEIN:", font=fnt("Poppins-Black.ttf", 44), fill=(120, 120, 130), anchor="mm")
+    d.text((400, 520), "PURANI AFWAH", font=fnt("Poppins-Black.ttf", 56), fill=GRN, anchor="mm")
+    return im
+
+def sc_hook_sun(img, t, lt):
+    (v0,) = L("hook_sun")
+    img.alpha_composite(bg_room("day")); window9(img, t); clock(img, 220, 700, 7.0)
+    dark(img, 130)
+    draw_char(img, "H", 420, 1010, t, "shock", 0.95, arms=(-150, 150))
+    paste_c(img, pill("SUBAH 7:00", 50, WHITE, RED), 220, 860, eob((t - 0.2) / 0.25))
+    shake(img, t, 0.0, 18, 0.5)
+    at = word_t(v0, "ghup", v0["start"] + 1.6)
+    if t > at - 0.1: paste_c(img, pill("GHUP ANDHERA!", 50, YEL, INK), 805, 760, eob((t - at + 0.1) / 0.25), rot=4)
+    st = word_t(v0, "suraj", v0["end"] - 1.2)
+    if t > st - 0.1:
+        stamp(img, "SURAJ NAHI NIKLA!", W / 2, 260, t - st + 0.1, RED, -6, 100)
+        paste_c(img, emoji("🌑", 130), 805, 515, eob((t - st) / 0.25), rot=10 * math.sin(t * 4))
+
+def sc_bed_sun(img, t, lt):
+    vh, va, b = L("bed_sun")
+    img.alpha_composite(bg_room("night")); window9(img, t); dark(img, 60)
+    charpai(img); clock(img, 220, 700, 8.0)
+    paste_c(img, pill("SUBAH 8 BAJE… RAAT?!", 46, WHITE, INK), W / 2, 250, eob((t - vh["start"]) / 0.3), rot=-2)
+    if t < b["start"]:
+        draw_char(img, "H", 330, 1000, t, "sleep" if t > vh["end"] else "n", 0.85, arms=(-20, 20))
+        razai(img, 330, 1110, 1)
+        if t > vh["end"] - 0.2: zzz(img, 420, 760, t)
+        if t >= va["start"]:
+            k = t - va["start"]
+            draw_char(img, "A", 1180 - 380 * eo(k / 0.4), 1000, t, "det", 0.9, arms=(-150, 20))
+            ct = word_t(va, "college", va["end"] - 0.8)
+            if t > ct - 0.1: stamp(img, "COLLEGE JAO!", W / 2, 420, t - ct + 0.1, RED, -5, 110)
+    else:
+        q = t - b["start"]
+        draw_char(img, "H", 330, 1000 - 120 * eob(q / 0.25), t, "shock", 0.85, arms=(-150, 150))
+        draw_char(img, "A", 800, 1000, t, "det", 0.9, arms=(-150, 20))
+        shake(img, t, b["start"], 22, 0.45)
+        stamp(img, "AMMI KA ALARM!", W / 2, 420, q, RED, -5, 110)
+        paste_c(img, emoji("😂", 110), 560, 620, eob((q - 0.1) / 0.25))
+
+def sc_street_sun(img, t, lt):
+    (vl,) = L("street_sun"); k = t - vl["start"]
+    nomoon_street(img); dark(img, 40)
+    torch_beam(img, 900, 760, 420, 420, 120)
+    draw_char(img, "L", 760, 1010, t, "happy", 0.88, arms=(-20, -140))
+    paste_c(img, emoji("🔦", 110), 930, 770, 1.0, rot=-150)
+    draw_char(img, "H", 260, 1030, t, "shock", 0.8, arms=(-20, 20))
+    paste_c(img, pill("BILAL TORCH CENTER", 46, YEL), 540, 250, eob((k - 0.2) / 0.3), rot=-3)
+    rt = word_t(vl, "50", vl["end"] - 1.0)
+    if t > rt - 0.1:
+        stamp(img, "SIRF Rs 50!", 540, 420, t - rt + 0.1, GRN, -6, 110)
+        paste_c(img, emoji("🤑", 110), 980, 560, eob((t - rt) / 0.25))
+
+def sc_cold_sun(img, t, lt):
+    vn, vh, b = L("cold_sun")
+    img.alpha_composite(bg_room("night")); window9(img, t, sky=(5, 8, 28)); dark(img, 70)
+    d = ImageDraw.Draw(img)
+    rs = np.random.default_rng(2)
+    for j in range(18):
+        x = rs.uniform(0, W); y = (rs.uniform(0, H) + t * 120 * rs.uniform(0.6, 1.4)) % 1300
+        d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(220, 235, 255))
+    if t < vh["start"]:
+        k = t - vn["start"]
+        draw_char(img, "H", 330, 1010, t, "sad", 0.85, arms=(-20, 20))
+        stt = word_t(vn, "sardi", vn["start"] + 0.9)
+        if t > stt - 0.1: paste_c(img, pill("THAND BADHTI GAYI ❄" if False else "THAND BADHTI GAYI", 46, WHITE, (60, 120, 220)), W / 2, 250, eob((t - stt + 0.1) / 0.3), rot=-2); paste_c(img, emoji("❄️", 100), 140, 420, eob((t - stt) / 0.25))
+        mt = word_t(vn, "murghe", vn["start"] + 2.4)
+        if t > mt - 0.1:
+            q = t - mt + 0.1
+            paste_c(img, emoji("🐓", 170), 800, 1050, eob(q / 0.3), rot=8 * math.sin(t * 6))
+            paste_c(img, emoji("❓", 90), 880, 880, eob((q - 0.2) / 0.25), rot=10 * math.sin(t * 4))
+            paste_c(img, pill("KUKDOO…? SUBAH KAB?", 42, YEL), 780, 760, eob((q - 0.3) / 0.25), rot=3)
+    else:
+        q = t - vh["start"]; chat = 6 * math.sin(t * 60)
+        draw_char(img, "H", 540 + chat, 940, t, "shock", 0.85, arms=(-20, 20))
+        razai(img, 540, 1140, 3, t)
+        rt = word_t(vh, "teen", vh["start"] + 0.3)
+        if t > rt - 0.1: stamp(img, "3 RAZAIYAN!", W / 2, 300, t - rt + 0.1, (60, 120, 220), -5, 110)
+        if t > b["start"]:
+            shake(img, t, b["start"], 14, 0.6)
+            paste_c(img, emoji("🥶", 120), 820, 560, eob((t - b["start"]) / 0.25))
+            paste_c(img, pill("KAT-KAT-KAT!", 46, WHITE, INK), 820, 720, eob((t - b["start"] - 0.1) / 0.25), rot=4)
+
+def sc_twist_sun(img, t, lt):
+    vn, va, b = L("twist_sun")
+    st = word_t(vn, "suraj", vn["start"] + 0.9)
+    up = eo((t - st + 0.1) / 1.2) if t > st - 0.1 else 0.0
+    img.alpha_composite(grad(mixc((10, 14, 45), (120, 190, 240), up), mixc((40, 40, 100), (255, 200, 140), up)))
+    if up < 1: sky_stars(img, t, int(40 * (1 - up)), 8, 1050)
+    sun_disc(img, 820, 1250 - 820 * up, 110, t, up)
+    roof_floor(img)
+    if t < va["start"]:
+        for who, x, sc_ in (("B", 160, 0.7), ("A", 370, 0.7), ("H", 600, 0.8), ("L", 860, 0.72)):
+            draw_char(img, who, x, 1080, t, "happy" if up > 0.3 else "n", sc_, arms=(-150, 150) if up > 0.3 else (-20, 20), laugh=up > 0.5)
+        if up > 0: stamp(img, "SURAJ WAPIS!", W / 2, 300, t - st + 0.1, (240, 150, 30), -5, 120); shake(img, t, st, 16, 0.35)
+        tt = word_t(vn, "taaliyan", vn["end"] - 0.6)
+        if t > tt - 0.1:
+            for j in range(5): paste_c(img, emoji("👏", 80), 160 + j * 190, 560 + 30 * math.sin(t * 6 + j), eob((t - tt - j * 0.05) / 0.2))
+    else:
+        q = t - va["start"]
+        laundry(img, 760, 1220, q / 2.0 + (0.6 if t > b["start"] else 0))
+        draw_char(img, "A", 250, 1040, t, "happy", 0.85, arms=(-150, 20))
+        draw_char(img, "H", 540, 1050, t, "shock" if t > b["start"] else "n", 0.85, arms=(-150, 150) if t > b["start"] else (-20, 20))
+        kt = word_t(va, "kapde", va["start"] + 2.0)
+        if t > kt - 0.1: stamp(img, "3 DIN KE KAPDE!", W / 2, 320, t - kt + 0.1, RED, -5, 110)
+        if t > b["start"]:
+            shake(img, t, b["start"], 22, 0.45)
+            paste_c(img, emoji("😭", 120), 540, 640, eob((t - b["start"]) / 0.25))
+            paste_c(img, emoji("🧺", 110), 900, 760, eob((t - b["start"] - 0.1) / 0.25))
+
+def sc_truth_sun(img, t, lt):
+    (v1,) = L("truth_sun"); k = t - v1["start"]
+    img.alpha_composite(grad((20, 20, 50), (70, 40, 110))); sky_stars(img, t, 40)
+    paste_c(img, hoax9(), W / 2, 740, 0.95 * eob(k / 0.3), rot=-2)
+    draw_char(img, "H", 230, 1190, t, "n", 0.7, arms=(-20, 20))
+    at = word_t(v1, "afwah", v1["end"] - 0.6)
+    if t > at - 0.1: stamp(img, "AFWAH!", 700, 330, t - at + 0.1, RED, -8, 130)
+    if k > 2.0: paste_c(img, pill("SIRF KAHANI HAI", 48, GRN, WHITE), 680, 1150, eob((k - 2.0) / 0.3), rot=3)
+
+def sc_end_sun(img, t, lt):
+    img.alpha_composite(bg_room("day")); window9(img, t, sun=1.0)
+    draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
+
 
 WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "shop_net": sc_shop_net, "city_net": sc_city_net,
          "roof_net": sc_roof_net, "back_net": sc_back_net,
@@ -1387,7 +1557,9 @@ WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "s
          "hook_end": sc_hook_end, "ammi_end": sc_ammi_end, "bilal_end": sc_bilal_end, "spend_end": sc_spend_end,
          "night_end": sc_night_end, "twist_end": sc_twist_end, "truth_end": sc_truth_end, "end_end": sc_end_end,
          "hook_bij": sc_hook_bij, "phone_bij": sc_phone_bij, "cycle_bij": sc_cycle_bij, "roof_bij": sc_roof_bij,
-         "twist_bij": sc_twist_bij, "truth_bij": sc_truth_bij, "end_bij": sc_end_bij}
+         "twist_bij": sc_twist_bij, "truth_bij": sc_truth_bij, "end_bij": sc_end_bij,
+         "hook_sun": sc_hook_sun, "bed_sun": sc_bed_sun, "street_sun": sc_street_sun, "cold_sun": sc_cold_sun,
+         "twist_sun": sc_twist_sun, "truth_sun": sc_truth_sun, "end_sun": sc_end_sun}
 SC.update(WI_SC)
 
 exec(compile(_MAIN + _main, HR, "exec"), globals())
