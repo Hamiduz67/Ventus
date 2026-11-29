@@ -977,6 +977,33 @@ if "cliff33" in SPN:
     f33 = LS_("cliff33"); add(sfx, buzz30(0.5), f33[0]["start"] + 0.1, 0.8); add(sfx, beep(1200, 0.08, 0.5), f33[0]["start"] + 0.7)
     for k in range(3): add(sfx, kick(), f33[1]["start"] + k * 0.5, 0.7)
 
+# ---- Day 34: video-call buzz, angry kick, Sadia chime, Bilal whoosh + laugh-kicks, morning chime, rival whoosh + sad trombone, crunch, till beeps, voice note
+if "hook34" in SPN:
+    h34 = LS_("hook34"); add(sfx, buzz30(0.5), h34[0]["start"] + 0.9, 0.7); add(sfx, kick(), h34[0]["end"] - 0.8, 0.8)
+if "call34" in SPN:
+    c34 = LS_("call34"); add(sfx, kick(), c34[0]["start"] + 0.05, 0.9); add(sfx, CHIME, c34[1]["start"] + 0.1, 0.35)
+    add(sfx, kick(), c34[2]["start"] + 1.2, 0.7); add(sfx, WHOOSH, c34[3]["start"] - 0.2, 0.6)
+    add(sfx, kick(), c34[4]["start"] + 1.6, 0.9); add(sfx, sad_trombone(), c34[4]["end"] - 1.0, 0.12)
+if "gate34" in SPN:
+    g34 = LS_("gate34"); add(sfx, CHIME, g34[0]["start"] + 0.2, 0.4); add(sfx, WHOOSH, g34[0]["start"] + 0.6, 0.4)
+    add(sfx, kick(), g34[1]["end"] - 0.6, 0.8)
+if "rival34" in SPN:
+    r34 = LS_("rival34"); add(sfx, WHOOSH, r34[0]["start"] + 0.3, 0.6); add(sfx, kick(), r34[0]["end"] - 0.8, 0.8)
+    add(sfx, kick(), r34[1]["start"] + 0.02, 1.0); add(sfx, sad_trombone(), r34[1]["start"] + 0.05, 0.18)
+    add(sfx, WHOOSH, r34[2]["start"] - 0.2, 0.5); add(sfx, kick(), r34[3]["start"] + 0.8, 0.7)
+if "combo34" in SPN:
+    m34 = LS_("combo34"); add(sfx, CHIME, m34[0]["start"] + 1.3, 0.5); add(sfx, kick(), m34[0]["end"] - 0.9, 0.9)
+    add(sfx, scrape(0.25), m34[1]["start"] + 0.5, 0.4)
+    for k in range(3): add(sfx, WHOOSH, m34[1]["end"] - 1.0 + k * 0.15, 0.35)
+if "win34" in SPN:
+    w34 = LS_("win34"); add(sfx, kick(), w34[0]["start"] + 1.3, 0.7)
+    for k in range(5): add(sfx, beep(900 + k * 120, 0.06, 0.35), w34[1]["start"] + 0.1 + k * 0.25)
+    add(sfx, kick(), w34[1]["end"] - 0.9, 0.8); add(sfx, CHIME, w34[1]["end"] - 0.8, 0.6)
+    add(sfx, CHIME, w34[2]["start"], 0.7); add(sfx, CHIME, w34[2]["start"] + 0.2, 0.5)
+if "cliff34" in SPN:
+    f34 = LS_("cliff34"); add(sfx, beep(1200, 0.08, 0.5), f34[0]["start"] + 0.5); add(sfx, beep(1500, 0.06, 0.4), f34[0]["start"] + 0.62)
+    for k in range(3): add(sfx, kick(), f34[1]["start"] + 0.8 + k * 0.5, 0.7)
+
 # ---- Cold-open hook sting (owner, 2026-11-19: ear-catching start so people don't skip): boom + crack + brass stab + whoosh at 0 s
 HOOK = _DAY >= 15 or "hook" in (json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {})
 if HOOK:

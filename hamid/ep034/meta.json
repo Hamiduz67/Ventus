@@ -1,0 +1,28 @@
+{
+ "day": 34,
+ "city": "Karachi",
+ "money": 1000,
+ "money_start": 400,
+ "title": "Chai Partner",
+ "diary_follow": false,
+ "hook": {
+  "text": "YEH LARKI KAUN?!",
+  "emoji": "📱",
+  "sub": "AMMI VIDEO CALL PE!"
+ },
+ "thumb": {
+  "t": 5.0,
+  "l1": "AMMI NE DEKH LIYA…",
+  "l2": "YEH LARKI KAUN?!",
+  "emoji": "📱",
+  "tag": "VIDEO CALL",
+  "mood": "shock"
+ },
+ "money_steps": [
+  [
+   16,
+   1000,
+   1.4
+  ]
+ ]
+}

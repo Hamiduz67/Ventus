@@ -1,0 +1,151 @@
+[
+{
+"who": "H",
+"mode": "vo",
+"scene": "hook34",
+"dev": "امی کی ویڈیو کال… ساتھ میں صادیہ!",
+"rom": "Ammi ki video call… saath mein Sadia!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "daycard",
+"dev": "دن چونتیس۔",
+"rom": "Din chauntees."
+},
+{
+"who": "A",
+"mode": "talk",
+"scene": "call34",
+"dev": "[angry] بولو! یہ لڑکی کون ہے؟",
+"rom": "Bolo! Yeh larki kaun hai?"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "call34",
+"dev": "[polite] آنٹی سلام! میں صادیہ، کلاس فیلو۔",
+"rom": "Aunty salaam! Main Sadia, class fellow."
+},
+{
+"who": "A",
+"mode": "talk",
+"scene": "call34",
+"dev": "[suspicious] کلاس فیلو؟ رات کو پمپ پر؟",
+"rom": "Class fellow? Raat ko pump par?"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "call34",
+"dev": "[excited] آنٹی، میں بھی ہوں!",
+"rom": "Aunty, main bhi hoon!"
+},
+{
+"who": "A",
+"mode": "talk",
+"scene": "call34",
+"dev": "[sighs] بلال بھی؟ پھر تو پکی گڑبڑ!",
+"rom": "Bilal bhi? Phir toh pakki gadbad!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "gate34",
+"dev": "اگلی صبح… چائے میں نئی پارٹنر!",
+"rom": "Agli subah… chai mein nayi partner!"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "gate34",
+"dev": "[cheerful] دکان سے رس لائی ہوں… ادھار!",
+"rom": "Dukaan se rusk laayi hoon… udhaar!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "rival34",
+"dev": "سامنے نیا ٹھیلا! چائے بیس روپے!",
+"rom": "Saamne naya thela! Chai bees rupay!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "rival34",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "rival34",
+"dev": "[shouting] ہماری چائے دس روپے!",
+"rom": "Hamari chai das rupay!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "rival34",
+"dev": "دس میں تو دودھ بھی نہیں آتا!",
+"rom": "Das mein toh doodh bhi nahi aata!"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "combo34",
+"dev": "[confident] سستی نہیں، بہتر! چائے رس چالیس روپے!",
+"rom": "Sasti nahi, behtar! Chai-rusk chaalees rupay!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "combo34",
+"dev": "رس ڈبویا… اور لائن لگ گئی!",
+"rom": "Rusk duboya… aur line lag gayi!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win34",
+"dev": "سامنے والا بھی… رس خریدنے آ گیا!",
+"rom": "Saamne wala bhi… rusk khareedne aa gaya!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win34",
+"dev": "آدھا حصہ صادیہ کا… جیب میں ایک ہزار!",
+"rom": "Aadha hissa Sadia ka… jeb mein ek hazaar!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win34",
+"dev": "آج بھی بچ گئے!",
+"rom": "Aaj bhi bach gaye!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff34",
+"dev": "رات کو امی کا وائس نوٹ…",
+"rom": "Raat ko Ammi ka voice note…"
+},
+{
+"who": "A",
+"mode": "talk",
+"scene": "cliff34",
+"dev": "[serious] ہم کل کراچی آ رہے ہیں… اس لڑکی سے ملنے!",
+"rom": "Hum kal Karachi aa rahe hain… us larki se milne!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff34",
+"outro": true,
+"dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!",
+"rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"
+}
+]
