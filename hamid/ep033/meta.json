@@ -1,0 +1,11 @@
+{
+ "day": 33,
+ "city": "Karachi",
+ "money": 400,
+ "money_start": 1200,
+ "title": "Petrol Ka Hisaab",
+ "diary_follow": false,
+ "hook": {"text": "PETROL KHATAM?!", "emoji": "⛽", "sub": "PEECHE SADIA!"},
+ "thumb": {"t": 12.0, "l1": "PEECHE SADIA…", "l2": "PETROL KHATAM?!", "emoji": "⛽", "tag": "2 KM", "mood": "shock"},
+ "money_steps": [[9, 1100, 1.4], [14, 400, 1.6]]
+}

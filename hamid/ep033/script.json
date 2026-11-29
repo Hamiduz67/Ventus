@@ -1,0 +1,23 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook33", "dev": "پٹرول ختم! اور پیچھے صادیہ بیٹھی ہے!", "rom": "Petrol khatam! Aur peeche Sadia baithi hai!"},
+{"who": "H", "mode": "vo", "scene": "daycard", "dev": "دن تینتیس۔ تین گھنٹے پہلے…", "rom": "Din taintees. Teen ghante pehle…"},
+{"who": "S", "mode": "talk", "scene": "class33", "dev": "[teasing] حامد! میرا پٹرول… آج ہی!", "rom": "Hamid! Mera petrol… aaj hi!"},
+{"who": "H", "mode": "vo", "scene": "class33", "dev": "میں نے کہا: چلو، گھر چھوڑ دیتا ہوں!", "rom": "Maine kaha: chalo, ghar chhod deta hoon!"},
+{"who": "H", "mode": "vo", "scene": "ride33", "dev": "راستے میں بائیک… پھٹ پھٹ… بند!", "rom": "Raaste mein bike… phat phat… band!"},
+{"who": "H", "mode": "beat", "scene": "ride33", "dev": "", "rom": "", "dur": 0.6},
+{"who": "S", "mode": "talk", "scene": "ride33", "dev": "[laughs] پٹرول چور… پھر سے؟!", "rom": "Petrol chor… phir se?!"},
+{"who": "H", "mode": "vo", "scene": "bilal33", "dev": "تبھی بلال آیا… بوتل لے کر!", "rom": "Tabhi Bilal aaya… bottle le kar!"},
+{"who": "L", "mode": "talk", "scene": "bilal33", "dev": "[excited] سستا پٹرول! صرف سو روپے!", "rom": "Sasta petrol! Sirf sau rupay!"},
+{"who": "H", "mode": "vo", "scene": "bilal33", "dev": "ڈالا… بائیک کھانسی… یہ تو پانی تھا!", "rom": "Daala… bike khaansi… yeh toh paani tha!"},
+{"who": "L", "mode": "talk", "scene": "bilal33", "dev": "[nervous] اوہ… امی کی پانی والی بوتل!", "rom": "Oh… Ammi ki paani wali bottle!"},
+{"who": "H", "mode": "vo", "scene": "push33", "dev": "پھر دو کلومیٹر… دھکا!", "rom": "Phir do kilometre… dhakka!"},
+{"who": "S", "mode": "talk", "scene": "push33", "dev": "[determined] ہٹو، میں بھی دھکا لگاؤں گی!", "rom": "Hato, main bhi dhakka lagaungi!"},
+{"who": "H", "mode": "vo", "scene": "push33", "dev": "پتہ چلا… وہ بھی دن میں کام کرتی ہے۔", "rom": "Pata chala… woh bhi din mein kaam karti hai."},
+{"who": "H", "mode": "vo", "scene": "pump33", "dev": "پمپ پر… چار سو، اور ایک لیٹر!", "rom": "Pump par… chaar sau, aur ek litre!"},
+{"who": "H", "mode": "vo", "scene": "pump33", "dev": "جیب میں چار سو… تیس ہزار اور دور!", "rom": "Jeb mein chaar sau… tees hazaar aur door!"},
+{"who": "S", "mode": "talk", "scene": "pump33", "dev": "[smiling] حساب برابر… کل سے چائے میں پارٹنر؟", "rom": "Hisaab barabar… kal se chai mein partner?"},
+{"who": "H", "mode": "vo", "scene": "pump33", "dev": "آج بھی بچ گئے!", "rom": "Aaj bhi bach gaye!"},
+{"who": "H", "mode": "vo", "scene": "cliff33", "dev": "تبھی امی کی ویڈیو کال…", "rom": "Tabhi Ammi ki video call…"},
+{"who": "A", "mode": "talk", "scene": "cliff33", "dev": "[shocked] حامد! یہ لڑکی کون ہے؟!", "rom": "Hamid! Yeh larki kaun hai?!"},
+{"who": "H", "mode": "vo", "scene": "cliff33", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]

@@ -948,6 +948,35 @@ if "cliff32" in SPN:
     f32 = LS_("cliff32"); add(sfx, WHOOSH, f32[0]["start"], 0.4)
     for k in range(3): add(sfx, kick(), f32[1]["start"] + k * 0.5, 0.6)
 
+# ---- Day 33: sputter (phat phat) + engine die, sad trombone, Bilal whoosh, water glug/cough, push scrape, pump ticks + chime, buzz call
+def sputter33(n=3):
+    out = np.zeros(int(1.2 * SR), np.float32)
+    for k in range(n):
+        seg = noise(0.12, 25) * 0.9; i0 = int((0.05 + k * 0.33) * SR); out[i0:i0 + len(seg)] += seg[:len(out) - i0]
+    return out
+if "hook33" in SPN:
+    h33 = LS_("hook33"); add(sfx, sputter33(2), h33[0]["start"] + 0.2, 0.6); add(sfx, kick(), h33[0]["end"] - 0.6, 0.8)
+if "class33" in SPN:
+    c33 = LS_("class33"); add(sfx, CHIME, c33[0]["start"] + 0.2, 0.3); add(sfx, kick(), c33[0]["end"] - 0.6, 0.7); add(sfx, WHOOSH, c33[1]["start"], 0.4)
+if "ride33" in SPN:
+    r33 = LS_("ride33"); add(sfx, engine(1.4), r33[0]["start"], 0.35); add(sfx, sputter33(3), r33[0]["start"] + 1.1, 0.7)
+    add(sfx, kick(), r33[1]["start"], 1.0); add(sfx, sad_trombone(), r33[1]["start"] + 0.05, 0.2)
+if "bilal33" in SPN:
+    b33 = LS_("bilal33"); add(sfx, WHOOSH, b33[0]["start"] + 0.2, 0.6); add(sfx, kick(), b33[1]["end"] - 0.6, 0.6)
+    add(sfx, sputter33(3), b33[2]["start"] + 1.1, 0.7); add(sfx, kick(), b33[2]["end"] - 0.7, 0.9)
+    add(sfx, sad_trombone(), b33[3]["end"] - 1.0, 0.15)
+if "push33" in SPN:
+    p33 = LS_("push33"); add(sfx, scrape(1.0), p33[0]["start"] + 0.4, 0.35); add(sfx, kick(), p33[1]["start"] + 0.9, 0.6)
+    add(sfx, CHIME, p33[2]["end"] - 1.0, 0.4)
+if "pump33" in SPN:
+    q33 = LS_("pump33")
+    for k in range(8): add(sfx, TICK, q33[0]["start"] + 0.3 + k * 0.22, 0.35)
+    add(sfx, CHIME, q33[0]["start"] + 2.2, 0.5); add(sfx, kick(), q33[1]["start"] + 0.1, 0.8); add(sfx, sad_trombone(), q33[1]["end"] - 1.0, 0.12)
+    add(sfx, CHIME, q33[3]["start"], 0.7); add(sfx, CHIME, q33[3]["start"] + 0.2, 0.5)
+if "cliff33" in SPN:
+    f33 = LS_("cliff33"); add(sfx, buzz30(0.5), f33[0]["start"] + 0.1, 0.8); add(sfx, beep(1200, 0.08, 0.5), f33[0]["start"] + 0.7)
+    for k in range(3): add(sfx, kick(), f33[1]["start"] + k * 0.5, 0.7)
+
 # ---- Cold-open hook sting (owner, 2026-11-19: ear-catching start so people don't skip): boom + crack + brass stab + whoosh at 0 s
 HOOK = _DAY >= 15 or "hook" in (json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {})
 if HOOK:

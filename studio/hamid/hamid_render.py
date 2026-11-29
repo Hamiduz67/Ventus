@@ -7809,6 +7809,229 @@ def sc_cliff32(img, t, lt):
         if k > 0.4: paste_c(img, emoji("💓", 80), hx + 120, 820, eob((k - 0.4) / 0.25) * (1 + 0.12 * abs(math.sin(t * 8))))
 
 
+# ======================= Day 33: Petrol Ka Hisaab (Sadia in the evening class: "mera petrol… aaj hi!"; Hamid offers to drop her home;
+# Ghafoor's bike dies halfway - "petrol chor… phir se?!"; Bilal's Rs 100 "sasta petrol" bottle = Ammi's water bottle; they push 2 km together,
+# Sadia also works days; at the pump Hamid pays Rs 400 + 1 litre (Rs 300) -> Rs 400 left; Sadia: "kal se chai mein partner?";
+# cliffhanger: Ammi's video call - "Hamid! Yeh larki kaun hai?!")
+def ride_pillion(img, x, y, t, hm="det", sm="happy", sc=1.0, tilt=0.0, bounce=True, s_arms=(40, 20), s_laugh=False):
+    """Hamid riding Ghafoor's bike (no delivery box) with Sadia sitting behind him; (x, y) = bike centre."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bob = math.sin(t * 22) * 4 * sc if bounce else 0
+    draw_char(lay, "S", x - 215 * sc, y - 300 * sc + bob, t, sm, 0.74 * sc, arms=s_arms, laugh=s_laugh)
+    draw_char(lay, "H", x - 60 * sc, y - 310 * sc + bob, t, hm, 0.78 * sc, arms=(70, 38))
+    paste_c(lay, bike_img(True, False), x, y + bob * 0.4, sc)
+    if tilt: lay = lay.rotate(tilt, Image.BICUBIC, center=(x, y))
+    img.alpha_composite(lay)
+@lru_cache(None)
+def bg_pump33():
+    """Night petrol pump (original, no real brand): canopy, pillars, lit forecourt."""
+    im = bg_road("night").copy(); d = ImageDraw.Draw(im)
+    d.rectangle([0, 1180, W, H], fill=(92, 92, 100)); d.rectangle([0, 1170, W, 1190], fill=(190, 190, 180))
+    for x in (120, 960): d.rectangle([x - 26, 470, x + 26, 1180], fill=(235, 235, 240), outline=INK, width=6)
+    d.rectangle([0, 360, W, 480], fill=(30, 140, 90), outline=INK, width=8); d.rectangle([0, 470, W, 492], fill=(255, 210, 60), outline=INK, width=4)
+    d.text((W / 2, 420), "SHAHRAH PETROL • 24 GHANTE", font=fnt("Anton-Regular.ttf", 64), fill=WHITE, anchor="mm")
+    for k in range(5): d.rectangle([80 + k * 210, 492, 200 + k * 210, 506], fill=(255, 250, 220))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).polygon([(0, 506), (W, 506), (W + 300, 1500), (-300, 1500)], fill=(255, 245, 200, 60))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30)))
+    return im
+def dispenser33(img, x, y, rs, ltr):
+    """Fuel dispenser: (x, y) = bottom centre; rs / ltr shown on the display."""
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([x - 130, y - 520, x + 130, y], radius=20, fill=(240, 240, 235), outline=INK, width=7)
+    d.rectangle([x - 130, y - 520, x + 130, y - 450], fill=(30, 140, 90), outline=INK, width=6)
+    d.text((x, y - 485), "PETROL", font=fnt("Anton-Regular.ttf", 44), fill=WHITE, anchor="mm")
+    d.rounded_rectangle([x - 105, y - 430, x + 105, y - 250], radius=10, fill=(20, 24, 30), outline=INK, width=5)
+    d.text((x - 90, y - 395), "Rs", font=fnt("Poppins-Black.ttf", 26), fill=(200, 200, 200), anchor="lm")
+    d.text((x + 92, y - 385), f"{rs:,.0f}", font=fnt("Anton-Regular.ttf", 64), fill=(255, 90, 60), anchor="rm")
+    d.text((x - 90, y - 300), "LTR", font=fnt("Poppins-Black.ttf", 24), fill=(200, 200, 200), anchor="lm")
+    d.text((x + 92, y - 295), f"{ltr:.2f}", font=fnt("Anton-Regular.ttf", 54), fill=(120, 255, 140), anchor="rm")
+    d.rounded_rectangle([x + 60, y - 220, x + 110, y - 120], radius=10, fill=(40, 40, 45), outline=INK, width=4)   # nozzle holder
+    d.arc([x + 40, y - 200, x + 260, y + 60], 180, 300, fill=INK, width=10)   # hose
+def hold_bottle_r(img, x, y, sc): paste_c(img, petrol_bottle(), x + 150 * sc, y + 170 * sc, sc, rot=-10)
+
+def sc_hook33(img, t, lt):
+    img.alpha_composite(bg_road("night")); img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 40 + int(25 * math.sin(t * 6)))))
+    (v0,) = L("hook33")
+    jit = 3 * math.sin(t * 30) * max(0, 1 - lt / 0.8)
+    ride_pillion(img, 600, 1330, t, "shock", "det" if t < 2.0 else "shock", 0.95, tilt=jit, bounce=False)
+    paste_c(img, emoji("💨", 100), 220, 1380, 1.0, alpha=max(0, 1 - lt / 1.2))
+    fuel_gauge(img, 200, 300, 0.02 * abs(math.sin(t * 20)))
+    pt = word_t(v0, "peeche", v0["start"] + 1.4)
+    if t > pt - 0.1:
+        k = t - pt + 0.1
+        paste_c(img, glow_text("PEECHE SADIA!", "Anton-Regular.ttf", 120, (255, 150, 200), (220, 70, 140)), W / 2, 560, eob(k / 0.25), rot=-3)
+        paste_c(img, emoji("👇", 100), 400, 760, eob((k - 0.1) / 0.2) * (1 + 0.08 * math.sin(t * 10)))
+        paste_c(img, emoji("😳", 100), 860, 760, eob((k - 0.3) / 0.25))
+
+def sc_class33(img, t, lt):
+    img.alpha_composite(bg_class32(True))
+    s1, h2 = L("class33")
+    seat_char(img, "S", 330, 1010, t, "happy", 0.76, arms=(-20, -120) if t < h2["start"] else (-20, 20), laugh=t > h2["start"] + 1.0)
+    draw_char(img, "H", 840, 1000, t, "shock" if t < h2["start"] else "happy", 0.82, arms=(-20, 110) if t < h2["start"] else (-20, -120), hold=hold_book if t < h2["start"] else None)
+    if t < h2["start"]:
+        k = t - s1["start"]
+        paste_c(img, pill("6:00 PM • EVENING BATCH", 46, (40, 90, 200), WHITE), W / 2, 220, eob(k / 0.2), rot=-3)
+        paste_c(img, bubble([("MERA PETROL…", INK), ("AAJ HI!", RED)], 56, tail="left"), 560, 470, eob((k - 0.2) / 0.2))
+        pt = word_t(s1, "aaj", s1["start"] + 1.6)
+        if t > pt - 0.1: paste_c(img, pill("UDHAAR: Rs 400 + 1 LITRE", 46, RED, WHITE), W / 2, 700, eob((t - pt + 0.1) / 0.2) * (1 + 0.03 * math.sin(t * 12)), rot=3)
+    else:
+        k = t - h2["start"]
+        paste_c(img, pill("UDHAAR: Rs 400 + 1 LITRE", 46, RED, WHITE), W / 2, 220, 1.0, rot=3)
+        paste_c(img, bubble([("CHALO, GHAR", INK), ("CHHOD DETA HOON!", (40, 140, 80))], 52, tail="right"), 600, 470, eob(k / 0.2))
+        if k > 1.2: paste_c(img, emoji("😎", 100), 960, 720, eob((k - 1.2) / 0.25), rot=-6)
+        if k > 1.6: paste_c(img, emoji("🏍️", 100), 150, 720, eob((k - 1.6) / 0.25))
+
+def sc_ride33(img, t, lt):
+    img.alpha_composite(bg_road("night"))
+    h4, bt, s6 = L("ride33")
+    bd = word_t(h4, "band", h4["start"] + 2.6)
+    moving = t < bd
+    x = 560 if not moving else lerp(1300, 560, eo((t - h4["start"]) / 0.8))
+    if moving: speedlines(img, t, 8)
+    ph = word_t(h4, "phat", h4["start"] + 1.2)
+    jerk = 3 * math.sin(t * 40) if ph < t < bd + 0.3 else 0
+    ride_pillion(img, x, 1330, t, "happy" if t < ph else ("shock" if t < s6["start"] else "sad"), "happy" if t < bd else ("shock" if t < s6["start"] else "happy"),
+                 0.95, tilt=jerk, bounce=moving, s_laugh=t > s6["start"], s_arms=(40, 20) if t < s6["start"] else (40, -120))
+    if t < bt["start"]:
+        k = t - h4["start"]
+        paste_c(img, pill("8:30 PM • GHAR KA RAASTA", 46, WHITE, INK), W / 2, 240, eob(k / 0.25), rot=-3)
+        if t > ph - 0.1:
+            for j in range(2):
+                q = ((t - ph) * 1.8 + j * 0.5) % 1
+                paste_c(img, emoji("💨", 80), x - 330 - q * 160, 1370 - q * 60, 1.0, alpha=1 - q)
+            paste_c(img, glow_text("PHAT… PHAT…", "Anton-Regular.ttf", 110, WHITE, (90, 90, 110)), W / 2, 520, eob((t - ph + 0.1) / 0.2), rot=-4 + 3 * math.sin(t * 20))
+    elif t < s6["start"]:
+        k = t - bt["start"]
+        stamp(img, "BAND!", W / 2, 420, k, RED, -8, 170)
+        fuel_gauge(img, 880, 680, 0.0)
+    else:
+        k = t - s6["start"]
+        fuel_gauge(img, 880, 680, 0.0)
+        paste_c(img, bubble([("PETROL CHOR…", (220, 70, 140)), ("PHIR SE?!", INK)], 56, tail="left"), 460, 450, eob(k / 0.2))
+        if k > 0.8: paste_c(img, emoji("😂", 90), 200, 760, eob((k - 0.8) / 0.25) * (1 + 0.05 * math.sin(t * 20)))
+        if k > 1.0: paste_c(img, emoji("🫣", 90), 700, 800, eob((k - 1.0) / 0.25))
+
+def sc_bilal33(img, t, lt):
+    img.alpha_composite(bg_road("night"))
+    h7, l8, h9, l10 = L("bilal33")
+    paste_c(img, bike_img(True, False), 380, 1340, 0.5)
+    draw_char(img, "S", 140, 1020, t, "happy" if t < h9["start"] else "happy", 0.7, arms=(-20, 20) if t < l10["start"] else (-20, -120), laugh=t > l10["start"] + 0.4)
+    pour = h9["start"] - 0.1 < t < word_t(h9, "khaansi", h9["start"] + 1.2)
+    lx = lerp(1300, 880, eo((t - h7["start"] - 0.3) / 0.5))
+    draw_char(img, "L", lx, 1030, t, "happy" if t < h9["start"] else ("shock" if t < l10["start"] else "sad"), 0.8,
+              arms=(-20, -140) if t < h9["start"] else (-20, 20), hold=hold_bottle if t < h9["start"] else None)
+    hm = "shock" if t < l8["start"] else ("happy" if t < h9["start"] else ("shock" if t < l10["start"] else "sad"))
+    draw_char(img, "H", 600, 1010, t, hm, 0.8, arms=(-20, 20) if not pour else (-20, -60), hold=hold_bottle if pour else None)
+    if pour: paste_c(img, petrol_bottle(), 430, 1180, 0.9, rot=120)
+    if t < l8["start"]:
+        k = t - h7["start"]
+        paste_c(img, pill("BILAL KI SCHEME NO. 14", 50, (255, 130, 40), WHITE), W / 2, 240, eob(k / 0.25), rot=-3)
+        if k > 0.6: paste_c(img, emoji("🍾", 80), lx, 760, eob((k - 0.6) / 0.25))
+    elif t < h9["start"]:
+        k = t - l8["start"]
+        paste_c(img, bubble([("SASTA PETROL!", RED), ("SIRF Rs 100!", INK)], 54, tail="right"), 640, 460, eob(k / 0.2))
+        st = word_t(l8, "sau", l8["start"] + 1.4)
+        if t > st - 0.1: paste_c(img, pill("-Rs 100", 56, RED, WHITE), 600, 700, eob((t - st + 0.1) / 0.2), rot=3)
+    elif t < l10["start"]:
+        k = t - h9["start"]
+        kt = word_t(h9, "khaansi", h9["start"] + 1.2); pt = word_t(h9, "paani", h9["start"] + 2.6)
+        if t > kt - 0.1:
+            for j in range(3):
+                q = ((t - kt) * 1.6 + j * 0.33) % 1
+                paste_c(img, emoji("💨", 70), 220 - q * 120, 1360 - q * 100, 1.0, alpha=1 - q)
+            paste_c(img, glow_text("KHON! KHON!", "Anton-Regular.ttf", 100, WHITE, (90, 90, 110)), W / 2, 320, eob((t - kt + 0.1) / 0.2), rot=-4 + 3 * math.sin(t * 22))
+        if t > pt - 0.1:
+            paste_c(img, glow_text("PAANI?!", "Anton-Regular.ttf", 170, (120, 200, 255), (30, 90, 200)), W / 2, 520, eob((t - pt + 0.1) / 0.2), rot=3)
+            for j in range(4): paste_c(img, emoji("💧", 56), 300 + j * 140, 700 + ((t * 1.4 + j * 0.25) % 1) * 140, 1.0)
+    else:
+        k = t - l10["start"]
+        paste_c(img, bubble([("AMMI KI PAANI", INK), ("WALI BOTTLE!", (30, 90, 200))], 52, tail="right"), 640, 440, eob(k / 0.2))
+        if k > 0.6: paste_c(img, emoji("🤦", 110), 600, 720, eob((k - 0.6) / 0.25), rot=-8)
+
+def sc_push33(img, t, lt):
+    img.alpha_composite(bg_road("night"))
+    h11, s12, h13 = L("push33")
+    d = ImageDraw.Draw(img)   # sign: PUMP 2 KM
+    d.line([(900, 1180), (900, 780)], fill=INK, width=12)
+    d.polygon([(740, 720), (1030, 720), (1075, 780), (1030, 840), (740, 840)], fill=(40, 120, 80), outline=INK)
+    d.text((890, 780), "PUMP 2 KM", font=fnt("Anton-Regular.ttf", 54), fill=WHITE, anchor="mm")
+    bx = 560 + 30 * math.sin(lt * 1.5)
+    paste_c(img, bike_img(True, False), bx, 1330, 0.6)
+    draw_char(img, "H", bx + 120, 1030, t, "sad" if t < s12["start"] else "happy", 0.78, arms=(-95, -20))
+    if t > s12["start"]: draw_char(img, "S", bx - 300, 1040, t, "det" if t < h13["start"] else "happy", 0.74, arms=(80, 95))
+    for j in range(3): paste_c(img, emoji("💧", 40), bx + 40 + j * 70, 860 + ((t * 1.5 + j * 0.3) % 1) * 100, 1.0)
+    if t < s12["start"]:
+        k = t - h11["start"]
+        paste_c(img, pill("2 KM… DHAKKA!", 60, WHITE, INK), W / 2, 240, eob(k / 0.25), rot=-3)
+        paste_c(img, emoji("🥵", 90), 180, 760, eob((k - 0.5) / 0.25))
+    elif t < h13["start"]:
+        k = t - s12["start"]
+        paste_c(img, bubble([("HATO! MAIN BHI", INK), ("DHAKKA LAGAUNGI!", (220, 70, 140))], 52, tail="left"), 480, 420, eob(k / 0.2))
+        if k > 0.8: paste_c(img, emoji("💪", 100), 160, 700, eob((k - 0.8) / 0.25), rot=8 * math.sin(t * 8))
+    else:
+        k = t - h13["start"]
+        paste_c(img, pill("SADIA:", 50, (220, 70, 140), WHITE), W / 2, 220, eob(k / 0.2), rot=-3)
+        dt_ = word_t(h13, "din", h13["start"] + 1.2); kt = word_t(h13, "kaam", h13["start"] + 1.8)
+        if t > dt_ - 0.2:
+            paste_c(img, pill("DIN MEIN: DUKAAN", 46, (40, 140, 90), WHITE), 300, 380, eob((t - dt_ + 0.2) / 0.2), rot=-4); paste_c(img, emoji("🏪", 70), 300, 480, eob((t - dt_) / 0.2))
+        if t > kt - 0.1:
+            paste_c(img, pill("SHAAM: COLLEGE", 46, (40, 90, 200), WHITE), 790, 380, eob((t - kt + 0.1) / 0.2), rot=4); paste_c(img, emoji("📚", 70), 790, 480, eob((t - kt) / 0.2))
+            paste_c(img, emoji("💓", 70), bx + 230, 840, eob((t - kt - 0.2) / 0.25) * (1 + 0.12 * abs(math.sin(t * 8))))
+
+def sc_pump33(img, t, lt):
+    img.alpha_composite(bg_pump33())
+    h14, h15, s16, h17 = L("pump33")
+    fill = eio((t - h14["start"] - 0.3) / 1.8)
+    dispenser33(img, 860, 1240, 300 * fill, 1.0 * fill)
+    paste_c(img, bike_img(True, False), 470, 1350, 0.5)
+    draw_char(img, "S", 160, 1030, t, "happy" if t < h15["start"] else ("sad" if t < s16["start"] else "happy"), 0.72,
+              arms=(-20, 20) if t < s16["start"] else (-20, -120), laugh=t > h17["start"])
+    hm = "det" if t < h15["start"] else ("sad" if t < s16["start"] else ("shock" if t < h17["start"] else "happy"))
+    draw_char(img, "H", 520, 1010, t, hm, 0.8, arms=(-20, 110) if t < h15["start"] else ((-20, 20) if t < h17["start"] else (-120, 120)),
+              hold=hold_notes500 if t < h15["start"] else None, laugh=t > h17["start"])
+    if t < h15["start"]:
+        k = t - h14["start"]
+        cs = word_t(h14, "chaar", h14["start"] + 0.9); lt_ = word_t(h14, "litre", h14["start"] + 2.4)
+        if t > cs - 0.1: paste_c(img, pill("UDHAAR Rs 400: PAID", 50, GRN, WHITE), 330, 620, eob((t - cs + 0.1) / 0.2), rot=-4)
+        if t > lt_ - 0.1: paste_c(img, pill("1 LITRE Rs 300: PAID", 50, GRN, WHITE), 330, 740, eob((t - lt_ + 0.1) / 0.2), rot=3)
+    elif t < s16["start"]:
+        k = t - h15["start"]
+        paste_c(img, glow_text("JEB: Rs 400", "Anton-Regular.ttf", 140, WHITE, (230, 60, 70)), W / 2, 620, eob(k / 0.2), rot=-3)
+        tt = word_t(h15, "tees", h15["start"] + 1.4)
+        if t > tt - 0.1:
+            paste_c(img, pill("GOAL Rs 30,000… AUR DOOR!", 46, RED, WHITE), W / 2, 780, eob((t - tt + 0.1) / 0.2) * (1 + 0.03 * math.sin(t * 12)), rot=3)
+            paste_c(img, emoji("😩", 90), 520, 900, eob((t - tt) / 0.25))
+    elif t < h17["start"]:
+        k = t - s16["start"]
+        paste_c(img, bubble([("HISAAB BARABAR…", INK), ("KAL SE CHAI MEIN", (220, 70, 140)), ("PARTNER?", RED)], 50, tail="left"), 480, 640, eob(k / 0.2))
+        pt = word_t(s16, "partner", s16["start"] + 2.0)
+        if t > pt - 0.1: paste_c(img, emoji("🤝", 110), 340, 900, eob((t - pt + 0.1) / 0.25) * (1 + 0.06 * math.sin(t * 10)))
+    else:
+        k = t - h17["start"]
+        paste_c(img, glow_text("AAJ BHI BACH GAYE!", "Anton-Regular.ttf", 110, YEL, (255, 120, 40)), W / 2, 640, eob(k / 0.25), rot=-3)
+        for j in range(8):
+            q = (k * 0.8 + j * 0.13) % 1
+            paste_c(img, emoji(["⭐", "☕"][j % 2], 56), 120 + j * 120, 760 + q * 320, 0.9, rot=q * 200)
+
+def sc_cliff33(img, t, lt):
+    img.alpha_composite(bg_pump33()); night_tint(img, 70)
+    v18, a19, ol = L("cliff33")
+    dispenser33(img, 860, 1240, 300, 1.0)
+    draw_char(img, "S", 590, 1040, t, "happy" if t < a19["start"] else "shock", 0.72, arms=(-20, -140) if t > a19["start"] + 0.5 else (-20, 20))
+    draw_char(img, "H", 260, 1010, t, "happy" if t < a19["start"] else "shock", 0.82, arms=(-20, 110), hold=hold_phone)
+    call_inset(img, "A", 790, 760, t, "shock" if t > a19["start"] else "n", ((240, 210, 170), (210, 170, 130)), "AMMI • VIDEO CALL", eob((t - v18["start"] - 0.6) / 0.35) * 0.85)
+    if t < a19["start"]:
+        k = t - v18["start"]
+        paste_c(img, emoji("📳", 110), 420, 960, eob(k / 0.2), rot=14 * math.sin(t * 30))
+    else:
+        k = t - a19["start"]
+        paste_c(img, glow_text("YEH LARKI", "Anton-Regular.ttf", 110, WHITE, (230, 90, 140)), W / 2, 215, eob(k / 0.2), rot=-3)
+        kt = word_t(a19, "kaun", a19["start"] + 1.2)
+        if t > kt - 0.1: paste_c(img, glow_text("KAUN HAI?!", "Anton-Regular.ttf", 130, YEL, (230, 60, 70)), W / 2, 375, eob((t - kt + 0.1) / 0.2), rot=3)
+        if k > 0.5: paste_c(img, emoji("👋", 80), 640, 760, eob((k - 0.5) / 0.25), rot=20 * math.sin(t * 10))
+        if k > 0.8: paste_c(img, emoji("😱", 90), 150, 760, eob((k - 0.8) / 0.25))
+
+
 # ======================= OUTRO HOOK (owner, 2026-11-15): every reel ends with "Agay Hamid kya karega? Follow karein…"
 # Mark the last line of the script with "outro": true (Hamid vo). It plays over the cliffhanger frame.
 def outro(img, t):
@@ -7861,7 +8084,8 @@ SC = {"hook": sc_hook, "daycard": sc_daycard, "home": sc_home, "fees": sc_fees, 
       "hook29": sc_hook29, "ghafoor29": sc_ghafoor29, "store29": sc_store29, "test29": sc_test29, "cliff29": sc_cliff29,
       "hook30": sc_hook30, "ward30": sc_ward30, "rauf30": sc_rauf30, "tear30": sc_tear30, "cliff30": sc_cliff30,
       "hook31": sc_hook31, "plan31": sc_plan31, "gate31": sc_gate31, "sell31": sc_sell31, "cliff31": sc_cliff31,
-      "hook32": sc_hook32, "chai32": sc_chai32, "office32": sc_office32, "class32": sc_class32, "sir32": sc_sir32, "cliff32": sc_cliff32}
+      "hook32": sc_hook32, "chai32": sc_chai32, "office32": sc_office32, "class32": sc_class32, "sir32": sc_sir32, "cliff32": sc_cliff32,
+      "hook33": sc_hook33, "class33": sc_class33, "ride33": sc_ride33, "bilal33": sc_bilal33, "push33": sc_push33, "pump33": sc_pump33, "cliff33": sc_cliff33}
 
 
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
