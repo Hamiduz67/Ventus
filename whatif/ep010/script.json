@@ -1,0 +1,133 @@
+[
+{
+"who": "N",
+"mode": "vo",
+"scene": "hook_oxy",
+"dev": "[excited] اچانک… دنیا سے آکسیجن غائب! پانچ سیکنڈ کے لیے!",
+"rom": "Achanak… duniya se OXYGEN GAYAB! 5 second ke liye!",
+"sfx": [
+"hum"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "title",
+"dev": "[curious] سوچو… پانچ سیکنڈ آکسیجن نہ ہو… تو کیا ہوگا؟",
+"rom": "Socho… 5 second oxygen na ho… toh kya hoga?",
+"sfx": [
+"whoosh"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "kitchen_oxy",
+"dev": "[curious] پہلے سیکنڈ میں… امی کا چولہا بجھ گیا! آگ کو بھی آکسیجن چاہیے!",
+"rom": "Pehle second mein… Ammi ka chulha bujh gaya! Aag ko bhi oxygen chahiye!",
+"stamp": "1 SECOND",
+"pause": 0.3
+},
+{
+"who": "A",
+"voice": "W",
+"mode": "talk",
+"scene": "kitchen_oxy",
+"dev": "[angry] حامد! پھر گیس بند کر دی؟",
+"rom": "Hamid! Phir gas band kar di?"
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "street_oxy",
+"dev": "[curious] اور باہر… بلال کی بائیک بھی رک گئی!",
+"rom": "Aur bahar… Bilal ki bike bhi ruk gayi!",
+"stamp": "3 SECOND"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "street_oxy",
+"dev": "[shocked] میری بائیک! ابھی پٹرول ڈلوایا تھا!",
+"rom": "Meri bike! Abhi petrol dalwaya tha!"
+},
+{
+"who": "L",
+"mode": "beat",
+"scene": "street_oxy",
+"dev": "",
+"rom": "",
+"sfx": [
+"kick"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "ears_oxy",
+"dev": "[whispers] اور پھر… سب کے کان پَٹ! ہوا اچانک ہلکی ہو گئی!",
+"rom": "Aur phir… sab ke kaan POP! Hawa achanak halki ho gayi!",
+"stamp": "5 SECOND",
+"sfx": [
+"beep@1.2"
+],
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "twist_oxy",
+"dev": "[excited] پھر… آکسیجن واپس! لیکن اصل ٹوئسٹ تو اب آیا…",
+"rom": "Phir… OXYGEN WAPIS! Lekin asli twist toh ab aaya…",
+"stamp": "10 SECOND BAAD",
+"sfx": [
+"chime"
+],
+"pause": 0.4
+},
+{
+"who": "A",
+"voice": "W",
+"mode": "talk",
+"scene": "twist_oxy",
+"dev": "[shocked] حامد! سانس لو!",
+"rom": "Hamid! Saans lo!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "twist_oxy",
+"dev": "کسی نے بتایا ہی نہیں… کہ آکسیجن واپس آ گئی!",
+"rom": "Kisi ne bataya hi nahi… ke oxygen wapis aa gayi!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "twist_oxy",
+"dev": "",
+"rom": "",
+"sfx": [
+"boom"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "truth_oxy",
+"dev": "[curious] ویسے، یہ صرف ایک کہانی ہے… ایسا نہیں ہوگا!",
+"rom": "Waise, yeh sirf ek kahani hai… aisa nahi hoga!",
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "end_oxy",
+"dev": "[curious] اب آپ بتاؤ… پانچ سیکنڈ بنا آکسیجن… آپ کیا کرو گے؟ کمنٹ کرو… اور فالو کرو!",
+"rom": "Ab aap batao… 5 second bina oxygen… aap kya karoge? Comment karo… aur follow karo!",
+"final": true
+}
+]

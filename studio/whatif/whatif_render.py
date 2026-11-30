@@ -1541,6 +1541,168 @@ def sc_end_sun(img, t, lt):
     img.alpha_composite(bg_room("day")); window9(img, t, sun=1.0)
     draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
 
+# ======================= EPISODE 10: Oxygen Gayab (5 second bina oxygen; the viral "Earth loses oxygen for 5 seconds" what-if is only a hypothetical)
+def o2_bubbles(img, t, k, up=True, n=14, seed=10):
+    """O2 bubbles: k 0..1 = how far they have flown away (up=True) or come back (up=False)."""
+    rs = np.random.default_rng(seed)
+    for j in range(n):
+        x0, y0 = rs.uniform(80, W - 80), rs.uniform(500, 1300); sp = rs.uniform(0.7, 1.3)
+        q = min(1, k * sp)
+        y = y0 - (q if up else (1 - q)) * 1300
+        a = (1 - q) if up else q
+        if a < 0.05 or y < -60: continue
+        b = Image.new("RGBA", (130, 130), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
+        bd.ellipse([6, 6, 124, 124], fill=(170, 220, 255, int(170 * a)), outline=(40, 110, 200, int(255 * a)), width=6)
+        bd.text((65, 66), "O2", font=fnt("Anton-Regular.ttf", 54), fill=(20, 70, 160, int(255 * a)), anchor="mm")
+        paste_c(img, b, x0 + 25 * math.sin(t * 2 + j), y, 0.9 + 0.2 * math.sin(j))
+def red_face(img, x, y, sc, a=1.0, t=0.0):
+    """Hamid holding his breath: red face + puffed cheeks."""
+    if a <= 0.02: return
+    cx, cy = x, y - 56 * sc
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.ellipse([cx - 104 * sc, cy - 70 * sc, cx + 104 * sc, cy + 104 * sc], fill=(230, 40, 50, int(95 * a)))
+    p = 1 + 0.06 * math.sin(t * 7)
+    for sx in (-1, 1):
+        ccx = cx + sx * 70 * sc
+        d.ellipse([ccx - 34 * sc * p, cy + 20 * sc, ccx + 34 * sc * p, cy + 80 * sc], fill=(235, 90, 90, int(220 * a)), outline=(30, 20, 30, int(200 * a)), width=4)
+    img.alpha_composite(lay)
+
+def sc_hook_oxy(img, t, lt):
+    (v0,) = L("hook_oxy")
+    img.alpha_composite(bg_street("day"))
+    ot = word_t(v0, "oxygen", v0["start"] + 1.4)
+    o2_bubbles(img, t, max(0, (t - ot + 0.1) / 1.6), up=True)
+    draw_char(img, "H", 360, 1010, t, "shock", 0.95, arms=(-150, 150))
+    if t < ot - 0.1: paste_c(img, pill("SAANS…?", 54, WHITE, INK), 760, 640, eob((t - 0.1) / 0.25), rot=4)
+    shake(img, t, 0.0, 18, 0.5)
+    if t > ot - 0.1:
+        stamp(img, "OXYGEN GAYAB!", W / 2, 280, t - ot + 0.1, RED, -6, 110); shake(img, t, ot, 20, 0.4)
+        paste_c(img, emoji("😱", 120), 820, 620, eob((t - ot) / 0.25), rot=10 * math.sin(t * 4))
+    ft = word_t(v0, "5", v0["end"] - 1.0)
+    if t > ft - 0.1: paste_c(img, pill("SIRF 5 SECOND!", 56, YEL, INK), 760, 860, eob((t - ft + 0.1) / 0.25), rot=-3)
+
+def sc_kitchen_oxy(img, t, lt):
+    vn, va = L("kitchen_oxy")
+    img.alpha_composite(bg_room("eve"))
+    bt = word_t(vn, "bujh", vn["start"] + 2.0)
+    on = 1.0 - eo((t - bt + 0.15) / 0.35) if t > bt - 0.15 else 1.0
+    d = ImageDraw.Draw(img); d.rectangle([400, 1060, 720, 1300], fill=(150, 100, 70), outline=INK, width=7)
+    gas_stove(img, 560, 1000, t, on, 1)
+    if on < 0.5: soft_steam(img, 560, 960, t, 2, 0.8)
+    if t < va["start"]:
+        draw_char(img, "A", 230, 1000, t, "shock" if on < 0.5 else "happy", 0.9, arms=(-150, 150) if on < 0.5 else (-20, -130))
+        draw_char(img, "H", 880, 1050, t, "n", 0.78, arms=(-20, 20))
+        if t > bt - 0.1: stamp(img, "CHULHA BUJH GAYA!", W / 2, 300, t - bt + 0.1, RED, -5, 100)
+        at = word_t(vn, "aag", vn["end"] - 2.0)
+        if t > at - 0.1: paste_c(img, pill("AAG KO BHI OXYGEN CHAHIYE 🔥" if False else "AAG KO BHI OXYGEN CHAHIYE", 42, YEL, INK), W / 2, 470, eob((t - at + 0.1) / 0.3), rot=2)
+        if t > at: paste_c(img, emoji("🔥", 100), 900, 600, eob((t - at) / 0.25)); paste_c(img, emoji("❌", 90), 960, 650, eob((t - at - 0.2) / 0.25))
+    else:
+        q = t - va["start"]
+        draw_char(img, "A", 230, 1000, t, "det", 0.9, arms=(-20, -150))
+        draw_char(img, "H", 880, 1050, t, "shock", 0.78, arms=(-150, 150))
+        gt = word_t(va, "gas", va["start"] + 0.6)
+        if t > gt - 0.1: stamp(img, "PHIR GAS BAND?!", W / 2, 300, t - gt + 0.1, RED, -5, 100)
+        if q > 1.0: paste_c(img, emoji("🤷", 110), 900, 620, eob((q - 1.0) / 0.25), rot=6 * math.sin(t * 3))
+
+def sc_street_oxy(img, t, lt):
+    vn, vl, b = L("street_oxy")
+    img.alpha_composite(bg_street("day"))
+    rt = word_t(vn, "ruk", vn["end"] - 0.6)
+    k = t - vn["start"]
+    bx = -300 + 820 * eo(min(1, k / max(0.3, rt - vn["start"])))
+    draw_char(img, "H", 900, 1030, t, "shock" if t > rt else "n", 0.7, arms=(-20, 20))
+    if t < b["start"]:
+        paste_c(img, bike_img(), bx, 1220, 0.72)
+        draw_char(img, "L", bx - 10, 960, t, "shock" if t > rt - 0.1 else "happy", 0.78, arms=(-150, 150) if t > vl["start"] else (-40, 40))
+        if t > rt - 0.1:
+            stamp(img, "BIKE BAND!", W / 2, 300, t - rt + 0.1, RED, -5, 110)
+            paste_c(img, emoji("💨", 100), bx - 300, 1170, eob((t - rt) / 0.25))
+        pt = word_t(vl, "petrol", vl["end"] - 1.0)
+        if t > pt - 0.1: paste_c(img, pill("PETROL FULL… PHIR BHI BAND!", 40, YEL, INK), W / 2, 460, eob((t - pt + 0.1) / 0.3), rot=-2)
+    else:
+        q = t - b["start"]
+        paste_c(img, bike_img(True), bx + 40, 1240, 0.7, rot=-14 * eo(q / 0.2))
+        lying(img, "L", bx - 40, 1230, t, "shock", 0.65, arms=(-150, 150))
+        stamp(img, "DHARAAM!", W / 2, 300, q, RED, -6, 120); shake(img, t, b["start"], 22, 0.45)
+        paste_c(img, emoji("😂", 110), 900, 620, eob((q - 0.1) / 0.25))
+
+def sc_ears_oxy(img, t, lt):
+    (vn,) = L("ears_oxy"); k = t - vn["start"]
+    img.alpha_composite(bg_street("day")); dark(img, 40)
+    pt = word_t(vn, "pop", vn["start"] + 1.6)
+    pop = t > pt - 0.1
+    for who, x, sc_ in (("A", 190, 0.7), ("L", 890, 0.7)):
+        draw_char(img, who, x, 1080, t, "shock" if pop else "n", sc_, arms=(-150, 150) if pop else (-20, 20))
+    draw_char(img, "H", 540, 1010, t, "shock" if pop else "n", 0.92, arms=(-160, 160) if pop else (-20, 20))
+    paste_c(img, pill("SANNATA…", 50, WHITE, INK), W / 2, 260, eob((k - 0.1) / 0.3), rot=-2)
+    if pop:
+        q = t - pt + 0.1
+        stamp(img, "POP!", W / 2, 420, q, RED, -8, 150); shake(img, t, pt, 24, 0.45)
+        paste_c(img, emoji("👂", 100), 330, 860, eob((q - 0.05) / 0.2), rot=-15); paste_c(img, emoji("👂", 100), 750, 860, eob((q - 0.1) / 0.2), rot=15)
+    ht = word_t(vn, "hawa", vn["end"] - 1.6)
+    if t > ht - 0.1: paste_c(img, pill("HAWA ACHANAK HALKI!", 46, YEL, INK), W / 2, 600, eob((t - ht + 0.1) / 0.3), rot=3)
+
+def sc_twist_oxy(img, t, lt):
+    vn, va, vh, b = L("twist_oxy")
+    img.alpha_composite(bg_street("day"))
+    if t < va["start"]:
+        k = t - vn["start"]
+        wt = word_t(vn, "oxygen", vn["start"] + 0.6)
+        o2_bubbles(img, t, max(0, (t - wt + 0.1) / 1.2), up=False, seed=11)
+        back = t > wt - 0.1
+        for who, x, sc_ in (("A", 170, 0.7), ("L", 900, 0.7)):
+            draw_char(img, who, x, 1080, t, "happy" if back else "n", sc_, arms=(-150, 150) if back else (-20, 20), laugh=back)
+        draw_char(img, "H", 540, 1010, t, "n", 0.92, arms=(-20, 20))
+        if back: stamp(img, "OXYGEN WAPIS!", W / 2, 300, t - wt + 0.1, GRN, -5, 110)
+        lt_ = word_t(vn, "lekin", vn["end"] - 1.6)
+        if t > lt_ - 0.1:
+            img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(110 * eo((t - lt_) / 0.4)))))
+            paste_c(img, glow_text("LEKIN…", "Anton-Regular.ttf", 160, YEL, (230, 60, 70)), W / 2, 560, eob((t - lt_ + 0.1) / 0.25), rot=-3)
+    elif t < b["start"]:
+        held = t < vh["start"]
+        draw_char(img, "A", 230, 1040, t, "shock", 0.85, arms=(-150, 150))
+        draw_char(img, "H", 650, 1010, t, "det" if held else "shock", 0.92, arms=(-20, 20))
+        red_face(img, 650, 1010, 0.92, 1.0 if held else max(0, 1 - (t - vh["start"]) / 1.0), t)
+        if held:
+            paste_c(img, pill("SAANS ROKI HUI HAI!", 46, RED, WHITE), 650, 640, eob((t - va["start"]) / 0.3), rot=3)
+            st = word_t(va, "saans", va["start"] + 0.5)
+            if t > st - 0.1: stamp(img, "SAANS LO!", W / 2, 300, t - st + 0.1, RED, -5, 110)
+        else:
+            q = t - vh["start"]
+            paste_c(img, emoji("😮‍💨", 120), 900, 760, eob(q / 0.25))
+            bt = word_t(vh, "bataya", vh["start"] + 0.5)
+            if t > bt - 0.1: paste_c(img, pill("KISI NE BATAYA HI NAHI!", 46, YEL, INK), W / 2, 300, eob((t - bt + 0.1) / 0.3), rot=-2)
+    else:
+        q = t - b["start"]
+        for who, x, sc_ in (("A", 170, 0.72), ("H", 540, 0.9), ("L", 900, 0.72)):
+            draw_char(img, who, x, 1040, t, "happy", sc_, arms=(-150, 150), laugh=True)
+        stamp(img, "HAHAHA!", W / 2, 300, q, (240, 150, 30), -6, 120); shake(img, t, b["start"], 18, 0.35)
+        for j in range(4): paste_c(img, emoji("😂", 90), 200 + j * 230, 560 + 30 * math.sin(t * 6 + j), eob((q - j * 0.06) / 0.2))
+
+@lru_cache(None)
+def card10():
+    im = Image.new("RGBA", (800, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 799, 599], radius=32, fill=(252, 250, 245), outline=INK, width=8)
+    d.rounded_rectangle([0, 0, 799, 120], radius=32, fill=INK); d.rectangle([0, 80, 799, 120], fill=INK)
+    d.text((400, 62), "VIRAL 'WHAT IF' VIDEO", font=fnt("Anton-Regular.ttf", 60), fill=WHITE, anchor="mm")
+    d.text((400, 210), "5 SECOND", font=fnt("Anton-Regular.ttf", 90), fill=INK, anchor="mm")
+    d.text((400, 310), "NO OXYGEN?", font=fnt("Anton-Regular.ttf", 90), fill=INK, anchor="mm")
+    d.text((400, 440), "ASAL MEIN:", font=fnt("Poppins-Black.ttf", 44), fill=(120, 120, 130), anchor="mm")
+    d.text((400, 520), "SIRF KAHANI", font=fnt("Poppins-Black.ttf", 56), fill=GRN, anchor="mm")
+    return im
+
+def sc_truth_oxy(img, t, lt):
+    (v1,) = L("truth_oxy"); k = t - v1["start"]
+    img.alpha_composite(grad((20, 20, 50), (70, 40, 110))); sky_stars(img, t, 40)
+    paste_c(img, card10(), W / 2, 740, 0.95 * eob(k / 0.3), rot=-2)
+    draw_char(img, "H", 230, 1190, t, "happy", 0.7, arms=(-20, 20))
+    nt = word_t(v1, "aisa", v1["end"] - 1.0)
+    if t > nt - 0.1: stamp(img, "AISA NAHI HOGA!", W / 2, 300, t - nt + 0.1, GRN, -6, 100)
+
+def sc_end_oxy(img, t, lt):
+    img.alpha_composite(bg_street("day"))
+    draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
+
 
 WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "shop_net": sc_shop_net, "city_net": sc_city_net,
          "roof_net": sc_roof_net, "back_net": sc_back_net,
@@ -1559,7 +1721,9 @@ WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "s
          "hook_bij": sc_hook_bij, "phone_bij": sc_phone_bij, "cycle_bij": sc_cycle_bij, "roof_bij": sc_roof_bij,
          "twist_bij": sc_twist_bij, "truth_bij": sc_truth_bij, "end_bij": sc_end_bij,
          "hook_sun": sc_hook_sun, "bed_sun": sc_bed_sun, "street_sun": sc_street_sun, "cold_sun": sc_cold_sun,
-         "twist_sun": sc_twist_sun, "truth_sun": sc_truth_sun, "end_sun": sc_end_sun}
+         "twist_sun": sc_twist_sun, "truth_sun": sc_truth_sun, "end_sun": sc_end_sun,
+         "hook_oxy": sc_hook_oxy, "kitchen_oxy": sc_kitchen_oxy, "street_oxy": sc_street_oxy, "ears_oxy": sc_ears_oxy,
+         "twist_oxy": sc_twist_oxy, "truth_oxy": sc_truth_oxy, "end_oxy": sc_end_oxy}
 SC.update(WI_SC)
 
 exec(compile(_MAIN + _main, HR, "exec"), globals())
