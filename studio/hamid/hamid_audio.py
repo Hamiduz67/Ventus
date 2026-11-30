@@ -1029,6 +1029,32 @@ if "cliff35" in SPN:
     f35 = LS_("cliff35"); add(sfx, ring(1.2), f35[0]["start"] + 0.4, 0.5)
     for k in range(3): add(sfx, kick(), f35[1]["start"] + 0.6 + k * 0.5, 0.7)
 
+# ---- Day 36: angry stomp kicks (Sadia's Abbu), finger-point whoosh, face-off thunder kicks, Bilal whoosh + "fraud" kick, page flips, till beeps, siren blips
+if "hook36" in SPN:
+    h36 = LS_("hook36"); add(sfx, kick(), h36[0]["start"] + 0.3, 0.6); add(sfx, kick(), h36[0]["start"] + 0.7, 0.6); add(sfx, kick(), h36[0]["end"] - 0.8, 0.8)
+if "gate36" in SPN:
+    g36 = LS_("gate36"); add(sfx, kick(), g36[0]["start"] + 0.1, 0.8); add(sfx, WHOOSH, g36[1]["start"] + 0.1, 0.5); add(sfx, kick(), g36[2]["start"] + 0.05, 0.9)
+if "face36" in SPN:
+    f36 = LS_("face36"); add(sfx, WHOOSH, f36[0]["start"], 0.6)
+    for k in range(3): add(sfx, kick(), f36[0]["start"] + 0.4 + k * 0.25, 0.6)
+    add(sfx, kick(), f36[2]["start"], 1.0); add(sfx, noise(0.5, 0.2), f36[2]["start"], 0.5); add(sfx, sad_trombone(), f36[2]["start"] + 0.05, 0.12)
+if "bilal36" in SPN:
+    b36 = LS_("bilal36"); add(sfx, WHOOSH, b36[0]["start"] + 0.2, 0.7); add(sfx, CHIME, b36[1]["start"] + 0.2, 0.4)
+    add(sfx, kick(), b36[2]["start"] + 0.05, 1.0); add(sfx, sad_trombone(), b36[2]["end"] - 0.3, 0.14)
+if "register36" in SPN:
+    r36 = LS_("register36"); add(sfx, WHOOSH, r36[1]["start"] + 0.1, 0.4)
+    for k in range(3): add(sfx, noise(0.08, 0.02), r36[2]["start"] + k * 0.18, 0.5)
+    add(sfx, kick(), r36[3]["start"] + 0.9, 0.8); add(sfx, CHIME, r36[3]["start"] + 1.0, 0.6); add(sfx, CHIME, r36[4]["start"] + 1.2, 0.4)
+if "win36" in SPN:
+    w36 = LS_("win36"); add(sfx, kick(), w36[0]["start"] + 1.2, 0.8); add(sfx, CHIME, w36[0]["start"] + 1.3, 0.5)
+    for k in range(4): add(sfx, beep(900 + k * 120, 0.06, 0.35), w36[1]["start"] + 0.2 + k * 0.25)
+    add(sfx, CHIME, w36[2]["start"], 0.7); add(sfx, CHIME, w36[2]["start"] + 0.2, 0.5)
+if "cliff36" in SPN:
+    c36 = LS_("cliff36"); add(sfx, engine(1.6), c36[0]["start"] + 0.1, 0.5)
+    for k in range(4): add(sfx, beep([880, 660][k % 2], 0.22, 0.4), c36[0]["start"] + 0.8 + k * 0.26)
+    for k in range(3): add(sfx, kick(), c36[1]["start"] + 0.4 + k * 0.5, 0.7)
+    add(sfx, scrape(0.8), c36[1]["start"] + 0.5, 0.4)
+
 HOOK = _DAY >= 15 or "hook" in (json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {})
 if HOOK:
     n_ = int(0.9 * SR); x_ = np.arange(n_) / SR

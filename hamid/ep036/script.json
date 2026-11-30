@@ -1,0 +1,159 @@
+[
+{
+"who": "H",
+"mode": "vo",
+"scene": "hook36",
+"dev": "صادیہ کے ابو آ گئے… اور امی بھی یہیں ہیں!",
+"rom": "Sadia ke Abbu aa gaye… aur Ammi bhi yahin hain!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "daycard",
+"dev": "دن چھتیس۔",
+"rom": "Din chhattees."
+},
+{
+"who": "F",
+"mode": "talk",
+"scene": "gate36",
+"dev": "[angry] صادیہ! یہ چائے کا ٹھیلا کیا ہے؟!",
+"rom": "Sadia! Yeh chai ka thela kya hai?!"
+},
+{
+"who": "F",
+"mode": "talk",
+"scene": "gate36",
+"dev": "اور یہ لڑکا کون ہے؟",
+"rom": "Aur yeh larka kaun hai?"
+},
+{
+"who": "A",
+"mode": "talk",
+"scene": "gate36",
+"dev": "[firm] میرا بیٹا ہے! آپ کون؟",
+"rom": "Mera beta hai! Aap kaun?"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "face36",
+"dev": "دونوں آمنے سامنے… میں بیچ میں!",
+"rom": "Dono aamne saamne… main beech mein!"
+},
+{
+"who": "F",
+"mode": "talk",
+"scene": "face36",
+"dev": "[angry] بیٹی پڑھنے آتی ہے… چائے بیچنے نہیں!",
+"rom": "Beti parhne aati hai… chai bechne nahi!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "face36",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "bilal36",
+"dev": "اور پھر… بلال آ گیا!",
+"rom": "Aur phir… Bilal aa gaya!"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bilal36",
+"dev": "[excited] انکل! پارٹنر بنو… پیسے ڈبل!",
+"rom": "Uncle! Partner bano… paise double!"
+},
+{
+"who": "F",
+"mode": "talk",
+"scene": "bilal36",
+"dev": "[shouting] ڈبل؟! یہ سب فراڈ ہے!",
+"rom": "Double?! Yeh sab fraud hai!"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "register36",
+"dev": "[pleading] ابو… پہلے حساب دیکھیں!",
+"rom": "Abbu… pehle hisaab dekhein!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "register36",
+"dev": "صادیہ کا رجسٹر… ایک ایک کپ لکھا!",
+"rom": "Sadia ka register… ek ek cup likha!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "register36",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "F",
+"mode": "talk",
+"scene": "register36",
+"dev": "[surprised] ایک ایک پیسہ… بالکل صحیح!",
+"rom": "Ek ek paisa… bilkul sahi!"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "register36",
+"dev": "[proud] اور فیس… میں خود بھر رہی ہوں!",
+"rom": "Aur fees… main khud bhar rahi hoon!"
+},
+{
+"who": "F",
+"mode": "talk",
+"scene": "win36",
+"dev": "[softly] ٹھیک ہے… اور میرے دفتر کے لیے روز بیس کپ!",
+"rom": "Theek hai… aur mere daftar ke liye roz bees cup!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win36",
+"dev": "بیس کپ… آدھا میرا! جیب میں چودہ سو!",
+"rom": "Bees cup… aadha mera! Jeb mein chaudah sau!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win36",
+"dev": "آج بھی بچ گئے!",
+"rom": "Aaj bhi bach gaye!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff36",
+"dev": "تبھی… کمیٹی کی گاڑی آ گئی!",
+"rom": "Tabhi… committee ki gaari aa gayi!"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "cliff36",
+"dev": "[panicked] حامد! ٹھیلا اٹھا رہے ہیں!",
+"rom": "Hamid! Thela utha rahe hain!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff36",
+"outro": true,
+"dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!",
+"rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"
+}
+]

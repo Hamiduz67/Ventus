@@ -1,0 +1,4 @@
+{"day": 36, "city": "Karachi", "money": 1400, "money_start": 1000, "title": "Sadia Ke Abbu", "diary_follow": false,
+ "hook": {"text": "SADIA KE ABBU!", "emoji": "😠", "sub": "AMMI BHI YAHIN HAIN!"},
+ "thumb": {"t": 12.0, "l1": "SADIA KE ABBU…", "l2": "HAAN YA NA?", "emoji": "📒", "tag": "HISAAB", "mood": "shock"},
+ "money_steps": [[17, 1400, 1.2]]}
