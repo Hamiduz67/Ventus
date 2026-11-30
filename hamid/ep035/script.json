@@ -1,0 +1,23 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook35", "dev": "امی آ گئیں… اور پوچھ رہی ہیں، لڑکی کہاں ہے؟", "rom": "Ammi aa gayin… aur poochh rahi hain, larki kahan hai?"},
+{"who": "H", "mode": "vo", "scene": "daycard", "dev": "دن پینتیس۔", "rom": "Din paintees."},
+{"who": "A", "mode": "talk", "scene": "adda35", "dev": "[firm] سلام بعد میں! پہلے لڑکی دکھاؤ!", "rom": "Salaam baad mein! Pehle larki dikhao!"},
+{"who": "H", "mode": "talk", "scene": "adda35", "dev": "امی… پہلے چائے بیچنی ہے!", "rom": "Ammi… pehle chai bechni hai!"},
+{"who": "H", "mode": "vo", "scene": "test35", "dev": "گیٹ پر… امی کا امتحان شروع!", "rom": "Gate par… Ammi ka imtihaan shuru!"},
+{"who": "A", "mode": "talk", "scene": "test35", "dev": "[strict] چائے بناؤ… دیکھتی ہوں!", "rom": "Chai banao… dekhti hoon!"},
+{"who": "H", "mode": "beat", "scene": "test35", "dev": "", "rom": "", "dur": 0.6},
+{"who": "A", "mode": "talk", "scene": "test35", "dev": "[frowning] اونہہ… چینی زیادہ!", "rom": "Oonh… cheeni zyada!"},
+{"who": "H", "mode": "vo", "scene": "ghafoor35", "dev": "پھر آ گئے چاچا غفور!", "rom": "Phir aa gaye Chacha Ghafoor!"},
+{"who": "G", "mode": "talk", "scene": "ghafoor35", "dev": "[loud] حامد! چھ سو کرایہ… آج ہی!", "rom": "Hamid! Chhe sau kiraya… aaj hi!"},
+{"who": "A", "mode": "talk", "scene": "ghafoor35", "dev": "[shocked] ادھار بھی؟!", "rom": "Udhaar bhi?!"},
+{"who": "S", "mode": "talk", "scene": "hisaab35", "dev": "[confident] پچاس کپ… آج کا حصہ چھ سو!", "rom": "Pachaas cup… aaj ka hissa chhe sau!"},
+{"who": "H", "mode": "vo", "scene": "hisaab35", "dev": "سیدھا چاچا کے ہاتھ میں!", "rom": "Seedha Chacha ke haath mein!"},
+{"who": "G", "mode": "talk", "scene": "hisaab35", "dev": "[surprised] واہ! چینی بالکل ٹھیک!", "rom": "Waah! Cheeni bilkul theek!"},
+{"who": "A", "mode": "talk", "scene": "hisaab35", "dev": "[embarrassed] مجھے پتا ہے… ٹیسٹ کر رہی تھی!", "rom": "Mujhe pata hai… test kar rahi thi!"},
+{"who": "A", "mode": "talk", "scene": "win35", "dev": "[softly] حساب کی پکی ہے… لڑکی ٹھیک ہے۔", "rom": "Hisaab ki pakki hai… larki theek hai."},
+{"who": "H", "mode": "vo", "scene": "win35", "dev": "کرایہ صاف! جیب میں پھر بھی ایک ہزار!", "rom": "Kiraya saaf! Jeb mein phir bhi ek hazaar!"},
+{"who": "H", "mode": "vo", "scene": "win35", "dev": "آج بھی بچ گئے!", "rom": "Aaj bhi bach gaye!"},
+{"who": "H", "mode": "vo", "scene": "cliff35", "dev": "پھر صادیہ کا فون بجا…", "rom": "Phir Sadia ka phone baja…"},
+{"who": "S", "mode": "talk", "scene": "cliff35", "dev": "[panicked] میرے ابو… گیٹ پر آ رہے ہیں!", "rom": "Mere Abbu… gate par aa rahe hain!"},
+{"who": "H", "mode": "vo", "scene": "cliff35", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]

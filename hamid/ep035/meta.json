@@ -1,0 +1,4 @@
+{"day": 35, "city": "Karachi", "money": 1000, "money_start": 1000, "title": "Ammi Ka Imtihaan", "diary_follow": false,
+ "hook": {"text": "AMMI AA GAYIN!", "emoji": "🚌", "sub": "LARKI KAHAN HAI?"},
+ "thumb": {"t": 12.0, "l1": "AMMI KA IMTIHAAN…", "l2": "PASS YA FAIL?", "emoji": "☕", "tag": "SADIA", "mood": "shock"},
+ "money_steps": [[11, 1600, 1.6], [12, 1000, 0.9]]}

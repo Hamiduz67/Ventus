@@ -1005,6 +1005,30 @@ if "cliff34" in SPN:
     for k in range(3): add(sfx, kick(), f34[1]["start"] + 0.8 + k * 0.5, 0.7)
 
 # ---- Cold-open hook sting (owner, 2026-11-19: ear-catching start so people don't skip): boom + crack + brass stab + whoosh at 0 s
+# ---- Day 35: bus horn + kick (Ammi arrives), stamp kicks, slurp, sad trombone (cheeni zyada), Ghafoor whoosh, till beeps, laugh kicks, phone ring
+if "hook35" in SPN:
+    h35 = LS_("hook35"); add(sfx, honk(0.45), h35[0]["start"] + 0.5, 0.6); add(sfx, kick(), h35[0]["end"] - 1.0, 0.8)
+if "adda35" in SPN:
+    a35 = LS_("adda35"); add(sfx, kick(), a35[0]["end"] - 1.3, 0.9); add(sfx, CHIME, a35[1]["start"] + 0.3, 0.35)
+if "test35" in SPN:
+    t35 = LS_("test35"); add(sfx, WHOOSH, t35[0]["start"] + 0.1, 0.4); add(sfx, kick(), t35[0]["end"] - 1.0, 0.7)
+    add(sfx, scrape(0.35), t35[2]["start"] + 0.05, 0.35)
+    add(sfx, kick(), t35[3]["start"] + 0.6, 0.9); add(sfx, sad_trombone(), t35[3]["start"] + 0.7, 0.14)
+if "ghafoor35" in SPN:
+    g35 = LS_("ghafoor35"); add(sfx, WHOOSH, g35[0]["start"] + 0.2, 0.6)
+    add(sfx, kick(), g35[1]["end"] - 1.0, 0.9); add(sfx, kick(), g35[2]["start"] + 0.05, 1.0)
+if "hisaab35" in SPN:
+    s35 = LS_("hisaab35")
+    for k in range(4): add(sfx, beep(900 + k * 120, 0.06, 0.35), s35[0]["start"] + 0.3 + k * 0.25)
+    add(sfx, WHOOSH, s35[1]["start"] + 0.2, 0.5); add(sfx, kick(), s35[1]["start"] + 0.9, 0.8); add(sfx, CHIME, s35[2]["start"] + 0.5, 0.4)
+    for k in range(3): add(sfx, kick(), s35[3]["start"] + 1.3 + k * 0.3, 0.5)
+if "win35" in SPN:
+    w35 = LS_("win35"); add(sfx, kick(), w35[0]["end"] - 1.2, 0.9); add(sfx, CHIME, w35[0]["end"] - 1.1, 0.6)
+    add(sfx, CHIME, w35[2]["start"], 0.7); add(sfx, CHIME, w35[2]["start"] + 0.2, 0.5)
+if "cliff35" in SPN:
+    f35 = LS_("cliff35"); add(sfx, ring(1.2), f35[0]["start"] + 0.4, 0.5)
+    for k in range(3): add(sfx, kick(), f35[1]["start"] + 0.6 + k * 0.5, 0.7)
+
 HOOK = _DAY >= 15 or "hook" in (json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {})
 if HOOK:
     n_ = int(0.9 * SR); x_ = np.arange(n_) / SR
