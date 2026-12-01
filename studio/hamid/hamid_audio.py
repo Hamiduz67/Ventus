@@ -1089,6 +1089,44 @@ if "cliff37" in SPN:
     add(sfx, kick(), c37b[1]["start"] + 0.8, 1.0); add(sfx, noise(0.5, 0.2), c37b[1]["start"] + 0.8, 0.4)
     for k in range(3): add(sfx, kick(), c37b[1]["start"] + 1.2 + k * 0.45, 0.6)
 
+# ---- Day 38: notice sting, clock ticks, queue murmur, price-drop stamp, sparkle + bars-slam gag, crowd cheer + bat crack, cash beeps, shutter, stamp thud
+def cheer38(n_s):
+    m = int(n_s * SR); xx = np.arange(m) / SR
+    w = np.convolve(rng.standard_normal(m), np.ones(6) / 6, mode="same") * (0.8 + 0.2 * np.sin(xx * 23))   # soft crowd roar
+    return (w * 0.6 * np.minimum(1, xx / 0.15) * np.minimum(1, (n_s - xx) / 0.4)).astype(np.float32)
+if "hook38" in SPN:
+    h38 = LS_("hook38"); add(sfx, kick(), h38[0]["start"] + 1.6, 0.6)
+if "office38" in SPN:
+    o38 = LS_("office38"); add(sfx, kick(), o38[0]["end"] - 1.2, 0.9)
+    for k in range(4): add(sfx, TICK, o38[0]["end"] - 1.0 + k * 0.3, 0.35)
+    add(sfx, CHIME, o38[1]["start"] + 0.4, 0.4); add(sfx, sad_trombone(), o38[2]["end"] - 0.9, 0.18)
+if "rival38" in SPN:
+    r38 = LS_("rival38"); add(sfx, kick(), r38[0]["end"] - 0.6, 0.9); add(sfx, kick(), r38[1]["start"], 1.0)
+    for k in range(6): add(sfx, noise(0.05, 0.015), r38[1]["start"] + k * 0.22, 0.45)
+if "bilal38" in SPN:
+    b38 = LS_("bilal38"); add(sfx, WHOOSH, b38[0]["start"], 0.6); add(sfx, CHIME, b38[0]["start"] + 1.6, 0.4)
+    add(sfx, kick(), b38[1]["end"] - 0.5, 1.0); add(sfx, scrape(0.4), b38[1]["end"] - 0.5, 0.4)
+    for k in range(3): add(sfx, beep([880, 660][k % 2], 0.18, 0.3), b38[1]["end"] - 0.3 + k * 0.22)
+if "ground38" in SPN:
+    g38 = LS_("ground38"); add(sfx, cheer38(1.6), g38[0]["start"], 0.25); add(sfx, cheer38(2.0), g38[1]["start"] + 1.0, 0.3)
+    add(sfx, noise(0.04, 0.008), g38[2]["start"], 1.0); add(sfx, kick(), g38[2]["start"], 0.7); add(sfx, cheer38(1.4), g38[2]["start"] + 0.1, 0.45)
+    for k in range(4): add(sfx, beep(900 + k * 120, 0.06, 0.35), g38[3]["start"] + 1.0 + k * 0.22)
+if "ammi38" in SPN:
+    a38 = LS_("ammi38"); add(sfx, kick(), a38[0]["start"] + 0.9, 0.8); add(sfx, WHOOSH, a38[1]["start"] - 0.2, 0.5)
+    add(sfx, CHIME, a38[2]["start"], 0.6); add(sfx, CHIME, a38[2]["start"] + 0.25, 0.4)
+if "permit38" in SPN:
+    p38 = LS_("permit38")
+    for k in range(7): add(sfx, noise(0.05, 0.015), p38[0]["start"] + k * 0.13, 0.5)
+    add(sfx, scrape(1.8), p38[0]["start"] + 0.2, 0.25); add(sfx, TICK, p38[0]["start"], 0.6)
+    add(sfx, kick(), p38[0]["end"] - 0.5, 1.0); add(sfx, kick(), p38[1]["start"], 1.0); add(sfx, CHIME, p38[1]["start"] + 0.1, 0.6)
+if "win38" in SPN:
+    w38 = LS_("win38"); add(sfx, CHIME, w38[0]["start"] + 1.4, 0.5)
+    add(sfx, CHIME, w38[1]["start"], 0.7); add(sfx, CHIME, w38[1]["start"] + 0.2, 0.5)
+if "cliff38" in SPN:
+    c38 = LS_("cliff38"); add(sfx, WHOOSH, c38[0]["start"], 0.6)
+    add(sfx, kick(), c38[0]["start"] + 0.9, 1.0); add(sfx, noise(0.5, 0.2), c38[0]["start"] + 0.9, 0.4)
+    for k in range(3): add(sfx, kick(), c38[0]["start"] + 1.4 + k * 0.45, 0.6)
+
 HOOK = _DAY >= 15 or "hook" in (json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {})
 if HOOK:
     n_ = int(0.9 * SR); x_ = np.arange(n_) / SR
