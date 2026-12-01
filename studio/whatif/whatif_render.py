@@ -1703,6 +1703,200 @@ def sc_end_oxy(img, t, lt):
     img.alpha_composite(bg_street("day"))
     draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
 
+# ======================= EPISODE 11: Chand Gayab (one night without the moon; the moon isn't going anywhere - supermoon on 24 Dec 2026)
+def moon_disc(img, cx, cy, r, a=1.0, glow=True):
+    if a <= 0.02 or r < 2: return
+    if glow:
+        g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        gd.ellipse([cx - r * 2, cy - r * 2, cx + r * 2, cy + r * 2], fill=(230, 235, 255, int(90 * a)))
+        img.alpha_composite(g.filter(ImageFilter.GaussianBlur(50)))
+    m = Image.new("RGBA", (int(2 * r) + 20, int(2 * r) + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(m); o = 10
+    d.ellipse([o, o, o + 2 * r, o + 2 * r], fill=(245, 242, 220, int(255 * a)), outline=(200, 195, 170, int(255 * a)), width=max(2, int(r / 25)))
+    for fx, fy, fr in ((0.35, 0.4, 0.16), (0.65, 0.3, 0.1), (0.6, 0.65, 0.18), (0.3, 0.72, 0.08)):
+        d.ellipse([o + 2 * r * fx - r * fr, o + 2 * r * fy - r * fr, o + 2 * r * fx + r * fr, o + 2 * r * fy + r * fr], fill=(215, 210, 185, int(255 * a)))
+    img.alpha_composite(m, (int(cx - r - o), int(cy - r - o)))
+def ghost_ring(img, cx, cy, r, t):
+    d = ImageDraw.Draw(img)
+    for k in range(24):
+        a0 = k / 24 * 360 + t * 20
+        d.arc([cx - r, cy - r, cx + r, cy + r], a0, a0 + 8, fill=(150, 160, 210), width=6)
+def night_sky(img, t, n=70, seed=5):
+    img.alpha_composite(grad((6, 8, 30), (30, 30, 80))); sky_stars(img, t, n, seed, 1100)
+def bulb_pole(img, x, y, t, on=1.0):
+    d = ImageDraw.Draw(img)
+    d.rectangle([x - 14, y, x + 14, 1300], fill=(200, 170, 90), outline=INK, width=5)
+    for k in range(1, 6): d.line([(x - 14, y + k * 140), (x + 14, y + k * 140)], fill=(140, 110, 50), width=5)
+    d.line([(x, y), (x, y + 40)], fill=INK, width=6)
+    if on > 0.05:
+        g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        gd.ellipse([x - 220, y - 80, x + 220, y + 360], fill=(255, 240, 170, int(110 * on)))
+        img.alpha_composite(g.filter(ImageFilter.GaussianBlur(45)))
+    d.ellipse([x - 95, y + 40, x + 95, y + 230], fill=mixc((120, 120, 110), (255, 248, 200), on), outline=INK, width=7)
+    d.arc([x - 60, y + 70, x + 20, y + 150], 180, 270, fill=WHITE, width=8)
+@lru_cache(None)
+def chand_sign():
+    im = Image.new("RGBA", (460, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 459, 199], radius=20, fill=(255, 210, 60), outline=INK, width=7)
+    d.text((230, 70), "BILAL KA CHAND", font=fnt("Anton-Regular.ttf", 58), fill=INK, anchor="mm")
+    d.text((230, 148), "PHOTO Rs 10", font=fnt("Anton-Regular.ttf", 54), fill=RED, anchor="mm")
+    return im
+def post_card(kind, likes, w=440):
+    """phone post: kind 'bulb' (Bilal's bulb 'moon') or 'moon' (the real moon)."""
+    im = Image.new("RGBA", (w, 640), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, 639], radius=34, fill=(25, 25, 32), outline=INK, width=8)
+    d.rectangle([24, 70, w - 24, 450], fill=(10, 12, 40))
+    d.text((w / 2, 40), "#SUPERMOON" if kind == "bulb" else "ASLI CHAND", font=fnt("Poppins-Black.ttf", 34), fill=WHITE, anchor="mm")
+    if kind == "bulb":
+        d.rectangle([w / 2 - 8, 330, w / 2 + 8, 450], fill=(200, 170, 90))
+        d.ellipse([w / 2 - 110, 120, w / 2 + 110, 340], fill=(255, 250, 200)); d.ellipse([w / 2 - 70, 150, w / 2 - 20, 200], fill=WHITE)
+    else:
+        d.ellipse([w / 2 + 70, 190, w / 2 + 92, 212], fill=(245, 242, 220))   # tiny dot: phone camera photo of the moon
+    d.text((40, 520), "❤", font=fnt("Poppins-Black.ttf", 60), fill=RED, anchor="lm") if False else d.ellipse([40, 495, 90, 545], fill=RED)
+    d.text((110, 520), f"{likes:,}", font=fnt("Anton-Regular.ttf", 70), fill=WHITE, anchor="lm")
+    d.text((w / 2, 600), "LIKES", font=fnt("Poppins-Black.ttf", 30), fill=(170, 170, 180), anchor="mm")
+    return im
+@lru_cache(None)
+def card11():
+    im = Image.new("RGBA", (800, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 799, 599], radius=32, fill=(252, 250, 245), outline=INK, width=8)
+    d.rounded_rectangle([0, 0, 799, 120], radius=32, fill=INK); d.rectangle([0, 80, 799, 120], fill=INK)
+    d.text((400, 62), "SACH KYA HAI?", font=fnt("Anton-Regular.ttf", 60), fill=WHITE, anchor="mm")
+    d.text((400, 210), "CHAND GAYAB?", font=fnt("Anton-Regular.ttf", 90), fill=INK, anchor="mm")
+    d.text((400, 310), "SIRF KAHANI!", font=fnt("Anton-Regular.ttf", 90), fill=GRN, anchor="mm")
+    d.text((400, 440), "AGLA SUPERMOON:", font=fnt("Poppins-Black.ttf", 44), fill=(120, 120, 130), anchor="mm")
+    d.text((400, 520), "24 DECEMBER 2026", font=fnt("Poppins-Black.ttf", 56), fill=(60, 120, 255), anchor="mm")
+    return im
+
+def sc_hook_moon(img, t, lt):
+    (v0,) = L("hook_moon")
+    night_sky(img, t); roof_floor(img)
+    ct = word_t(v0, "chand", v0["start"] + 1.6)
+    if t < ct - 0.1: moon_disc(img, 760, 430, 150)
+    else:
+        q = (t - ct + 0.1) / 0.4
+        moon_disc(img, 760, 430, 150 * max(0, 1 - eo(q)), max(0, 1 - q))
+        if q > 0.6: ghost_ring(img, 760, 430, 150, t)
+        stamp(img, "CHAND GAYAB!", W / 2, 760, t - ct + 0.1, RED, -6, 110); shake(img, t, ct, 20, 0.4)
+        paste_c(img, emoji("😱", 120), 870, 960, eob((t - ct) / 0.25), rot=10 * math.sin(t * 4))
+    draw_char(img, "H", 330, 1060, t, "shock", 0.92, arms=(-150, 150))
+    shake(img, t, 0.0, 18, 0.5)
+    pt = word_t(v0, "poori", v0["end"] - 1.2)
+    if t > pt - 0.1: paste_c(img, pill("POORI RAAT!", 56, YEL, INK), 780, 1180, eob((t - pt + 0.1) / 0.25), rot=-3)
+
+def sc_roof_moon(img, t, lt):
+    vn, vh = L("roof_moon")
+    night_sky(img, t, 60, 6); roof_floor(img)
+    ghost_ring(img, 760, 400, 140, t)
+    paste_c(img, pill("?", 70, WHITE, INK), 760, 400, 0.9 + 0.08 * math.sin(t * 5))
+    if t < vh["start"]:
+        draw_char(img, "H", 360, 1060, t, "happy" if t < word_t(vn, "lekin", vn["end"] - 1.2) else "shock", 0.92, arms=(-20, -140), hold=hold_phone8)
+        st = word_t(vn, "supermoon", vn["start"] + 0.5)
+        if t > st - 0.1: paste_c(img, pill("SUPERMOON PHOTO 📸" if False else "SUPERMOON KI PHOTO", 46, WHITE, (60, 120, 255)), W / 2, 260, eob((t - st + 0.1) / 0.3), rot=-2)
+        nt = word_t(vn, "nahi", vn["end"] - 0.4)
+        if t > nt - 0.1: stamp(img, "CHAND HI NAHI!", W / 2, 640, t - nt + 0.1, RED, -5, 100); shake(img, t, nt, 16, 0.35)
+    else:
+        q = t - vh["start"]
+        draw_char(img, "H", 360, 1060, t, "shock", 0.92, arms=(-150, 150))
+        for j in range(3): paste_c(img, emoji("❓", 90), 600 + j * 150, 700 + 20 * math.sin(t * 4 + j), eob((q - j * 0.15) / 0.25), rot=10 * math.sin(t * 3 + j))
+        kt = word_t(vh, "kis", vh["start"] + 1.2)
+        if t > kt - 0.1: paste_c(img, pill("KIS NE UTHA LIYA?!", 52, YEL, INK), W / 2, 260, eob((t - kt + 0.1) / 0.3), rot=2)
+
+def sc_beach_moon(img, t, lt):
+    (vn,) = L("beach_moon"); k = t - vn["start"]
+    night_sky(img, t, 50, 7)
+    d = ImageDraw.Draw(img)
+    pt = word_t(vn, "paani", vn["start"] + 1.4)
+    rise = 120 if t < pt else 120 - 95 * eo((t - pt) / 1.2)   # how high the water climbs: almost nothing without the moon
+    lvl = 1060 - rise * (0.5 + 0.5 * math.sin(k * 1.6))
+    d.rectangle([0, lvl, W, 1300], fill=(25, 60, 110))
+    for x in range(-40, W, 120): d.arc([x + 30 * math.sin(t * 2), lvl - 10, x + 80 + 30 * math.sin(t * 2), lvl + 25], 200, 340, fill=(150, 190, 230), width=5)
+    d.rectangle([0, 1300, W, H], fill=(150, 130, 100))
+    # level pole
+    d.rectangle([800, 760, 830, 1300], fill=(230, 230, 230), outline=INK, width=4)
+    for j in range(8): d.line([(800, 800 + j * 60), (850, 800 + j * 60)], fill=RED if j < 3 else INK, width=6)
+    draw_char(img, "H", 330, 1140, t, "shock" if t > pt else "n", 0.8, arms=(-20, 20))
+    paste_c(img, pill("SAMANDAR", 48, WHITE, INK), W / 2, 260, eob(k / 0.3), rot=-2)
+    if t > pt - 0.1:
+        stamp(img, "PAANI BOHAT KAM CHADHA!", W / 2, 440, t - pt + 0.1, RED, -4, 80)
+        paste_c(img, emoji("🌊", 100), 900, 640, eob((t - pt) / 0.25))
+    ct = word_t(vn, "chand", vn["end"] - 1.4)
+    if t > ct - 0.1:
+        q = t - ct + 0.1
+        paste_c(img, pill("PAANI KO CHAND KHEENCHTA HAI", 40, YEL, INK), W / 2, 620, eob(q / 0.3), rot=2)
+        ghost_ring(img, 560, 800, 70, t); paste_c(img, emoji("❌", 80), 560, 800, eob((q - 0.2) / 0.25))
+
+def sc_bulb_moon(img, t, lt):
+    vn, vl, b = L("bulb_moon")
+    night_sky(img, t, 40, 8); dark(img, 20)
+    d = ImageDraw.Draw(img); d.rectangle([0, 1250, W, H], fill=(70, 60, 70))
+    bt = word_t(vn, "bulb", vn["end"] - 1.2)
+    up = 0 if t < bt - 0.3 else eo((t - bt + 0.3) / 0.6)
+    bulb_pole(img, 700, int(1150 - 750 * up), t, up)
+    if t < vl["start"]:
+        draw_char(img, "L", 480, 1060, t, "det", 0.9, arms=(-150, -60))
+        draw_char(img, "H", 160, 1100, t, "n", 0.72, arms=(-20, 20))
+        if up > 0.9: stamp(img, "BULB = CHAND?!", W / 2, 260, t - bt - 0.4, YEL, -5, 100)
+    else:
+        q = t - vl["start"]
+        paste_c(img, chand_sign(), 430, 760, eob(q / 0.3), rot=-4)
+        draw_char(img, "L", 430, 1060, t, "happy", 0.9, arms=(-150, 30), laugh=True)
+        for j, (who, x) in enumerate((("A", 880), ("B", 1010))):
+            draw_char(img, who, x, 1110, t, "happy", 0.62, arms=(-20, 20))
+        if t > b["start"]:
+            k = t - b["start"]
+            stamp(img, "Rs 10!", W / 2, 260, k, GRN, -6, 120); shake(img, t, b["start"], 16, 0.35)
+            for j in range(3): paste_c(img, notes_img(10, 200), 200 + j * 200, 560 - 120 * eo((k - j * 0.1) / 0.5), eob((k - j * 0.1) / 0.2), rot=-10 + j * 10)
+
+def sc_twist_moon(img, t, lt):
+    (vn,) = L("twist_moon")
+    night_sky(img, t, 70, 5); roof_floor(img)
+    wt = word_t(vn, "chand", vn["start"] + 1.2)
+    back = t > wt - 0.1
+    if back:
+        q = (t - wt + 0.1) / 0.5
+        moon_disc(img, 760, 420, 150 * min(1, eob(q)), min(1, q))
+    for who, x, sc_ in (("A", 170, 0.7), ("H", 470, 0.9), ("L", 900, 0.72)):
+        draw_char(img, who, x, 1080 if who != "H" else 1060, t, "happy" if back else "n", sc_, arms=(-150, 150) if back else (-20, 20), laugh=back)
+    if back: stamp(img, "CHAND WAPIS!", W / 2, 260, t - wt + 0.1, GRN, -5, 110)
+    lt_ = word_t(vn, "lekin", vn["end"] - 1.6)
+    if t > lt_ - 0.1:
+        img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(120 * eo((t - lt_) / 0.4)))))
+        paste_c(img, glow_text("LEKIN…", "Anton-Regular.ttf", 160, YEL, (230, 60, 70)), W / 2, 640, eob((t - lt_ + 0.1) / 0.25), rot=-3)
+
+def sc_likes_moon(img, t, lt):
+    vn, vh, b = L("likes_moon")
+    img.alpha_composite(grad((20, 20, 50), (60, 40, 110))); sky_stars(img, t, 30)
+    k = t - vn["start"]
+    ht = word_t(vn, "hazaar", vn["end"] - 0.8)
+    n = int(10000 * eo(max(0, (t - vn["start"] - 0.6) / max(0.5, ht - vn["start"] - 0.6))))
+    paste_c(img, post_card("bulb", n), 290, 640, 0.85 * eob(k / 0.3), rot=-4)
+    if t > ht - 0.1: stamp(img, "10,000 LIKES!", 290, 275, t - ht + 0.1, RED, -6, 66)
+    if t >= vh["start"]:
+        q = t - vh["start"]
+        paste_c(img, post_card("moon", 2), 790, 660, 0.85 * eob(q / 0.3), rot=4)
+        st = word_t(vh, "sirf", vh["end"] - 1.0)
+        if t > st - 0.1: stamp(img, "SIRF 2!", 790, 285, t - st + 0.1, RED, 6, 72)
+    if t < b["start"]:
+        draw_char(img, "H", 540, 1230, t, "shock" if t > ht else "n", 0.7, arms=(-20, 20))
+    else:
+        q = t - b["start"]
+        draw_char(img, "L", 280, 1230, t, "happy", 0.68, arms=(-150, 150), laugh=True)
+        draw_char(img, "H", 780, 1230, t, "sad", 0.7, arms=(-20, 20)); tears(img, 772, 1200, q, 30)
+        shake(img, t, b["start"], 20, 0.4)
+        paste_c(img, emoji("😂", 100), 540, 1000, eob(q / 0.25)); paste_c(img, emoji("😭", 100), 1000, 1000, eob((q - 0.05) / 0.25))
+
+def sc_truth_moon(img, t, lt):
+    (v1,) = L("truth_moon"); k = t - v1["start"]
+    night_sky(img, t, 50, 9); moon_disc(img, 860, 300, 90)
+    paste_c(img, card11(), W / 2, 760, 0.95 * eob(k / 0.3), rot=-2)
+    draw_char(img, "H", 230, 1190, t, "happy", 0.7, arms=(-20, 20))
+    dt = word_t(v1, "24", v1["end"] - 1.4)
+    if t > dt - 0.1: paste_c(img, pill("CHHAT PE ZAROOR DEKHNA!", 44, GRN, WHITE), 680, 1150, eob((t - dt + 0.1) / 0.3), rot=3)
+
+def sc_end_moon(img, t, lt):
+    night_sky(img, t, 60, 5); roof_floor(img); moon_disc(img, 780, 400, 130)
+    draw_char(img, "H", 360, 1060, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
+
 
 WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "shop_net": sc_shop_net, "city_net": sc_city_net,
          "roof_net": sc_roof_net, "back_net": sc_back_net,
@@ -1723,7 +1917,9 @@ WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "s
          "hook_sun": sc_hook_sun, "bed_sun": sc_bed_sun, "street_sun": sc_street_sun, "cold_sun": sc_cold_sun,
          "twist_sun": sc_twist_sun, "truth_sun": sc_truth_sun, "end_sun": sc_end_sun,
          "hook_oxy": sc_hook_oxy, "kitchen_oxy": sc_kitchen_oxy, "street_oxy": sc_street_oxy, "ears_oxy": sc_ears_oxy,
-         "twist_oxy": sc_twist_oxy, "truth_oxy": sc_truth_oxy, "end_oxy": sc_end_oxy}
+         "twist_oxy": sc_twist_oxy, "truth_oxy": sc_truth_oxy, "end_oxy": sc_end_oxy,
+         "hook_moon": sc_hook_moon, "roof_moon": sc_roof_moon, "beach_moon": sc_beach_moon, "bulb_moon": sc_bulb_moon,
+         "twist_moon": sc_twist_moon, "likes_moon": sc_likes_moon, "truth_moon": sc_truth_moon, "end_moon": sc_end_moon}
 SC.update(WI_SC)
 
 exec(compile(_MAIN + _main, HR, "exec"), globals())

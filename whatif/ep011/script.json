@@ -1,0 +1,132 @@
+[
+{
+"who": "N",
+"mode": "vo",
+"scene": "hook_moon",
+"dev": "[excited] اچانک… آسمان سے چاند غائب! پوری رات کے لیے!",
+"rom": "Achanak… aasmaan se CHAND GAYAB! Poori raat ke liye!",
+"sfx": [
+"hum"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "title",
+"dev": "[curious] سوچو… ایک رات چاند نہ ہو… تو کیا ہوگا؟",
+"rom": "Socho… ek raat chand na ho… toh kya hoga?",
+"sfx": [
+"whoosh"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "roof_moon",
+"dev": "[curious] حامد سپر مون کی فوٹو لینے چھت پر گیا… لیکن چاند ہی نہیں!",
+"rom": "Hamid supermoon ki photo lene chhat pe gaya… lekin chand hi nahi!",
+"stamp": "RAAT 8 BAJE",
+"pause": 0.3
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "roof_moon",
+"dev": "ابھی تو یہیں تھا… کس نے اٹھا لیا؟",
+"rom": "Abhi toh yahin tha… kis ne utha liya?"
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "beach_moon",
+"dev": "[curious] اور سمندر پر؟ پانی کا چڑھنا بہت کم! پانی کو زیادہ تر چاند ہی کھینچتا ہے!",
+"rom": "Aur samandar pe? Paani ka chadhna bohat kam! Paani ko zyada tar chand hi kheenchta hai!",
+"stamp": "1 GHANTA BAAD",
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "bulb_moon",
+"dev": "[curious] اور پھر… بلال نے بانس پر گول بلب لٹکا دیا!",
+"rom": "Aur phir… Bilal ne baans pe gol bulb latka diya!",
+"stamp": "AADHI RAAT"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bulb_moon",
+"dev": "[excited] بلال کا چاند! فوٹو صرف دس روپے!",
+"rom": "Bilal ka chand! Photo sirf 10 rupay!"
+},
+{
+"who": "L",
+"mode": "beat",
+"scene": "bulb_moon",
+"dev": "",
+"rom": "",
+"sfx": [
+"cash"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "twist_moon",
+"dev": "[excited] اگلی رات… چاند واپس! لیکن اصل ٹوئسٹ اب آیا…",
+"rom": "Agli raat… CHAND WAPIS! Lekin asli twist ab aaya…",
+"stamp": "AGLI RAAT",
+"sfx": [
+"chime"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "likes_moon",
+"dev": "[whispers] بلال کے بلب والی فوٹو پر… دس ہزار لائکس!",
+"rom": "Bilal ke bulb wali photo pe… 10 hazaar likes!",
+"sfx": [
+"dings"
+],
+"pause": 0.3
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "likes_moon",
+"dev": "اور اصلی چاند کی فوٹو پر… صرف دو لائک!",
+"rom": "Aur asli chand ki photo pe… sirf 2 like!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "likes_moon",
+"dev": "",
+"rom": "",
+"sfx": [
+"boom"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "truth_moon",
+"dev": "[curious] ویسے چاند کہیں نہیں جا رہا… چوبیس دسمبر کو سپر مون ہے!",
+"rom": "Waise chand kahin nahi ja raha… 24 December ko supermoon hai!",
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "end_moon",
+"dev": "[curious] اب آپ بتاؤ… ایک رات بنا چاند… آپ کیا کرو گے؟ کمنٹ کرو، اور فالو کرو!",
+"rom": "Ab aap batao… ek raat bina chand… aap kya karoge? Comment karo, aur follow karo!",
+"final": true
+}
+]
