@@ -1,0 +1,23 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook37", "dev": "کمیٹی ہمارا ٹھیلا لے گئی!", "rom": "Committee hamara thela le gayi!"},
+{"who": "H", "mode": "vo", "scene": "daycard", "dev": "دن سینتیس۔", "rom": "Din saintees."},
+{"who": "H", "mode": "talk", "scene": "chase37", "dev": "رکو! رکو! ٹھیلا ہمارا ہے!", "rom": "Ruko! Ruko! Thela hamara hai!"},
+{"who": "H", "mode": "vo", "scene": "chase37", "dev": "گاڑی نکل گئی… اور میں سڑک پر!", "rom": "Gaari nikal gayi… aur main sarak par!"},
+{"who": "S", "mode": "talk", "scene": "chase37", "dev": "[panicked] گیارہ بجے ابو کا آرڈر ہے… بیس کپ!", "rom": "Gyarah baje Abbu ka order hai… bees cup!"},
+{"who": "H", "mode": "vo", "scene": "godown37", "dev": "کمیٹی کا گودام… ٹھیلا اندر بند!", "rom": "Committee ka godaam… thela andar band!"},
+{"who": "H", "mode": "beat", "scene": "godown37", "dev": "", "rom": "", "dur": 0.6},
+{"who": "H", "mode": "vo", "scene": "godown37", "dev": "جرمانہ… دو ہزار روپے!", "rom": "Jurmana… do hazaar rupay!"},
+{"who": "H", "mode": "vo", "scene": "godown37", "dev": "اور جیب میں صرف چودہ سو!", "rom": "Aur jeb mein sirf chaudah sau!"},
+{"who": "L", "mode": "talk", "scene": "bilal37", "dev": "[excited] فکر نہ کر! دیوار پھلانگ کر لے آتے ہیں!", "rom": "Fikar na kar! Deewar phalaang kar le aate hain!"},
+{"who": "H", "mode": "talk", "scene": "bilal37", "dev": "پاگل ہے؟ پھر ہم بھی اندر بند!", "rom": "Pagal hai? Phir hum bhi andar band!"},
+{"who": "S", "mode": "talk", "scene": "split37", "dev": "[firm] ٹھیلا دونوں کا… جرمانہ بھی آدھا آدھا!", "rom": "Thela dono ka… jurmana bhi aadha aadha!"},
+{"who": "H", "mode": "vo", "scene": "split37", "dev": "ہزار میرا، ہزار صادیہ کا… ٹھیلا آزاد!", "rom": "Hazaar mera, hazaar Sadia ka… thela azaad!"},
+{"who": "H", "mode": "vo", "scene": "office37", "dev": "دس بج کر اٹھاون… بیس کپ لے کر دوڑ!", "rom": "Das baj kar athaavan… bees cup le kar daud!"},
+{"who": "H", "mode": "beat", "scene": "office37", "dev": "", "rom": "", "dur": 0.6},
+{"who": "F", "mode": "talk", "scene": "office37", "dev": "[surprised] ایک منٹ پہلے؟ واہ… پکے بزنس والے!", "rom": "Ek minute pehle? Waah… pakke business wale!"},
+{"who": "H", "mode": "vo", "scene": "win37", "dev": "چار سو میرے… جیب میں آٹھ سو!", "rom": "Chaar sau mere… jeb mein aath sau!"},
+{"who": "H", "mode": "vo", "scene": "win37", "dev": "آج بھی بچ گئے!", "rom": "Aaj bhi bach gaye!"},
+{"who": "H", "mode": "vo", "scene": "cliff37", "dev": "پر ٹھیلے پر نوٹس چپکا تھا…", "rom": "Par thele par notice chipka tha…"},
+{"who": "S", "mode": "talk", "scene": "cliff37", "dev": "[shocked] پرمٹ… پانچ ہزار روپے؟!", "rom": "Permit… paanch hazaar rupay?!"},
+{"who": "H", "mode": "vo", "scene": "cliff37", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]

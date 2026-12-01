@@ -1055,6 +1055,40 @@ if "cliff36" in SPN:
     for k in range(3): add(sfx, kick(), c36[1]["start"] + 0.4 + k * 0.5, 0.7)
     add(sfx, scrape(0.8), c36[1]["start"] + 0.5, 0.4)
 
+# ---- Day 37: truck engine + siren blips, running footsteps, padlock clank, challan stamp, bars slam gag, notes whoosh, clock ticks, notice sting
+if "hook37" in SPN:
+    h37 = LS_("hook37"); add(sfx, engine(1.6), h37[0]["start"], 0.5)
+    for k in range(3): add(sfx, beep([880, 660][k % 2], 0.2, 0.35), h37[0]["start"] + 0.5 + k * 0.26)
+if "chase37" in SPN:
+    c37 = LS_("chase37"); add(sfx, engine(2.0), c37[0]["start"], 0.5)
+    for k in range(8): add(sfx, noise(0.05, 0.015), c37[0]["start"] + k * 0.3, 0.5)
+    add(sfx, sad_trombone(), c37[1]["start"] + 1.6, 0.18); add(sfx, WHOOSH, c37[2]["start"], 0.5)
+    for k in range(5): add(sfx, TICK, c37[2]["start"] + 0.3 + k * 0.35, 0.35)
+if "godown37" in SPN:
+    g37 = LS_("godown37"); add(sfx, kick(), g37[0]["end"] - 0.5, 0.8); add(sfx, noise(0.2, 0.05), g37[0]["end"] - 0.5, 0.4)
+    add(sfx, kick(), g37[1]["start"], 1.0); add(sfx, kick(), g37[2]["start"] + 0.9, 0.8)
+    add(sfx, sad_trombone(), g37[3]["start"] + 1.0, 0.2)
+if "bilal37" in SPN:
+    b37 = LS_("bilal37"); add(sfx, WHOOSH, b37[0]["start"], 0.6); add(sfx, CHIME, b37[0]["start"] + 0.3, 0.3)
+    add(sfx, kick(), b37[1]["end"] - 0.55, 1.0); add(sfx, scrape(0.4), b37[1]["end"] - 0.55, 0.4)
+if "split37" in SPN:
+    s37 = LS_("split37"); add(sfx, kick(), s37[0]["start"] + 1.5, 0.7)
+    add(sfx, WHOOSH, s37[1]["start"] + 0.6, 0.5); add(sfx, WHOOSH, s37[1]["start"] + 0.9, 0.5)
+    add(sfx, CHIME, s37[1]["end"] - 0.8, 0.7); add(sfx, scrape(0.6), s37[1]["end"] - 0.7, 0.3)
+if "office37" in SPN:
+    o37 = LS_("office37")
+    for k in range(9): add(sfx, noise(0.05, 0.015), o37[0]["start"] + k * 0.28, 0.5)
+    add(sfx, TICK, o37[1]["start"], 0.8); add(sfx, kick(), o37[1]["start"] + 0.05, 0.8); add(sfx, CHIME, o37[1]["start"] + 0.1, 0.5)
+    add(sfx, kick(), o37[2]["start"] + 2.0, 0.8); add(sfx, CHIME, o37[2]["start"] + 2.1, 0.5)
+if "win37" in SPN:
+    w37 = LS_("win37")
+    for k in range(4): add(sfx, beep(900 + k * 120, 0.06, 0.35), w37[0]["start"] + 0.2 + k * 0.25)
+    add(sfx, CHIME, w37[1]["start"], 0.7); add(sfx, CHIME, w37[1]["start"] + 0.2, 0.5)
+if "cliff37" in SPN:
+    c37b = LS_("cliff37"); add(sfx, WHOOSH, c37b[0]["start"] + 0.8, 0.6)
+    add(sfx, kick(), c37b[1]["start"] + 0.8, 1.0); add(sfx, noise(0.5, 0.2), c37b[1]["start"] + 0.8, 0.4)
+    for k in range(3): add(sfx, kick(), c37b[1]["start"] + 1.2 + k * 0.45, 0.6)
+
 HOOK = _DAY >= 15 or "hook" in (json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {})
 if HOOK:
     n_ = int(0.9 * SR); x_ = np.arange(n_) / SR

@@ -1,0 +1,4 @@
+{"day": 37, "city": "Karachi", "money": 800, "money_start": 1400, "title": "Thela Gaya!", "diary_follow": false,
+ "hook": {"text": "THELA GAYA!", "emoji": "🚨", "sub": "COMMITTEE LE GAYI!"},
+ "thumb": {"t": 12.3, "l1": "JURMANA Rs 2,000…", "l2": "THELA WAPAS?", "emoji": "🔒", "tag": "Rs 2,000", "mood": "shock"},
+ "money_steps": [[12, 400, 1.6], [16, 800, 0.9]]}
