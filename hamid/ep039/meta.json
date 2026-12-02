@@ -1,0 +1,4 @@
+{"day": 39, "city": "Karachi", "money": 400, "money_start": 0, "title": "Seth Ka Gussa", "diary_follow": false,
+ "hook": {"text": "SETH KA GUSSA!", "emoji": "😡", "sub": "Rs 5,000 AAJ HI?"},
+ "thumb": {"t": 10.3, "l1": "SETH: Rs 5,000…", "l2": "THELA BAND?", "emoji": "💸", "tag": "JEB: Rs 0", "mood": "shock"},
+ "money_steps": [[19, 400, 1.2]]}

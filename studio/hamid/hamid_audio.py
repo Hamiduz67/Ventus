@@ -1127,6 +1127,35 @@ if "cliff38" in SPN:
     add(sfx, kick(), c38[0]["start"] + 0.9, 1.0); add(sfx, noise(0.5, 0.2), c38[0]["start"] + 0.9, 0.4)
     for k in range(3): add(sfx, kick(), c38[0]["start"] + 1.4 + k * 0.45, 0.6)
 
+# ---- Day 39: Seth's anger stings, kettle snatch, cooker seeti + chai splash/rain gag, slurp, deal chimes, free-chai sting
+if "hook39" in SPN:
+    h39 = LS_("hook39"); add(sfx, kick(), h39[0]["start"] + 2.0, 0.6)
+if "rauf39" in SPN:
+    r39 = LS_("rauf39"); add(sfx, WHOOSH, r39[0]["start"], 0.5); add(sfx, kick(), r39[0]["end"] - 0.6, 0.8)
+    add(sfx, kick(), r39[2]["end"] - 0.9, 1.0); add(sfx, noise(0.3, 0.12), r39[2]["end"] - 0.9, 0.35)
+if "ketli39" in SPN:
+    k39 = LS_("ketli39"); add(sfx, scrape(0.4), k39[0]["start"] + 1.0, 0.5); add(sfx, WHOOSH, k39[0]["start"] + 1.0, 0.5)
+    add(sfx, sad_trombone(), k39[1]["start"] - 0.2, 0.22)
+    for k in range(4): add(sfx, TICK, k39[2]["start"] + 0.3 + k * 0.4, 0.4)
+if "bilal39" in SPN:
+    b39 = LS_("bilal39"); add(sfx, WHOOSH, b39[0]["start"], 0.6); add(sfx, CHIME, b39[0]["start"] + 1.2, 0.4)
+    add(sfx, whistle(1.2), b39[1]["start"] + 0.05, 0.35); add(sfx, kick(), b39[2]["start"] - 0.2, 1.0); add(sfx, noise(0.5, 0.2), b39[2]["start"] - 0.2, 0.5)
+    add(sfx, rainfx(2.6), b39[2]["start"], 0.3)
+if "hotel39" in SPN:
+    o39 = LS_("hotel39"); add(sfx, WHOOSH, o39[0]["start"], 0.4); add(sfx, noise(0.45, 0.25), o39[2]["start"], 0.3)
+    add(sfx, CHIME, o39[3]["start"], 0.6); add(sfx, CHIME, o39[3]["start"] + 0.2, 0.4)
+if "deal39" in SPN:
+    d39 = LS_("deal39")
+    for k in range(3): add(sfx, beep(900 + k * 120, 0.06, 0.35), d39[0]["start"] + 1.6 + k * 0.25)
+    add(sfx, kick(), d39[1]["start"] + 0.9, 0.9); add(sfx, CHIME, d39[1]["start"] + 1.0, 0.5); add(sfx, scrape(0.3), d39[2]["start"] + 0.6, 0.4)
+if "win39" in SPN:
+    w39 = LS_("win39"); add(sfx, kick(), w39[0]["start"], 0.8); add(sfx, CHIME, w39[0]["start"] + 1.0, 0.5)
+    add(sfx, CHIME, w39[1]["start"], 0.7); add(sfx, CHIME, w39[1]["start"] + 0.2, 0.5)
+if "cliff39" in SPN:
+    c39 = LS_("cliff39"); add(sfx, WHOOSH, c39[0]["start"], 0.6)
+    add(sfx, kick(), c39[0]["start"] + 1.8, 1.0); add(sfx, noise(0.5, 0.2), c39[0]["start"] + 1.8, 0.4)
+    for k in range(3): add(sfx, kick(), c39[0]["start"] + 2.3 + k * 0.45, 0.6)
+
 HOOK = _DAY >= 15 or "hook" in (json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {})
 if HOOK:
     n_ = int(0.9 * SR); x_ = np.arange(n_) / SR
