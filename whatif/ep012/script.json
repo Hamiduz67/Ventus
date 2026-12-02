@@ -1,0 +1,136 @@
+[
+{
+"who": "N",
+"mode": "vo",
+"scene": "hook_fric",
+"dev": "[excited] اچانک… دنیا سے فرکشن غائب! صرف دس سیکنڈ کے لیے!",
+"rom": "Achanak… duniya se FRICTION GAYAB! Sirf 10 second ke liye!",
+"sfx": [
+"hum"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "title",
+"dev": "[curious] سوچو… رگڑ ہی نہ ہو… تو کیا ہوگا؟",
+"rom": "Socho… ragad hi na ho… toh kya hoga?",
+"sfx": [
+"whoosh"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "slip_fric",
+"dev": "[curious] حامد نے قدم رکھا… اور سیدھا پھسل گیا! چلنا ہی ناممکن!",
+"rom": "Hamid ne qadam rakha… aur seedha phisal gaya! Chalna hi naamumkin!",
+"stamp": "1 SECOND",
+"pause": 0.3
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "slip_fric",
+"dev": "یہ فرش ہے یا برف؟",
+"rom": "Yeh farsh hai ya baraf?"
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "kitchen_fric",
+"dev": "[curious] اور کچن میں؟ امی کے ہاتھ سے بیلن پھسلا… اور سیدھا حامد کے سر پر!",
+"rom": "Aur kitchen mein? Ammi ke haath se belan phisla… aur seedha Hamid ke sar pe!",
+"stamp": "3 SECOND"
+},
+{
+"who": "A",
+"voice": "W",
+"mode": "talk",
+"scene": "kitchen_fric",
+"dev": "[laughs] میں نے نہیں پھینکا!",
+"rom": "Main ne nahi phenka!"
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "bike_fric",
+"dev": "[excited] اور پھر… بلال کی بائیک! بریک لگائی… لیکن بائیک رکی ہی نہیں!",
+"rom": "Aur phir… Bilal ki bike! Brake lagayi… lekin bike ruki hi nahi!",
+"stamp": "5 SECOND"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bike_fric",
+"dev": "[shouting] بریک کام نہیں کر رہی! بچاؤ!",
+"rom": "Brake kaam nahi kar rahi! Bachao!"
+},
+{
+"who": "L",
+"mode": "beat",
+"scene": "bike_fric",
+"dev": "",
+"rom": "",
+"sfx": [
+"whoosh"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "twist_fric",
+"dev": "[excited] دسویں سیکنڈ… رگڑ واپس! لیکن اصل ٹوئسٹ اب آیا…",
+"rom": "Daswein second… RAGAD WAPIS! Lekin asli twist ab aaya…",
+"stamp": "10 SECOND",
+"sfx": [
+"chime"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "naara_fric",
+"dev": "[whispers] حامد کا ناڑا… دس سیکنڈ میں کھل چکا تھا!",
+"rom": "Hamid ka naara… 10 second mein khul chuka tha!",
+"pause": 0.3
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "naara_fric",
+"dev": "امی! کوئی رسی دو!",
+"rom": "Ammi! Koi rassi do!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "naara_fric",
+"dev": "",
+"rom": "",
+"sfx": [
+"boom"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "truth_fric",
+"dev": "[curious] ویسے اسی رگڑ سے ہم چلتے ہیں اور بریک لگتی ہے… یہ صرف کہانی ہے!",
+"rom": "Waise isi ragad se hum chalte hain aur brake lagti hai… yeh sirf kahani hai!",
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "end_fric",
+"dev": "[curious] اب آپ بتاؤ… دس سیکنڈ بنا رگڑ… آپ کیا پکڑو گے؟ کمنٹ کرو، اور فالو کرو!",
+"rom": "Ab aap batao… 10 second bina ragad… aap kya pakdoge? Comment karo, aur follow karo!",
+"final": true
+}
+]

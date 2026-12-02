@@ -1898,6 +1898,191 @@ def sc_end_moon(img, t, lt):
     draw_char(img, "H", 360, 1060, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
 
 
+# ======================= EPISODE 12: Friction Gayab (10 second bina ragad; the classic "what if friction disappeared" - only a story)
+def char_rot(img, who, x, y, t, mood="shock", sc=0.9, arms=(-150, 150), rot=0.0, hold=None, laugh=False):
+    """draw_char, tilted by rot degrees around the feet (for slipping / sliding)."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_char(lay, who, x, y, t, mood, sc, arms=arms, hold=hold, laugh=laugh)
+    if abs(rot) > 0.1: lay = lay.rotate(rot, Image.BICUBIC, center=(x, y + 380 * sc))
+    img.alpha_composite(lay)
+def ice_shine(img, y0, t, a=1.0):
+    """slippery shiny floor: white streaks sliding sideways."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rectangle([0, y0, W, H], fill=(190, 230, 255, int(80 * a)))
+    for j in range(9):
+        x = ((j * 173 + t * 420) % (W + 400)) - 200; y = y0 + 40 + (j * 61) % (H - y0 - 80)
+        d.line([(x, y), (x + 160 + 40 * (j % 3), y)], fill=(255, 255, 255, int(200 * a)), width=8)
+    img.alpha_composite(lay)
+def speed_lines(img, y, t, n=6, col=(255, 255, 255), x0=0, x1=W):
+    d = ImageDraw.Draw(img)
+    for j in range(n):
+        x = x0 + ((j * 211 + t * 900) % max(1, (x1 - x0))); yy = y + (j - n / 2) * 34
+        d.line([(x, yy), (x - 140, yy)], fill=col, width=7)
+def belan_img():
+    im = Image.new("RGBA", (380, 70), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([60, 8, 320, 62], radius=26, fill=(215, 170, 110), outline=INK, width=6)
+    for x0 in (4, 316): d.rounded_rectangle([x0, 22, x0 + 60, 48], radius=12, fill=(180, 130, 80), outline=INK, width=5)
+    return im
+def stars_dizzy(img, x, y, t, n=4):
+    for j in range(n):
+        a = t * 5 + j / n * 2 * math.pi
+        paste_c(img, emoji("⭐", 54), x + math.cos(a) * 90, y + math.sin(a) * 26, 1.0)
+@lru_cache(None)
+def card12():
+    im = Image.new("RGBA", (800, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 799, 599], radius=32, fill=(252, 250, 245), outline=INK, width=8)
+    d.rounded_rectangle([0, 0, 799, 120], radius=32, fill=INK); d.rectangle([0, 80, 799, 120], fill=INK)
+    d.text((400, 62), "SACH KYA HAI?", font=fnt("Anton-Regular.ttf", 60), fill=WHITE, anchor="mm")
+    d.text((400, 210), "FRICTION GAYAB?", font=fnt("Anton-Regular.ttf", 90), fill=INK, anchor="mm")
+    d.text((400, 310), "SIRF KAHANI!", font=fnt("Anton-Regular.ttf", 90), fill=GRN, anchor="mm")
+    d.text((400, 440), "ISI RAGAD SE:", font=fnt("Poppins-Black.ttf", 44), fill=(120, 120, 130), anchor="mm")
+    d.text((400, 520), "HUM CHALTE HAIN • BRAKE LAGTI HAI", font=fnt("Poppins-Black.ttf", 36), fill=(60, 120, 255), anchor="mm")
+    return im
+
+def sc_hook_fric(img, t, lt):
+    (v0,) = L("hook_fric")
+    img.alpha_composite(bg_street("day")); ice_shine(img, 1300, t)
+    ft = word_t(v0, "friction", v0["start"] + 1.4)
+    k = max(0.0, t - ft + 0.2)
+    x = 300 + 420 * eio(k / 2.4)
+    speed_lines(img, 1150, t, 5, WHITE, 0, max(1, int(x) - 150)) if k > 0 else None
+    char_rot(img, "H", x, 1010, t, "shock", 0.92, (-160, 160), rot=-18 * eo(k / 0.4) + 4 * math.sin(t * 6) * (k > 0))
+    for j, (e, y0) in enumerate((("🩴", 1360), ("⚽", 1420), ("🧃", 1480))):
+        paste_c(img, emoji(e, 100), (120 + j * 300 + 600 * k) % (W + 200) - 100, y0, 1.0, rot=k * 200 * (j % 2))
+    shake(img, t, 0.0, 18, 0.5)
+    if t > ft - 0.1:
+        stamp(img, "FRICTION GAYAB!", W / 2, 300, t - ft + 0.1, RED, -6, 104); shake(img, t, ft, 20, 0.4)
+        paste_c(img, emoji("😱", 120), 860, 620, eob((t - ft) / 0.25), rot=10 * math.sin(t * 4))
+    st = word_t(v0, "10", v0["end"] - 1.3)
+    if t > st - 0.1: paste_c(img, pill("SIRF 10 SECOND!", 56, YEL, INK), W / 2, 460, eob((t - st + 0.1) / 0.25), rot=-3)
+
+def sc_slip_fric(img, t, lt):
+    vn, vh = L("slip_fric")
+    img.alpha_composite(bg_room("day")); ice_shine(img, 1250, t, 0.8)
+    pt = word_t(vn, "phisal", vn["start"] + 2.0)
+    paste_c(img, pill("FRICTION = RAGAD", 48, WHITE, (60, 120, 255)), W / 2, 260, eob((t - vn["start"]) / 0.3), rot=-2)
+    if t < pt - 0.15:
+        k = t - vn["start"]
+        char_rot(img, "H", 330 + 40 * eo(k / 1.0), 1010, t, "happy", 0.92, (-30, 40), rot=0)
+    elif t < vh["start"]:
+        q = t - pt + 0.15
+        x = 370 + 360 * eo(q / 1.6)
+        char_rot(img, "H", x, 1010, t, "shock", 0.92, (-160, 160), rot=28 * eo(q / 0.3) + 4 * math.sin(t * 7))
+        speed_lines(img, 1200, t, 4, WHITE, 0, max(1, int(x) - 200))
+        stamp(img, "PHISAL GAYA!", W / 2, 420, q, RED, -5, 110); shake(img, t, pt, 18, 0.4)
+        nt = word_t(vn, "naamumkin", vn["end"] - 0.8)
+        if t > nt - 0.1: paste_c(img, pill("CHALNA NAAMUMKIN!", 48, YEL, INK), W / 2, 580, eob((t - nt + 0.1) / 0.3), rot=3)
+    else:
+        q = t - vh["start"]
+        lying(img, "H", 700 - 300 * eo(q / 1.6) * 0 + 40 * math.sin(t * 2), 1330, t, "shock", 0.62, arms=(-150, 150))
+        paste_c(img, emoji("🧊", 120), 220, 900, eob(q / 0.25), rot=8 * math.sin(t * 3))
+        paste_c(img, pill("FARSH YA BARAF?!", 54, WHITE, INK), W / 2, 440, eob((q - 0.2) / 0.3), rot=-2)
+
+def sc_kitchen_fric(img, t, lt):
+    vn, va = L("kitchen_fric")
+    img.alpha_composite(bg_room("eve"))
+    d = ImageDraw.Draw(img); d.rectangle([60, 1080, 460, 1300], fill=(150, 100, 70), outline=INK, width=7)
+    pt = word_t(vn, "phisla", vn["start"] + 2.2); ht = word_t(vn, "sar", vn["end"] - 0.5)
+    hit = t > ht - 0.05
+    if t < va["start"]:
+        draw_char(img, "A", 260, 1000, t, "shock" if t > pt else "det", 0.9, arms=(-20, -150) if t < pt else (-150, 150))
+        draw_char(img, "H", 820, 1010, t, "sad" if hit else "n", 0.88, arms=(-20, 20))
+        if t < pt - 0.1: paste_c(img, belan_img(), 340, 760, 0.8, rot=10)
+        elif not hit:
+            q = (t - pt + 0.1) / max(0.4, ht - pt)
+            paste_c(img, belan_img(), lerp(340, 820, q), lerp(760, 700, q) - 220 * math.sin(math.pi * q), 0.8, rot=q * 720)
+            if t > pt - 0.1: stamp(img, "BELAN PHISLA!", W / 2, 300, t - pt + 0.1, RED, -5, 100)
+        else:
+            q = t - ht + 0.05
+            paste_c(img, belan_img(), 820, 720 + 520 * eo(q / 0.4), 0.8, rot=40 + q * 300)
+            stamp(img, "TUNNN!", W / 2, 300, q, RED, -6, 140); shake(img, t, ht, 24, 0.45)
+            stars_dizzy(img, 820, 700, t)
+    else:
+        q = t - va["start"]
+        draw_char(img, "A", 260, 1000, t, "happy", 0.9, arms=(-150, 150), laugh=True)
+        draw_char(img, "H", 820, 1010, t, "sad", 0.88, arms=(-20, -160))
+        paste_c(img, belan_img(), 720, 1380, 0.8, rot=8)
+        stars_dizzy(img, 820, 700, t)
+        paste_c(img, emoji("🤷‍♀️", 110), 470, 620, eob(q / 0.25), rot=6 * math.sin(t * 3))
+        paste_c(img, pill("ASAL MUJRIM: NO RAGAD", 44, YEL, INK), W / 2, 300, eob((q - 0.6) / 0.3), rot=-2)
+
+def sc_bike_fric(img, t, lt):
+    vn, vl, b = L("bike_fric")
+    img.alpha_composite(bg_street("day")); ice_shine(img, 1300, t, 0.7)
+    k = t - vn["start"]
+    bk = word_t(vn, "brake", vn["start"] + 2.0); rt = word_t(vn, "ruki", vn["end"] - 0.8)
+    draw_char(img, "H", 900, 1030, t, "shock" if t > rt else "n", 0.7, arms=(-150, 150) if t > rt else (-20, 20))
+    if t < b["start"]:
+        bx = -250 + 700 * eo(min(1, k / 2.0)) + 90 * max(0, t - bk)   # keeps sliding after the brake
+        bx = min(bx, 640)
+        paste_c(img, bike_img(), bx, 1220, 0.72, rot=-3 * (t > bk))
+        draw_char(img, "L", bx - 10, 960, t, "shock" if t > bk else "happy", 0.78, arms=(-150, 150) if t > vl["start"] else (-40, 40))
+        if t > bk: speed_lines(img, 1160, t, 5, WHITE, 0, max(1, int(bx) - 300))
+        if t > bk - 0.1: paste_c(img, pill("BRAKE BHI RAGAD SE LAGTI HAI", 40, WHITE, (60, 120, 255)), W / 2, 460, eob((t - bk + 0.1) / 0.3), rot=2)
+        if t > rt - 0.1: stamp(img, "RUKI HI NAHI!", W / 2, 300, t - rt + 0.1, RED, -5, 110)
+    else:
+        q = t - b["start"]
+        bx = 640 + 1100 * eio(q / 0.7)
+        paste_c(img, bike_img(), bx, 1220, 0.72, rot=-5)
+        draw_char(img, "L", bx - 10, 960, t, "shock", 0.78, arms=(-160, 160))
+        speed_lines(img, 1160, t, 7, WHITE, 0, max(1, min(W, int(bx) - 300)))
+        stamp(img, "WHOOOSH!", W / 2, 300, q, (240, 150, 30), -6, 130)
+        paste_c(img, emoji("💨", 130), max(120, bx - 420), 1180, eob(q / 0.2))
+
+def sc_twist_fric(img, t, lt):
+    (vn,) = L("twist_fric")
+    img.alpha_composite(bg_street("day"))
+    wt = word_t(vn, "ragad", vn["start"] + 1.2)
+    back = t > wt - 0.1
+    if not back:
+        ice_shine(img, 1300, t)
+        paste_c(img, glow_text("10", "Anton-Regular.ttf", 260, YEL, (230, 60, 70)), 820, 640, eob((t - vn["start"]) / 0.25), rot=-6)
+    for who, x, sc_ in (("A", 170, 0.7), ("H", 480, 0.9), ("L", 880, 0.72)):
+        char_rot(img, who, x, 1080 if who != "H" else 1010, t, "happy" if back else "shock", sc_,
+                 (-150, 150), rot=0 if back else 10 * math.sin(t * 5 + x), laugh=back)
+    if back: stamp(img, "RAGAD WAPIS!", W / 2, 300, t - wt + 0.1, GRN, -5, 110)
+    lt_ = word_t(vn, "lekin", vn["end"] - 1.6)
+    if t > lt_ - 0.1:
+        img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(120 * eo((t - lt_) / 0.4)))))
+        paste_c(img, glow_text("LEKIN…", "Anton-Regular.ttf", 160, YEL, (230, 60, 70)), W / 2, 640, eob((t - lt_ + 0.1) / 0.25), rot=-3)
+
+def sc_naara_fric(img, t, lt):
+    vn, vh, b = L("naara_fric")
+    img.alpha_composite(bg_room("day"))
+    nt = word_t(vn, "naara", vn["start"] + 0.6); kt = word_t(vn, "khul", vn["end"] - 1.0)
+    if t < vh["start"]:
+        draw_char(img, "H", 540, 1010, t, "shock" if t > kt else "n", 0.95, arms=(25, -25) if t > kt else (-20, 20))
+        if t > nt - 0.1: paste_c(img, pill("HAMID KA NAARA…", 50, WHITE, INK), W / 2, 280, eob((t - nt + 0.1) / 0.3), rot=-2)
+        if t > kt - 0.1:
+            stamp(img, "KHUL GAYA!", W / 2, 440, t - kt + 0.1, RED, -6, 120); shake(img, t, kt, 18, 0.4)
+            paste_c(img, emoji("😳", 120), 880, 760, eob((t - kt) / 0.25), rot=8 * math.sin(t * 4))
+            paste_c(img, pill("GAANTH BHI RAGAD SE BANDHTI HAI", 38, YEL, INK), W / 2, 600, eob((t - kt - 0.4) / 0.3), rot=2)
+    elif t < b["start"]:
+        q = t - vh["start"]
+        draw_char(img, "H", 600, 1010, t, "shock", 0.95, arms=(25, -25))
+        paste_c(img, emoji("🙈", 110), 330, 620, eob(q / 0.25), rot=6 * math.sin(t * 3))
+        paste_c(img, pill("AMMI! RASSI DO!", 56, RED, WHITE), W / 2, 300, eob((q - 0.1) / 0.3), rot=2)
+    else:
+        q = t - b["start"]
+        for who, x, sc_ in (("A", 170, 0.72), ("L", 900, 0.72)):
+            draw_char(img, who, x, 1060, t, "happy", sc_, arms=(-150, 150), laugh=True)
+        draw_char(img, "H", 540, 1010, t, "sad", 0.92, arms=(25, -25))
+        stamp(img, "HAHAHA!", W / 2, 300, q, (240, 150, 30), -6, 120); shake(img, t, b["start"], 18, 0.35)
+        for j in range(4): paste_c(img, emoji("😂", 90), 200 + j * 230, 560 + 30 * math.sin(t * 6 + j), eob((q - j * 0.06) / 0.2))
+
+def sc_truth_fric(img, t, lt):
+    (v1,) = L("truth_fric"); k = t - v1["start"]
+    img.alpha_composite(grad((20, 20, 50), (70, 40, 110))); sky_stars(img, t, 40)
+    paste_c(img, card12(), W / 2, 740, 0.95 * eob(k / 0.3), rot=-2)
+    draw_char(img, "H", 230, 1190, t, "happy", 0.7, arms=(-20, 20))
+    st = word_t(v1, "kahani", v1["end"] - 0.8)
+    if t > st - 0.1: stamp(img, "AISA NAHI HOGA!", W / 2, 300, t - st + 0.1, GRN, -6, 100)
+
+def sc_end_fric(img, t, lt):
+    img.alpha_composite(bg_street("day"))
+    draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
+
+
 WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "shop_net": sc_shop_net, "city_net": sc_city_net,
          "roof_net": sc_roof_net, "back_net": sc_back_net,
          "hook_grav": sc_hook_grav, "room_grav": sc_room_grav, "street_grav": sc_street_grav, "sky_grav": sc_sky_grav,
@@ -1919,7 +2104,9 @@ WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "s
          "hook_oxy": sc_hook_oxy, "kitchen_oxy": sc_kitchen_oxy, "street_oxy": sc_street_oxy, "ears_oxy": sc_ears_oxy,
          "twist_oxy": sc_twist_oxy, "truth_oxy": sc_truth_oxy, "end_oxy": sc_end_oxy,
          "hook_moon": sc_hook_moon, "roof_moon": sc_roof_moon, "beach_moon": sc_beach_moon, "bulb_moon": sc_bulb_moon,
-         "twist_moon": sc_twist_moon, "likes_moon": sc_likes_moon, "truth_moon": sc_truth_moon, "end_moon": sc_end_moon}
+         "twist_moon": sc_twist_moon, "likes_moon": sc_likes_moon, "truth_moon": sc_truth_moon, "end_moon": sc_end_moon,
+         "hook_fric": sc_hook_fric, "slip_fric": sc_slip_fric, "kitchen_fric": sc_kitchen_fric, "bike_fric": sc_bike_fric,
+         "twist_fric": sc_twist_fric, "naara_fric": sc_naara_fric, "truth_fric": sc_truth_fric, "end_fric": sc_end_fric}
 SC.update(WI_SC)
 
 exec(compile(_MAIN + _main, HR, "exec"), globals())
