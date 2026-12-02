@@ -1,0 +1,4 @@
+{"day": 40, "city": "Karachi", "money": 1000, "money_start": 400, "title": "Muft Chai", "diary_follow": false,
+ "hook": {"text": "MUFT CHAI!", "emoji": "☕", "sub": "HAMARI LINE KHAALI!"},
+ "thumb": {"t": 6.0, "l1": "SAAMNE MUFT CHAI…", "l2": "THELA KHATAM?", "emoji": "☕", "tag": "Rs 0 vs Rs 40", "mood": "shock"},
+ "money_steps": [[14, 1000, 1.2]]}

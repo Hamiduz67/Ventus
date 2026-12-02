@@ -1,0 +1,22 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook40", "dev": "مفت چائے… اور ہماری لائن خالی!", "rom": "Muft chai… aur hamari line khaali!"},
+{"who": "H", "mode": "vo", "scene": "daycard", "dev": "دن چالیس۔", "rom": "Din chaalees."},
+{"who": "H", "mode": "vo", "scene": "rival40", "dev": "سامنے مفت چائے… سارے اسٹوڈنٹس اُدھر!", "rom": "Saamne muft chai… saare students udhar!"},
+{"who": "S", "mode": "talk", "scene": "rival40", "dev": "[shocked] ایک کپ بھی نہیں بکا!", "rom": "Ek cup bhi nahi bika!"},
+{"who": "H", "mode": "vo", "scene": "rival40", "dev": "اور دودھ… پانچ سو کا لے آئے تھے!", "rom": "Aur doodh… paanch sau ka le aaye thay!"},
+{"who": "L", "mode": "talk", "scene": "bilal40", "dev": "[excited] فکر نہ کر! ہم بھی دیں گے… مفت چائے، مفت رسک!", "rom": "Fikar na kar! Hum bhi denge… muft chai, muft rusk!"},
+{"who": "H", "mode": "talk", "scene": "bilal40", "dev": "پاگل! پھر سیٹھ کا قرضہ کون دے گا؟", "rom": "Pagal! Phir Seth ka karza kaun dega?"},
+{"who": "L", "mode": "talk", "scene": "bilal40", "dev": "[laughing] اچھا… تو میں وہاں سے مفت پی آتا ہوں!", "rom": "Achha… toh main wahan se muft pee aata hoon!"},
+{"who": "H", "mode": "beat", "scene": "bilal40", "dev": "", "rom": "", "dur": 0.6},
+{"who": "L", "mode": "talk", "scene": "spy40", "dev": "[shocked] یار… اتنا سا کپ!", "rom": "Yaar… itna sa cup!"},
+{"who": "L", "mode": "talk", "scene": "spy40", "dev": "[shouting] چائے مفت… پر بسکٹ پچاس کا لازمی!", "rom": "Chai muft… par biscuit pachaas ka lazmi!"},
+{"who": "H", "mode": "beat", "scene": "spy40", "dev": "", "rom": "", "dur": 0.6},
+{"who": "S", "mode": "talk", "scene": "shout40", "dev": "[firm] ہماری چائے پوری… رسک کے ساتھ، صرف چالیس!", "rom": "Hamari chai poori… rusk ke saath, sirf chaalees!"},
+{"who": "H", "mode": "vo", "scene": "shout40", "dev": "اور لائن… واپس!", "rom": "Aur line… wapas!"},
+{"who": "H", "mode": "vo", "scene": "win40", "dev": "ساٹھ کپ… میرا حصہ چھ سو!", "rom": "Saath cup… mera hissa chhe sau!"},
+{"who": "H", "mode": "vo", "scene": "win40", "dev": "آج بھی بچ گئے!", "rom": "Aaj bhi bach gaye!"},
+{"who": "H", "mode": "beat", "scene": "cliff40", "dev": "", "rom": "", "dur": 0.6},
+{"who": "H", "mode": "vo", "scene": "cliff40", "dev": "پھر سامنے والا آیا… ایک پرچی لے کر۔", "rom": "Phir saamne wala aaya… ek parchi le kar."},
+{"who": "H", "mode": "vo", "scene": "cliff40", "dev": "روز دو ہزار… بس صدیہ کو چھوڑ دو!", "rom": "Roz do hazaar… bas Sadia ko chhod do!"},
+{"who": "H", "mode": "vo", "scene": "cliff40", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]
