@@ -1,0 +1,111 @@
+[
+{
+"who": "N",
+"mode": "vo",
+"scene": "hook_snd",
+"dev": "[excited] اچانک… دنیا سے آواز غائب! صرف دس سیکنڈ کے لیے!",
+"rom": "Achanak… duniya se AWAAZ GAYAB! Sirf 10 second ke liye!",
+"sfx": [
+"hum"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "title",
+"dev": "[curious] سوچو… کوئی آواز ہی نہ ہو… تو کیا ہوگا؟",
+"rom": "Socho… koi awaaz hi na ho… toh kya hoga?",
+"sfx": [
+"whoosh"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "scold_snd",
+"dev": "[curious] امی حامد کو ڈانٹ رہی تھیں… لیکن ایک لفظ بھی سنائی نہیں دیا!",
+"rom": "Ammi Hamid ko daant rahi thin… lekin ek lafz bhi sunai nahi diya!",
+"stamp": "1 SECOND",
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "cooker_snd",
+"dev": "[curious] اور کچن میں؟ ککر کی سیٹی بج رہی تھی… لیکن کسی کو پتا ہی نہیں چلا!",
+"rom": "Aur kitchen mein? Cooker ki seeti baj rahi thi… lekin kisi ko pata hi nahi chala!",
+"stamp": "3 SECOND"
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "bike_snd",
+"dev": "[excited] اور پھر… بلال نے بائیک کا ہارن پورا دبایا… لیکن سب خاموش!",
+"rom": "Aur phir… Bilal ne bike ka horn poora dabaya… lekin sab khamosh!",
+"stamp": "5 SECOND"
+},
+{
+"who": "L",
+"mode": "beat",
+"scene": "bike_snd",
+"rom": "",
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "twist_snd",
+"dev": "[excited] دسویں سیکنڈ… آواز واپس! اور ساری آوازیں… ایک ساتھ!",
+"rom": "Daswein second… AWAAZ WAPIS! Aur saari awaazein… ek saath!",
+"stamp": "10 SECOND",
+"sfx": [
+"boom@1.4",
+"honk@1.6",
+"ring@1.8"
+],
+"pause": 0.4
+},
+{
+"who": "A",
+"voice": "W",
+"mode": "talk",
+"scene": "twist_snd",
+"dev": "[shouting] حامد! میں دس سیکنڈ سے بول رہی ہوں!",
+"rom": "Hamid! Main das second se bol rahi hoon!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "twist_snd",
+"dev": "امی، وہ دس سیکنڈ بہت سکون کے تھے!",
+"rom": "Ammi, woh das second bohat sukoon ke the!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "twist_snd",
+"rom": "",
+"sfx": [
+"boom"
+],
+"dur": 0.9
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "truth_snd",
+"dev": "[curious] ویسے آواز ہوا کی لہروں سے چلتی ہے… اسی لیے خلا میں آواز نہیں ہوتی۔ یہ صرف کہانی ہے!",
+"rom": "Waise awaaz hawa ki lehron se chalti hai… isi liye space mein awaaz nahi hoti. Yeh sirf kahani hai!",
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "end_snd",
+"dev": "[curious] اب آپ بتاؤ… دس سیکنڈ بنا آواز… آپ کیا کرو گے؟ کمنٹ کرو، اور فالو کرو!",
+"rom": "Ab aap batao… 10 second bina awaaz… aap kya karoge? Comment karo, aur follow karo!",
+"final": true
+}
+]

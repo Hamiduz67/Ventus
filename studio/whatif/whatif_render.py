@@ -2082,6 +2082,171 @@ def sc_end_fric(img, t, lt):
     img.alpha_composite(bg_street("day"))
     draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
 
+# ======================= EPISODE 13: Awaaz Gayab (10 second bina awaaz; sound travels as waves in air - in space there is no sound; only a story)
+def waves(img, x, y, t, a=1.0, col=(255, 255, 255), side=1, n=3, sc=1.0):
+    """sound waves: arcs going out from (x, y) towards side (+1 right / -1 left)."""
+    if a <= 0.02: return
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for j in range(n):
+        q = (t * 1.6 + j / n) % 1; r = (40 + q * 150) * sc
+        box = [x - r, y - r, x + r, y + r]
+        d.arc(box, -40 if side > 0 else 140, 40 if side > 0 else 220, fill=col + (int(255 * a * (1 - q)),), width=int(12 * sc))
+    img.alpha_composite(lay)
+def mute_badge(img, x, y, k, size=150):
+    paste_c(img, emoji("🔇", size), x, y, eob(k / 0.25) * (1 + 0.05 * math.sin(k * 9)), rot=-6)
+def dots_bubble(img, x, y, t, k, tail="left"):
+    """speech bubble with only '. . .' - words without sound."""
+    n = 1 + int(t * 4) % 3
+    paste_c(img, bubble([(" • " * n + "   " * (3 - n), INK), ("(KOI AWAAZ NAHI)", (150, 150, 160))], 40, tail=tail), x, y, eob(k / 0.25))
+def burst_ring(img, x, y, q, col=(255, 210, 40)):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for j in range(3):
+        r = 80 + (q * 900 + j * 160) % 700
+        d.ellipse([x - r, y - r, x + r, y + r], outline=col + (int(200 * max(0, 1 - r / 800)),), width=14)
+    img.alpha_composite(lay)
+@lru_cache(None)
+def card13():
+    im = Image.new("RGBA", (800, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 799, 599], radius=32, fill=(252, 250, 245), outline=INK, width=8)
+    d.rounded_rectangle([0, 0, 799, 120], radius=32, fill=INK); d.rectangle([0, 80, 799, 120], fill=INK)
+    d.text((400, 62), "SACH KYA HAI?", font=fnt("Anton-Regular.ttf", 60), fill=WHITE, anchor="mm")
+    d.text((400, 210), "AWAAZ = HAWA KI", font=fnt("Anton-Regular.ttf", 84), fill=INK, anchor="mm")
+    d.text((400, 310), "LEHREIN", font=fnt("Anton-Regular.ttf", 90), fill=(60, 120, 255), anchor="mm")
+    d.text((400, 440), "SPACE MEIN HAWA NAHI…", font=fnt("Poppins-Black.ttf", 44), fill=(120, 120, 130), anchor="mm")
+    d.text((400, 520), "ISI LIYE AWAAZ BHI NAHI", font=fnt("Poppins-Black.ttf", 46), fill=GRN, anchor="mm")
+    return im
+
+def sc_hook_snd(img, t, lt):
+    (v0,) = L("hook_snd")
+    img.alpha_composite(bg_street("day"))
+    gt = word_t(v0, "awaaz", v0["start"] + 1.3)
+    gone = t > gt - 0.1
+    draw_char(img, "L", 830, 1060, t, "shock" if gone else "happy", 0.72, arms=(-150, 150) if gone else (-40, 40), laugh=True)
+    draw_char(img, "H", 330, 1010, t, "shock", 0.95, arms=(-160, 160) if gone else (-20, 20))
+    if not gone:
+        waves(img, 720, 860, t, 1.0, (255, 210, 40), -1, 3, 1.2)
+        paste_c(img, pill("SHOR… SHOR… SHOR!", 52, WHITE, INK), W / 2, 460, eob((t - 0.05) / 0.2), rot=3)
+        shake(img, t, 0.0, 18, 0.5)
+    else:
+        q = t - gt + 0.1
+        img.alpha_composite(Image.new("RGBA", (W, H), (10, 10, 30, int(70 * eo(q / 0.3)))))
+        stamp(img, "AWAAZ GAYAB!", W / 2, 300, q, RED, -6, 110); shake(img, t, gt, 20, 0.4)
+        mute_badge(img, 820, 640, q - 0.1)
+        dots_bubble(img, 700, 820, t, q - 0.2, "right")
+    st = word_t(v0, "10", v0["end"] - 1.3)
+    if t > st - 0.1: paste_c(img, pill("SIRF 10 SECOND!", 56, YEL, INK), W / 2, 470, eob((t - st + 0.1) / 0.25), rot=-3)
+
+def sc_scold_snd(img, t, lt):
+    (vn,) = L("scold_snd"); k = t - vn["start"]
+    img.alpha_composite(bg_room("day"))
+    draw_char(img, "A", 270, 1000, t, "det", 0.9, arms=(-150, -40 + 30 * math.sin(t * 6)), laugh=True)   # mouth moving: daant, without sound
+    lt_ = word_t(vn, "lekin", vn["start"] + 1.8)
+    happy = t > lt_ - 0.1
+    draw_char(img, "H", 800, 1020, t, "happy" if happy else "sad", 0.88, arms=(-20, 20))
+    dots_bubble(img, 400, 640, t, k, "left")
+    if happy:
+        q = t - lt_ + 0.1
+        mute_badge(img, 880, 620, q, 120)
+        stamp(img, "EK LAFZ BHI NAHI!", W / 2, 300, q, RED, -5, 96)
+        paste_c(img, emoji("😌", 110), 950, 820, eob((q - 0.5) / 0.25), rot=6 * math.sin(t * 3))
+    else:
+        paste_c(img, pill("AMMI KI DAANT…", 52, WHITE, INK), W / 2, 300, eob(k / 0.3), rot=-2)
+
+def sc_cooker_snd(img, t, lt):
+    (vn,) = L("cooker_snd"); k = t - vn["start"]
+    img.alpha_composite(bg_room("eve"))
+    d = ImageDraw.Draw(img); d.rectangle([300, 1080, 780, 1300], fill=(150, 100, 70), outline=INK, width=7)
+    gas_stove(img, 540, 1020, t, 1.0, 1)
+    jig = 6 * math.sin(t * 30)
+    paste_c(img, cooker_img(), 540 + jig, 930, 0.9, rot=jig * 0.4)
+    st = word_t(vn, "seeti", vn["start"] + 1.8)
+    if t > st - 0.1:
+        for j in range(5): steam(img, 540 + jig, 820 - j * 20, t + j * 0.3, 3, 1.3)
+        paste_c(img, pill("SEETI… BINA AWAAZ!", 48, YEL, INK), W / 2, 470, eob((t - st + 0.1) / 0.3), rot=2)
+        mute_badge(img, 800, 700, t - st, 110)
+    draw_char(img, "H", 900, 1030, t, "n", 0.72, arms=(-20, 20))
+    pt = word_t(vn, "pata", vn["end"] - 1.0)
+    if t > pt - 0.1:
+        stamp(img, "PATA HI NAHI CHALA!", W / 2, 300, t - pt + 0.1, RED, -5, 92)
+        paste_c(img, emoji("🤷", 100), 960, 760, eob((t - pt) / 0.25))
+    else:
+        paste_c(img, pill("KITCHEN", 48, WHITE, INK), W / 2, 300, eob(k / 0.3), rot=-2)
+
+def sc_bike_snd(img, t, lt):
+    vn, b = L("bike_snd"); k = t - vn["start"]
+    img.alpha_composite(bg_street("day"))
+    ht = word_t(vn, "horn", vn["start"] + 1.8); kt = word_t(vn, "khamosh", vn["end"] - 0.6)
+    bx = -250 + 650 * eo(min(1, k / 1.8))
+    if t < b["start"]:
+        draw_char(img, "H", 860, 1030, t, "n", 0.72, arms=(-20, 20))          # walking on, doesn't hear a thing
+        paste_c(img, bike_img(), bx, 1220, 0.72)
+        pressing = t > ht - 0.1
+        draw_char(img, "L", bx - 10, 960, t, "det" if pressing else "happy", 0.78, arms=(-60, -120) if pressing else (-40, 40))
+        if pressing:
+            q = t - ht + 0.1
+            paste_c(img, pill("PEEP PEEP!!", 54, YEL, INK), bx + 120, 640, eob(q / 0.25), rot=-4 + 3 * math.sin(t * 20))
+            waves(img, bx + 200, 900, t, 0.25, (255, 210, 40), 1, 3, 1.1)
+            mute_badge(img, bx + 340, 820, q - 0.3, 110)
+        if t > kt - 0.1: stamp(img, "SAB KHAMOSH!", W / 2, 300, t - kt + 0.1, RED, -5, 110)
+    else:
+        q = t - b["start"]
+        draw_char(img, "H", 860, 1030, t, "n", 0.72, arms=(-20, 20))
+        paste_c(img, bike_img(), bx, 1220, 0.72)
+        draw_char(img, "L", bx - 10, 960, t, "sad", 0.78, arms=(-160, 160))
+        paste_c(img, emoji("🤐", 130), W / 2, 560, eob(q / 0.25), rot=8 * math.sin(t * 4))
+        paste_c(img, pill("HORN BHI CHUP!", 54, WHITE, INK), W / 2, 300, eob((q - 0.1) / 0.25), rot=-2)
+
+def sc_twist_snd(img, t, lt):
+    vn, va, vh, b = L("twist_snd")
+    img.alpha_composite(bg_room("day"))
+    wt = word_t(vn, "awaaz", vn["start"] + 1.2); et = word_t(vn, "ek", vn["end"] - 0.6)
+    if t < va["start"]:
+        back = t > wt - 0.1
+        if not back:
+            paste_c(img, glow_text("10", "Anton-Regular.ttf", 260, YEL, (230, 60, 70)), 820, 640, eob((t - vn["start"]) / 0.25), rot=-6)
+        draw_char(img, "A", 250, 1010, t, "det", 0.85, arms=(-150, -40), laugh=True)
+        draw_char(img, "H", 800, 1020, t, "shock" if t > et else "happy", 0.88, arms=(-160, 160) if t > et else (-20, 20))
+        if back: stamp(img, "AWAAZ WAPIS!", W / 2, 300, t - wt + 0.1, GRN, -5, 110)
+        if t > et - 0.1:
+            q = t - et + 0.1
+            burst_ring(img, W / 2, 900, q); shake(img, t, et, 26, 0.6)
+            for j, (e, x, y) in enumerate((("📢", 170, 560), ("💨", 900, 520), ("🔔", 540, 640), ("📯", 300, 760), ("😱", 900, 760))):
+                paste_c(img, emoji(e, 110), x, y + 15 * math.sin(t * 9 + j), eob((q - j * 0.08) / 0.2), rot=12 * math.sin(t * 7 + j))
+            paste_c(img, pill("SAB EK SAATH!", 56, RED, WHITE), W / 2, 460, eob((q - 0.2) / 0.25), rot=-3)
+    elif t < vh["start"]:
+        q = t - va["start"]
+        draw_char(img, "A", 270, 1000, t, "det", 0.92, arms=(-150, -30))
+        draw_char(img, "H", 800, 1020, t, "shock", 0.88, arms=(-160, 160))
+        waves(img, 470, 760, t, 1.0, (230, 60, 70), 1, 3, 1.3)
+        stamp(img, "10 SECOND SE!", W / 2, 300, q, RED, -5, 110); shake(img, t, va["start"], 16, 0.4)
+    elif t < b["start"]:
+        q = t - vh["start"]
+        draw_char(img, "A", 270, 1000, t, "det", 0.92, arms=(-20, 20))
+        draw_char(img, "H", 800, 1020, t, "happy", 0.88, arms=(-20, 110))
+        paste_c(img, emoji("😌", 120), 960, 760, eob(q / 0.25))
+        paste_c(img, pill("BOHAT SUKOON THA!", 54, YEL, INK), W / 2, 300, eob((q - 0.2) / 0.3), rot=2)
+        paste_c(img, emoji("😡", 120), 250, 620, eob((q - 0.6) / 0.25), rot=6 * math.sin(t * 5))
+    else:
+        q = t - b["start"]
+        draw_char(img, "A", 420, 1000, t, "det", 0.92, arms=(-150, 120))
+        draw_char(img, "H", 760, 1040, t, "sad", 0.86, arms=(-160, -20))
+        stamp(img, "KAAN PAKDA!", W / 2, 300, q, (240, 150, 30), -6, 120); shake(img, t, b["start"], 20, 0.4)
+        paste_c(img, emoji("👂", 110), 680, 760, eob((q - 0.05) / 0.2), rot=-15)
+        paste_c(img, emoji("😂", 100), 950, 560, eob((q - 0.2) / 0.2))
+
+def sc_truth_snd(img, t, lt):
+    (v1,) = L("truth_snd"); k = t - v1["start"]
+    img.alpha_composite(grad((20, 20, 50), (70, 40, 110))); sky_stars(img, t, 40)
+    paste_c(img, card13(), W / 2, 740, 0.95 * eob(k / 0.3), rot=-2)
+    draw_char(img, "H", 230, 1190, t, "happy", 0.7, arms=(-20, 20))
+    waves(img, 380, 1100, t, 0.8, (120, 200, 255), 1, 3, 0.9)
+    st = word_t(v1, "kahani", v1["end"] - 0.8)
+    if t > st - 0.1: stamp(img, "SIRF KAHANI!", W / 2, 300, t - st + 0.1, GRN, -6, 100)
+
+def sc_end_snd(img, t, lt):
+    img.alpha_composite(bg_street("day"))
+    draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
+
 
 WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "shop_net": sc_shop_net, "city_net": sc_city_net,
          "roof_net": sc_roof_net, "back_net": sc_back_net,
@@ -2106,7 +2271,9 @@ WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "s
          "hook_moon": sc_hook_moon, "roof_moon": sc_roof_moon, "beach_moon": sc_beach_moon, "bulb_moon": sc_bulb_moon,
          "twist_moon": sc_twist_moon, "likes_moon": sc_likes_moon, "truth_moon": sc_truth_moon, "end_moon": sc_end_moon,
          "hook_fric": sc_hook_fric, "slip_fric": sc_slip_fric, "kitchen_fric": sc_kitchen_fric, "bike_fric": sc_bike_fric,
-         "twist_fric": sc_twist_fric, "naara_fric": sc_naara_fric, "truth_fric": sc_truth_fric, "end_fric": sc_end_fric}
+         "twist_fric": sc_twist_fric, "naara_fric": sc_naara_fric, "truth_fric": sc_truth_fric, "end_fric": sc_end_fric,
+         "hook_snd": sc_hook_snd, "scold_snd": sc_scold_snd, "cooker_snd": sc_cooker_snd, "bike_snd": sc_bike_snd,
+         "twist_snd": sc_twist_snd, "truth_snd": sc_truth_snd, "end_snd": sc_end_snd}
 SC.update(WI_SC)
 
 exec(compile(_MAIN + _main, HR, "exec"), globals())
