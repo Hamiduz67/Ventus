@@ -1,0 +1,4 @@
+{"day": 42, "city": "Karachi", "money": 1800, "money_start": 1500, "title": "Ketli Chor Kaun?", "diary_follow": false,
+ "hook": {"text": "KETLI CHORI!", "emoji": "🫖", "sub": "8 BAJE 30 CUP!"},
+ "thumb": {"t": 7.6, "l1": "KETLI GAYAB…", "l2": "CHOR KAUN?", "emoji": "🫖", "tag": "30 CUP / 8 BAJE", "mood": "shock"},
+ "money_steps": [[13, 1300, 1.0], [15, 1800, 1.0]]}

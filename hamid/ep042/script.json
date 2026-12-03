@@ -1,0 +1,22 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook42", "dev": "کیتلی چوری… اور صبح آٹھ بجے تیس کپ!", "rom": "Ketli chori… aur subah aath baje tees cup!"},
+{"who": "H", "mode": "vo", "scene": "daycard", "dev": "دن بیالیس۔", "rom": "Din bayalees."},
+{"who": "S", "mode": "talk", "scene": "gate42", "dev": "[angry] یہ اُسی چائے والے کا کام ہے!", "rom": "Yeh usi chai wale ka kaam hai!"},
+{"who": "H", "mode": "talk", "scene": "rival42", "dev": "تم نے ہماری کیتلی چرائی؟", "rom": "Tum ne hamari ketli churai?"},
+{"who": "H", "mode": "vo", "scene": "rival42", "dev": "اُس کی کیتلی… بالکل نئی، ٹیگ بھی لگا ہے!", "rom": "Us ki ketli… bilkul nayi, tag bhi laga hai!"},
+{"who": "H", "mode": "vo", "scene": "rival42", "dev": "غلط بندہ… اور پوری لائن ہنس پڑی!", "rom": "Ghalat banda… aur poori line hans padi!"},
+{"who": "H", "mode": "beat", "scene": "rival42", "dev": "", "rom": "", "dur": 0.6},
+{"who": "L", "mode": "talk", "scene": "bilal42", "dev": "[nervous] یار… ایک بات بتاؤں؟", "rom": "Yaar… ek baat bataoon?"},
+{"who": "L", "mode": "talk", "scene": "bilal42", "dev": "[nervous] سکیم اکیس… پرانی کیتلی بیچی، نئی لانی تھی!", "rom": "Scheme ikkees… purani ketli bechi, nayi laani thi!"},
+{"who": "H", "mode": "talk", "scene": "bilal42", "dev": "بلال! کہاں بیچی؟", "rom": "Bilal! Kahan bechi?"},
+{"who": "H", "mode": "beat", "scene": "kabadi42", "dev": "", "rom": "", "dur": 0.6},
+{"who": "H", "mode": "vo", "scene": "kabadi42", "dev": "کباڑی بولا: پانچ سو میں لی… سات سو میں دوں گا!", "rom": "Kabadi bola: paanch sau mein li… saat sau mein doonga!"},
+{"who": "L", "mode": "talk", "scene": "kabadi42", "dev": "[nervous] میرے پانچ سو… یہ لو!", "rom": "Mere paanch sau… yeh lo!"},
+{"who": "H", "mode": "vo", "scene": "kabadi42", "dev": "باقی دو سو میری جیب سے… کیتلی واپس!", "rom": "Baqi do sau meri jeb se… ketli wapas!"},
+{"who": "H", "mode": "vo", "scene": "win42", "dev": "سات پچپن… سیٹھ کے تیس کپ، ٹائم پر!", "rom": "Saat pachpan… Seth ke tees cup, time par!"},
+{"who": "H", "mode": "vo", "scene": "win42", "dev": "میرا حصہ پانچ سو… آج بھی بچ گئے!", "rom": "Mera hissa paanch sau… aaj bhi bach gaye!"},
+{"who": "H", "mode": "beat", "scene": "cliff42", "dev": "", "rom": "", "dur": 0.6},
+{"who": "A", "mode": "talk", "scene": "cliff42", "dev": "[worried] حامد… لاہور سے فون آیا ہے…", "rom": "Hamid… Lahore se phone aaya hai…"},
+{"who": "A", "mode": "talk", "scene": "cliff42", "dev": "[crying] ابو ہسپتال میں ہیں!", "rom": "Abbu hospital mein hain!"},
+{"who": "H", "mode": "vo", "scene": "cliff42", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]
