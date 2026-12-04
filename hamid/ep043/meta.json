@@ -1,0 +1,4 @@
+{"day": 43, "city": "Karachi", "money": 0, "money_start": 1800, "title": "Aakhri Bus", "diary_follow": false,
+ "hook": {"text": "ABBU HOSPITAL MEIN!", "emoji": "🏥", "sub": "JEB: SIRF Rs 1,800"},
+ "thumb": {"t": 12.0, "l1": "Rs 7,500 CHAHIYE…", "l2": "KAHAN SE LAYE?", "emoji": "🏥", "tag": "12 BAJE TAK", "mood": "shock"},
+ "money_steps": [[9, 2500, 1.0], [13, 7500, 1.0], [15, 0, 1.0]]}

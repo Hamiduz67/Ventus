@@ -1,0 +1,23 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook43", "dev": "ابو ہسپتال میں… اور جیب میں صرف اٹھارہ سو!", "rom": "Abbu hospital mein… aur jeb mein sirf atharah sau!"},
+{"who": "H", "mode": "vo", "scene": "daycard", "dev": "دن تینتالیس۔", "rom": "Din taintalees."},
+{"who": "A", "mode": "talk", "scene": "call43", "dev": "[crying] ڈاکٹر نے کہا… صبح تک پانچ ہزار جمع کراؤ!", "rom": "Doctor ne kaha… subah tak paanch hazaar jama karao!"},
+{"who": "H", "mode": "vo", "scene": "call43", "dev": "اور امی کا لاہور کا ٹکٹ… پچیس سو!", "rom": "Aur Ammi ka Lahore ka ticket… pachees sau!"},
+{"who": "H", "mode": "vo", "scene": "call43", "dev": "کُل ساڑھے سات ہزار… آخری بس بارہ بجے!", "rom": "Kul saadhe saat hazaar… aakhri bus baarah baje!"},
+{"who": "H", "mode": "vo", "scene": "rauf43", "dev": "سیدھا سیٹھ رؤف کے پاس…", "rom": "Seedha Seth Rauf ke paas…"},
+{"who": "R", "mode": "talk", "scene": "rauf43", "dev": "[angry] ایڈوانس؟ پہلے پرانا قرضہ دو!", "rom": "Advance? Pehle purana karza do!"},
+{"who": "H", "mode": "beat", "scene": "rauf43", "dev": "", "rom": "", "dur": 0.6},
+{"who": "L", "mode": "talk", "scene": "help43", "dev": "[excited] فکر نہ کر! میرا گلّک!", "rom": "Fikr na kar! Mera gullak!"},
+{"who": "H", "mode": "vo", "scene": "help43", "dev": "گلّک ٹوٹا… سات سو روپے اور تین بٹن!", "rom": "Gullak toota… saat sau rupay aur teen button!"},
+{"who": "S", "mode": "talk", "scene": "help43", "dev": "[soft] یہ لو… میری فیس کے پیسے۔", "rom": "Yeh lo… meri fees ke paise."},
+{"who": "H", "mode": "talk", "scene": "help43", "dev": "نہیں سعدیہ! تمہاری پڑھائی پہلے!", "rom": "Nahi Sadia! Tumhari parhai pehle!"},
+{"who": "H", "mode": "beat", "scene": "lifafa43", "dev": "", "rom": "", "dur": 0.6},
+{"who": "R", "mode": "talk", "scene": "lifafa43", "dev": "[gruff] یہ لو پانچ ہزار… قرضے میں لکھ دیا!", "rom": "Yeh lo paanch hazaar… karze mein likh diya!"},
+{"who": "R", "mode": "talk", "scene": "lifafa43", "dev": "[whispers] اور سنو… کسی کو بتانا نہیں!", "rom": "Aur suno… kisi ko batana nahi!"},
+{"who": "H", "mode": "vo", "scene": "win43", "dev": "پانچ ہزار ہسپتال… امی بس میں، ٹائم پر!", "rom": "Paanch hazaar hospital… Ammi bus mein, time par!"},
+{"who": "H", "mode": "vo", "scene": "win43", "dev": "جیب خالی… پر آج بھی بچ گئے!", "rom": "Jeb khaali… par aaj bhi bach gaye!"},
+{"who": "H", "mode": "beat", "scene": "cliff43", "dev": "", "rom": "", "dur": 0.6},
+{"who": "A", "mode": "talk", "scene": "cliff43", "dev": "[worried] حامد… ابو کہہ رہے ہیں…", "rom": "Hamid… Abbu keh rahe hain…"},
+{"who": "A", "mode": "talk", "scene": "cliff43", "dev": "[crying] لاہور واپس آ جاؤ… ہمیشہ کے لیے!", "rom": "Lahore wapas aa jao… hamesha ke liye!"},
+{"who": "H", "mode": "vo", "scene": "cliff43", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]

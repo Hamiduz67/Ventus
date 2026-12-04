@@ -10340,6 +10340,198 @@ SC.update({"hook42": sc_hook42, "gate42": sc_gate42, "rival42": sc_rival42, "bil
            "win42": sc_win42, "cliff42": sc_cliff42})
 
 
+# ======================= Day 43: Aakhri Bus (Abbu in hospital: Rs 5,000 deposit + Ammi's ticket Rs 2,500, Seth says no, Bilal's gullak, Sadia's fees refused, Rauf's secret lifafa, "Lahore wapas aa jao")
+def hold_gullak43(img, x, y, sc): paste_c(img, gullak_img(0), x + 150 * sc, y + 160 * sc, sc * 0.8, rot=-6)
+def hold_lifafa_r(img, x, y, sc): paste_c(img, lifafa_img(False), x - 150 * sc, y + 170 * sc, sc * 0.75, rot=8)
+def hold_phone_l(img, x, y, sc): paste_c(img, phone_img(True), x - 140 * sc, y + 40 * sc, sc * 0.8, rot=10)
+def door43(img, x=880, open_=0.0):
+    d = ImageDraw.Draw(img)
+    d.rectangle([x - 170, 560, x + 170, 1260], fill=(20, 22, 40), outline=INK, width=8)
+    w = int(330 * (1 - open_))
+    if w > 10:
+        d.rectangle([x - 165, 565, x - 165 + w, 1255], fill=(130, 85, 55), outline=INK, width=6)
+        if w > 80: d.rectangle([x - 145, 600, x - 165 + w - 20, 880], outline=(95, 60, 40), width=6)
+        d.ellipse([x - 165 + w - 50, 900, x - 165 + w - 24, 926], fill=YEL, outline=INK, width=3)
+
+def sc_hook43(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 40 + int(25 * math.sin(t * 6)))))
+    (h0,) = L("hook43")
+    draw_char(img, "A", 780, 1000, t, "sad", 0.84, arms=(-20, -150), hold=hold_phone_l)
+    draw_char(img, "H", 260, 1060, t, "shock", 0.8, arms=(-150, 150))
+    paste_c(img, emoji("🏥", 110), 880, 640, eob((t - 1.4) / 0.25))
+    at = word_t(h0, "atharah", h0["start"] + 2.2)
+    if t > at - 0.1:
+        k = t - at + 0.1
+        paste_c(img, pill("JEB: Rs 1,800", 64, WHITE, RED), W / 2, 330, eob(k / 0.2), rot=-3)
+        paste_c(img, emoji("😰", 100), 140, 640, eob((k - 0.2) / 0.25))
+
+def sc_call43(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    a2, h3, h4 = L("call43")
+    draw_char(img, "A", 820, 1020, t, "sad", 0.8, arms=(-20, -150), hold=hold_phone_l)
+    draw_char(img, "H", 230, 1080, t, "shock" if t < h4["start"] else "det", 0.78, arms=(-20, 20) if t < h4["start"] else (-150, 150))
+    rows = [("DEPOSIT: Rs 5,000", RED)]
+    if t > h3["start"] + 0.3: rows.append(("AMMI KA TICKET: Rs 2,500", INK))
+    if t > h4["start"] + 0.2: rows.append(("KUL: Rs 7,500", (40, 140, 80)))
+    paste_c(img, phone_card("CITY HOSPITAL • LAHORE", rows, a2["start"] + 0.3, t, w=700), W / 2, 330 + 41 * len(rows), eob((t - a2["start"]) / 0.25), rot=-2)
+    if t < h3["start"]:
+        st = word_t(a2, "subah", a2["start"] + 1.6)
+        if t > st - 0.1: paste_c(img, pill("SUBAH TAK!", 54, YEL, INK), 820, 700, eob((t - st + 0.1) / 0.2), rot=6)
+    elif t < h4["start"]:
+        ticket_fan(img, 820, 740, t - h3["start"] - 0.3, 0.9, 1)
+    else:
+        k = t - h4["start"]
+        bt = word_t(h4, "aakhri", h4["start"] + 1.6)
+        if t > bt - 0.1:
+            kk = t - bt + 0.1
+            clock(img, 160, 700, 12.0)
+            paste_c(img, glow_text("AAKHRI BUS: 12 BAJE!", "Anton-Regular.ttf", 96, YEL, (230, 60, 70)), W / 2, 820, eob(kk / 0.2) * (1 + 0.03 * math.sin(t * 12)), rot=-3)
+
+def sc_rauf43(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("night"))
+    h5, r6, bt = L("rauf43")
+    hx = lerp(-150, 230, eo((t - h5["start"]) / 0.7))
+    draw_char(img, "R", 800, 980, t, "det" if t > r6["start"] - 0.1 else "n", 0.88, arms=(-20, -140 + 15 * math.sin(t * 9)) if t > r6["start"] else (-20, 20))
+    draw_char(img, "H", hx, 1090, t, "det" if t < r6["start"] else ("shock" if t < bt["start"] else "sad"), 0.76,
+              arms=(-20, 20) if t < r6["start"] else (-150, 150) if t < bt["start"] else (-20, 20))
+    if t < r6["start"]:
+        k = t - h5["start"]
+        paste_c(img, pill("RAAT 9 BAJE", 50, WHITE, INK), W / 2, 220, eob(k / 0.2), rot=-3)
+        paste_c(img, glow_text("SETH RAUF!", "Anton-Regular.ttf", 130, YEL, (40, 110, 70)), W / 2, 360, eob((k - 0.2) / 0.2), rot=3)
+        paste_c(img, emoji("🙏", 90), 420, 760, eob((k - 0.6) / 0.25))
+    elif t < bt["start"]:
+        k = t - r6["start"]
+        paste_c(img, bubble([("ADVANCE?", INK), ("PEHLE PURANA KARZA DO!", RED)], 48, tail="right"), 540, 360, eob(k / 0.2))
+        paste_c(img, emoji("😡", 100), 980, 640, eob((k - 0.3) / 0.25), rot=10 * math.sin(t * 10))
+    else:
+        k = t - bt["start"]
+        stamp(img, "NAHI!", W / 2, 420, k, RED, -8, 170)
+        paste_c(img, emoji("💔", 100), 230, 700, eob((k - 0.15) / 0.2))
+
+def sc_help43(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    l8, h9, s10, h11 = L("help43")
+    broke = t > (word_t(h9, "toota", h9["start"] + 0.9) or h9["start"] + 0.9) - 0.1
+    sx = lerp(1350, 860, eo((t - s10["start"] + 0.3) / 0.6))
+    if t < s10["start"] - 0.3:
+        draw_char(img, "L", 820, 1060, t, "happy" if not broke else "shock", 0.78, arms=(-20, 110) if not broke else (-150, 150),
+                  hold=hold_gullak43 if not broke else None, laugh=broke and t > h9["start"] + 1.8)
+    else:
+        draw_char(img, "S", sx, 1040, t, "sad" if t < h11["start"] else "shock", 0.72, arms=(-20, -110), hold=hold_notes1000_l)
+    draw_char(img, "H", 250, 1060, t, "happy" if t < s10["start"] else ("shock" if t < h11["start"] else "det"), 0.78,
+              arms=(-20, 20) if t < h11["start"] else (-20, -150))
+    if t < h9["start"]:
+        k = t - l8["start"]
+        paste_c(img, bubble([("FIKR NA KAR!", INK), ("MERA GULLAK!", (255, 120, 40))], 54, tail="right"), 600, 340, eob(k / 0.2))
+        paste_c(img, emoji("😎", 90), 960, 640, eob((k - 0.3) / 0.25))
+    elif t < s10["start"]:
+        k = t - h9["start"]
+        if broke:
+            kk = t - (word_t(h9, "toota", h9["start"] + 0.9) or h9["start"] + 0.9) + 0.1
+            paste_c(img, gullak_img(2), 560, 1290, 1.4)
+            stamp(img, "CHHANNN!", W / 2, 260, kk, RED, -6, 110)
+            st = word_t(h9, "saat", h9["start"] + 1.4)
+            if t > st - 0.1: paste_c(img, pill("Rs 700", 64, GRN, WHITE), W / 2, 450, eob((t - st + 0.1) / 0.2), rot=3)
+            bt = word_t(h9, "button", h9["start"] + 2.6)
+            if t > bt - 0.4:
+                for j in range(3): paste_c(img, emoji("🔘", 70), 400 + j * 110, 600, eob((t - bt + 0.4 - j * 0.1) / 0.2))
+                paste_c(img, pill("+ 3 BUTTON", 50, YEL, INK), W / 2, 720, eob((t - bt + 0.2) / 0.2), rot=-4)
+                paste_c(img, emoji("😂", 90), 900, 600, eob((t - bt) / 0.25))
+    elif t < h11["start"]:
+        k = t - s10["start"]
+        paste_c(img, bubble([("YEH LO…", INK), ("MERI FEES KE PAISE.", (200, 60, 120))], 50, tail="right"), 600, 340, eob(k / 0.2))
+        paste_c(img, pill("SADIA", 50, (200, 60, 120), WHITE), 860, 560, eob((k - 0.2) / 0.2), rot=4)
+    else:
+        k = t - h11["start"]
+        stamp(img, "NAHI SADIA!", W / 2, 260, k, RED, -6, 120)
+        paste_c(img, pill("TUMHARI PARHAI PEHLE!", 50, YEL, INK), W / 2, 450, eob((k - 0.4) / 0.2), rot=3)
+        paste_c(img, emoji("📚", 90), 560, 640, eob((k - 0.6) / 0.25))
+
+def sc_lifafa43(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    bt, r13, r14 = L("lifafa43")
+    op = eo((t - bt["start"] - 0.2) / 0.35)
+    door43(img, 860, op)
+    if op > 0.3:
+        draw_char(img, "R", 860, 980, t, "det" if t < r14["start"] else "happy", 0.84,
+                  arms=(-20, -110) if t > r13["start"] - 0.1 and t < r14["start"] else ((-20, -170) if t >= r14["start"] else (-20, 20)),
+                  hold=hold_lifafa_r if t > r13["start"] - 0.1 else None)
+    draw_char(img, "H", 240, 1080, t, "shock" if t < r14["start"] else "happy", 0.78, arms=(-20, 20) if t < r14["start"] else (-140, 140))
+    if t < r13["start"]:
+        k = t - bt["start"]
+        paste_c(img, pill("TAK! TAK!", 60, YEL, INK), W / 2, 260, eob(k / 0.15), rot=-5 + 4 * math.sin(t * 30))
+        paste_c(img, emoji("🚪", 100), 300, 560, eob((k - 0.1) / 0.2))
+    elif t < r14["start"]:
+        k = t - r13["start"]
+        pt = word_t(r13, "paanch", r13["start"] + 0.6)
+        paste_c(img, pill("SETH RAUF?!", 54, WHITE, INK), W / 2, 220, eob(k / 0.2), rot=-3)
+        if t > pt - 0.1: paste_c(img, glow_text("Rs 5,000!", "Anton-Regular.ttf", 150, YEL, (40, 160, 90)), W / 2, 380, eob((t - pt + 0.1) / 0.2), rot=3)
+        kt = word_t(r13, "karze", r13["start"] + 1.8)
+        if t > kt - 0.1: paste_c(img, pill("KARZE MEIN LIKH DIYA!", 50, WHITE, RED), W / 2, 540, eob((t - kt + 0.1) / 0.2), rot=-3)
+    else:
+        k = t - r14["start"]
+        paste_c(img, bubble([("AUR SUNO…", INK), ("KISI KO BATANA NAHI!", (40, 110, 70))], 50, tail="right"), 560, 340, eob(k / 0.2))
+        paste_c(img, emoji("🤫", 110), 880, 640, eob((k - 0.2) / 0.25))
+        paste_c(img, emoji("🥹", 90), 250, 640, eob((k - 0.6) / 0.25))
+
+def sc_win43(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_station("night"))
+    h15, h16 = L("win43")
+    go = eo((t - h16["start"]) / 2.5)
+    paste_c(img, bus_img(), lerp(700, 1500, go), 900, 0.9)
+    if go < 0.15: draw_char(img, "A", 700, 980, t, "happy", 0.7, arms=(-20, -160 + 20 * math.sin(t * 8)))
+    draw_char(img, "H", 230, 1080, t, "happy", 0.78, arms=(-20, -160 + 20 * math.sin(t * 8)) if t < h16["start"] else (-20, 20),
+              laugh=t > h16["start"] + 1.0)
+    if t < h16["start"]:
+        k = t - h15["start"]
+        clock(img, 900, 260, 11 + 50 / 60)
+        paste_c(img, phone_card("CITY HOSPITAL", [("Rs 5,000 JAMA - DONE", (40, 140, 80))], h15["start"] + 0.2, t, (40, 140, 80), 520), 380, 300, eob(k / 0.25), rot=-3)
+        bt = word_t(h15, "ammi", h15["start"] + 1.6)
+        if t > bt - 0.1: paste_c(img, pill("AMMI BUS MEIN - DONE!", 56, GRN, WHITE), W / 2, 560, eob((t - bt + 0.1) / 0.2), rot=3)
+    else:
+        k = t - h16["start"]
+        paste_c(img, pill("JEB: Rs 0", 60, WHITE, RED), W / 2, 240, eob(k / 0.2), rot=-3)
+        at = word_t(h16, "aaj", h16["start"] + 1.2)
+        if t > at - 0.1:
+            paste_c(img, glow_text("AAJ BHI BACH GAYE!", "Anton-Regular.ttf", 110, YEL, (255, 120, 40)), W / 2, 420, eob((t - at + 0.1) / 0.25), rot=-3)
+            for j in range(8):
+                q = ((t - at) * 0.8 + j * 0.13) % 1
+                paste_c(img, emoji(["⭐", "🙏"][j % 2], 56), 120 + j * 120, 560 + q * 300, 0.9, rot=q * 200)
+
+def sc_cliff43(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    bt, a18, a19, ol = L("cliff43")
+    img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 30 + int(25 * math.sin(t * 6)))))
+    draw_char(img, "H", 330, 1060, t, "n" if t < a18["start"] else "shock", 0.82, arms=(-20, 110) if t < a19["start"] else (-150, 110), hold=hold_phone)
+    if t < a18["start"]:
+        k = t - bt["start"]
+        paste_c(img, emoji("📳", 110), 760, 640, eob(k / 0.15), rot=12 * math.sin(t * 40))
+        paste_c(img, pill("SUBAH 7 BAJE…", 52, WHITE, INK), W / 2, 220, eob(k / 0.2), rot=-3)
+    elif t < ol["start"]:
+        paste_c(img, phone_card("AMMI • LAHORE", [("CALLING…", INK)], a18["start"], t, (60, 110, 220), 460), 790, 620, 1.0, rot=4)
+        if t < a19["start"]:
+            k = t - a18["start"]
+            paste_c(img, pill("ABBU KEH RAHE HAIN…", 54, WHITE, INK), W / 2, 240, eob(k / 0.2), rot=-3)
+        else:
+            k = t - a19["start"]
+            paste_c(img, pill("ABBU KEH RAHE HAIN…", 54, WHITE, INK), W / 2, 240, 1.0, rot=-3)
+            paste_c(img, glow_text("LAHORE WAPAS?!", "Anton-Regular.ttf", 130, YEL, (230, 60, 70)), W / 2, 400, eob(k / 0.2), rot=-3)
+            ht = word_t(a19, "hamesha", a19["start"] + 1.4)
+            if t > ht - 0.1:
+                paste_c(img, pill("HAMESHA KE LIYE!", 60, RED, WHITE), W / 2, 880, eob((t - ht + 0.1) / 0.2), rot=3)
+                paste_c(img, emoji("😨", 100), 140, 640, eob((t - ht) / 0.25))
+
+SC.update({"hook43": sc_hook43, "call43": sc_call43, "rauf43": sc_rauf43, "help43": sc_help43, "lifafa43": sc_lifafa43,
+           "win43": sc_win43, "cliff43": sc_cliff43})
+
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.
 # First ~1.5 s: white flash, screen shake, rotating burst behind a slammed-in headline (+ boom/whoosh sting in hamid_audio.py).
