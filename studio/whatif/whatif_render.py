@@ -2248,6 +2248,222 @@ def sc_end_snd(img, t, lt):
     draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
 
 
+# ======================= EPISODE 14: Paani Gayab (10 second bina paani; ~70% of Earth's surface is covered by water - only a story)
+WAT = (60, 150, 230)
+def tap_img(on=0.0):
+    """wall tap (nal) with an optional water stream (on 0..1)."""
+    im = Image.new("RGBA", (260, 520), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 30, 150, 80], fill=(170, 175, 185), outline=INK, width=6)
+    d.rounded_rectangle([120, 20, 200, 120], radius=16, fill=(190, 195, 205), outline=INK, width=6)
+    d.rectangle([140, 0, 180, 30], fill=(230, 60, 70), outline=INK, width=5)
+    if on > 0.02:
+        a = int(230 * on); d.rectangle([146, 120, 174, 120 + int(400 * on)], fill=WAT + (a,))
+        for j in range(4): d.line([(150 + j * 6, 130), (150 + j * 6, 110 + int(390 * on))], fill=(200, 235, 255, a), width=2)
+    return im
+def foam(img, x, y, sc, t, a=1.0):
+    """soap foam on the head (x, y = draw_char anchor)."""
+    if a <= 0.02: return
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for j in range(9):
+        fx = x + (j - 4) * 30 * sc; fy = y - 150 * sc - 25 * sc * math.cos((j - 4) / 4 * 1.4) + 4 * math.sin(t * 3 + j)
+        r = (34 + 8 * (j % 3)) * sc
+        d.ellipse([fx - r, fy - r, fx + r, fy + r], fill=(255, 255, 255, int(240 * a)), outline=(170, 200, 230, int(255 * a)), width=4)
+    img.alpha_composite(lay)
+def drops(img, x0, x1, y0, t, n=10, a=1.0, fall=1.0, seed=4):
+    rs = np.random.default_rng(seed)
+    for j in range(n):
+        x = rs.uniform(x0, x1); sp = rs.uniform(500, 900)
+        y = y0 + ((t * sp * fall + rs.uniform(0, 600)) % 600)
+        paste_c(img, emoji("💧", 60), x, y, 0.8 * a)
+def splash(img, x, y, q):
+    """big water dump from above: column + splash ring."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    top = -200 + 1400 * eo(q / 0.35)
+    d.rectangle([x - 230, -10, x + 230, min(y, top)], fill=WAT + (int(210 * max(0, 1 - q / 1.6)),))
+    if q > 0.3:
+        r = 120 + 500 * eo((q - 0.3) / 0.8); al = int(220 * max(0, 1 - (q - 0.3) / 1.2))
+        d.ellipse([x - r, y - r * 0.35, x + r, y + r * 0.35], outline=(180, 225, 255, al), width=22)
+    img.alpha_composite(lay)
+    if q > 0.3:
+        for j in range(7):
+            a_ = -math.pi * (0.1 + 0.8 * j / 6); s = 420 * eo((q - 0.3) / 0.6)
+            paste_c(img, emoji("💦", 80), x + math.cos(a_) * s, y + math.sin(a_) * s * 0.7, max(0, 1 - (q - 0.3) / 1.4))
+def boat_img():
+    im = Image.new("RGBA", (520, 360), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(10, 230), (510, 230), (430, 340), (80, 340)], fill=(200, 90, 60), outline=INK)
+    d.line([(10, 230), (510, 230)], fill=INK, width=8); d.rectangle([80, 262, 440, 278], fill=(250, 220, 120))
+    d.rectangle([250, 10, 266, 232], fill=(120, 80, 50), outline=INK, width=4)
+    d.polygon([(270, 20), (270, 200), (430, 200)], fill=(250, 250, 245), outline=INK)
+    return im
+@lru_cache(None)
+def card14():
+    im = Image.new("RGBA", (800, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 799, 599], radius=32, fill=(252, 250, 245), outline=INK, width=8)
+    d.rounded_rectangle([0, 0, 799, 120], radius=32, fill=INK); d.rectangle([0, 80, 799, 120], fill=INK)
+    d.text((400, 62), "SACH KYA HAI?", font=fnt("Anton-Regular.ttf", 60), fill=WHITE, anchor="mm")
+    d.text((400, 210), "ZAMEEN KA ~70%", font=fnt("Anton-Regular.ttf", 90), fill=INK, anchor="mm")
+    d.text((400, 310), "PAANI SE DHAKA", font=fnt("Anton-Regular.ttf", 84), fill=(60, 120, 255), anchor="mm")
+    d.text((400, 440), "PAANI GAYAB NAHI HOTA…", font=fnt("Poppins-Black.ttf", 44), fill=(120, 120, 130), anchor="mm")
+    d.text((400, 520), "YEH SIRF KAHANI HAI!", font=fnt("Poppins-Black.ttf", 50), fill=GRN, anchor="mm")
+    return im
+
+def sc_hook_wat(img, t, lt):
+    (v0,) = L("hook_wat")
+    img.alpha_composite(bg_street("day"))
+    gt = word_t(v0, "paani", v0["start"] + 1.3)
+    gone = t > gt - 0.1
+    paste_c(img, cup_img(), 700, 980, 1.6)
+    if not gone:
+        drops(img, 0, W, 300, t, 12, 1.0)
+        paste_c(img, pill("BARISH… NAL… SAMANDAR…", 46, WHITE, WAT), W / 2, 470, eob((t - 0.05) / 0.2), rot=3)
+        shake(img, t, 0.0, 18, 0.5)
+    else:
+        q = t - gt + 0.1
+        img.alpha_composite(Image.new("RGBA", (W, H), (60, 40, 10, int(60 * eo(q / 0.3)))))
+        stamp(img, "PAANI GAYAB!", W / 2, 300, q, RED, -6, 110); shake(img, t, gt, 20, 0.4)
+        paste_c(img, emoji("💧", 130), 830, 640, eob(q / 0.2) * max(0, 1 - q / 0.6)); paste_c(img, emoji("❌", 120), 830, 640, eob((q - 0.3) / 0.25))
+        paste_c(img, pill("CUP KHAALI!", 48, YEL, INK), 720, 820, eob((q - 0.3) / 0.25), rot=4)
+    draw_char(img, "H", 320, 1010, t, "shock", 0.95, arms=(-160, 160) if gone else (-20, 20))
+    st = word_t(v0, "10", v0["end"] - 1.3)
+    if t > st - 0.1: paste_c(img, pill("SIRF 10 SECOND!", 56, YEL, INK), W / 2, 470, eob((t - st + 0.1) / 0.25), rot=-3)
+
+def sc_bath_wat(img, t, lt):
+    (vn,) = L("bath_wat"); k = t - vn["start"]
+    img.alpha_composite(bg_room("day"))
+    d = ImageDraw.Draw(img)
+    for yy in range(300, 1300, 120):
+        for xx in range(0, W, 120): d.rectangle([xx, yy, xx + 116, yy + 116], outline=(90, 170, 165), width=3)   # tiles
+    paste_c(img, tap_img(0), 900, 960, 1.0)
+    kt = word_t(vn, "khola", vn["start"] + 2.6); ht = word_t(vn, "hawa", vn["end"] - 0.7)
+    sat = word_t(vn, "saabun", vn["start"] + 1.0)
+    draw_char(img, "H", 420, 1010, t, "shock" if t > ht - 0.1 else ("happy" if t < kt else "n"), 0.92,
+              arms=(-150, -120) if t < kt else (-20, 120))
+    foam(img, 420, 1010, 0.92, t, eo((t - sat + 0.2) / 0.4) if t > sat - 0.2 else 0)
+    paste_c(img, emoji("🧼", 90), 200, 720, eob((k - 0.2) / 0.25), rot=15 * math.sin(t * 6))
+    if t > kt - 0.1:
+        q = t - kt + 0.1
+        paste_c(img, pill("NAL KHOLA…", 48, WHITE, INK), W / 2, 300, eob(q / 0.25) * (t < ht - 0.1), rot=-2)
+        for j in range(3): paste_c(img, emoji("💨", 80), 955, 1100 + j * 60 + 50 * ((t * 2 + j / 3) % 1), 0.9)
+    if t > ht - 0.1:
+        q = t - ht + 0.1
+        stamp(img, "SIRF HAWA!", W / 2, 300, q, RED, -5, 120); shake(img, t, ht, 18, 0.4)
+        paste_c(img, emoji("😳", 110), 640, 560, eob((q - 0.1) / 0.25), rot=8 * math.sin(t * 4))
+
+def sc_chai_wat(img, t, lt):
+    (vn,) = L("chai_wat"); k = t - vn["start"]
+    img.alpha_composite(bg_room("eve"))
+    d = ImageDraw.Draw(img); d.rectangle([60, 1080, 520, 1300], fill=(150, 100, 70), outline=INK, width=7)
+    gt = word_t(vn, "gayab", vn["start"] + 2.6); pt = word_t(vn, "patti", vn["end"] - 0.8)
+    gone = t > gt - 0.1
+    draw_char(img, "A", 280, 1000, t, "shock" if gone else "happy", 0.9, arms=(-150, 150) if gone else (-20, -120))
+    draw_char(img, "H", 840, 1020, t, "shock" if gone else "happy", 0.86, arms=(-20, 110), hold=None)
+    cx, cy = 540, 1030
+    paste_c(img, cup_img(), cx, cy, 1.5)
+    if not gone:
+        steam(img, cx, cy - 90, t, 3, 1.0)
+        paste_c(img, pill("AMMI KI CHAI", 50, WHITE, INK), W / 2, 300, eob(k / 0.3), rot=-2)
+    else:
+        q = t - gt + 0.1
+        stamp(img, "CHAI GAYAB!", W / 2, 300, q, RED, -5, 110); shake(img, t, gt, 16, 0.4)
+        paste_c(img, emoji("😱", 110), 280, 600, eob((q - 0.1) / 0.25))
+    if t > pt - 0.1:
+        q = t - pt + 0.1
+        dd = ImageDraw.Draw(img)
+        for j in range(14):
+            px = cx - 60 + (j * 37) % 120; py = cy - 40 + (j * 23) % 30
+            dd.ellipse([px - 7, py - 5, px + 7, py + 5], fill=(60, 35, 20))
+        paste_c(img, pill("SIRF PATTI BACHI!", 50, YEL, INK), W / 2, 470, eob(q / 0.3), rot=3)
+        paste_c(img, emoji("🍃", 90), cx + 160, cy - 140, eob((q - 0.2) / 0.25), rot=10 * math.sin(t * 3))
+
+def sc_sea_wat(img, t, lt):
+    vn, b = L("sea_wat"); k = t - vn["start"]
+    img.alpha_composite(bg_street("day"))
+    d = ImageDraw.Draw(img)
+    st = word_t(vn, "samandar", vn["start"] + 2.0); rt = word_t(vn, "ret", vn["end"] - 1.2)
+    drain = eo((t - st) / 1.0) if t > st else 0.0
+    lvl = 900 + 400 * drain
+    d.rectangle([0, 900, W, H], fill=(215, 185, 130))                          # sand (sea bed)
+    for j in range(10): d.ellipse([60 + j * 105, 1350 + 30 * (j % 3), 100 + j * 105, 1370 + 30 * (j % 3)], fill=(190, 160, 110))
+    if lvl < 1300:
+        d.rectangle([0, lvl, W, 1300], fill=(35, 110, 190))
+        for x in range(-40, W, 120): d.arc([x + 30 * math.sin(t * 2), lvl - 10, x + 80 + 30 * math.sin(t * 2), lvl + 25], 200, 340, fill=(170, 210, 240), width=5)
+    by = lvl - 150 if lvl < 1150 else 1150 - 150
+    bob = 8 * math.sin(t * 3) * (1 - drain)
+    paste_c(img, boat_img(), 560, by + bob, 0.95, rot=(-6 * drain if t < b["start"] else -10))
+    draw_char(img, "L", 560, by - 190 + bob, t, "shock" if t > rt - 0.1 else "happy", 0.62, arms=(-150, 150) if t > rt - 0.1 else (-40, 40))
+    paste_c(img, pill("SAMANDAR", 48, WHITE, INK), W / 2, 260, eob(k / 0.3) * (t < rt - 0.1), rot=-2)
+    if t > rt - 0.1:
+        q = t - rt + 0.1
+        stamp(img, "RET PE KASHTI!", W / 2, 300, q, RED, -5, 110); shake(img, t, rt, 16, 0.4)
+        paste_c(img, emoji("🐟", 100), 230, 1330, eob((q - 0.2) / 0.25), rot=20 * math.sin(t * 8))
+        paste_c(img, emoji("❓", 70), 280, 1230, eob((q - 0.4) / 0.25))
+    if t > b["start"]:
+        q = t - b["start"]
+        paste_c(img, emoji("🤦", 130), 880, 640, eob(q / 0.25), rot=6 * math.sin(t * 3))
+        paste_c(img, pill("AB PEDAL MAARON?!", 50, YEL, INK), W / 2, 470, eob((q - 0.15) / 0.3), rot=3)
+
+def sc_twist_wat(img, t, lt):
+    vn, va, vh, b = L("twist_wat")
+    img.alpha_composite(bg_room("day"))
+    wt = word_t(vn, "paani", vn["start"] + 1.2); lt_ = word_t(vn, "lekin", vn["start"] + 2.0); st = word_t(vn, "seedha", vn["end"] - 1.4)
+    hx, hy, hs = 560, 1010, 0.92
+    wet = t > st + 0.25
+    if t < va["start"]:
+        back = t > wt - 0.1
+        if not back:
+            paste_c(img, glow_text("10", "Anton-Regular.ttf", 260, YEL, (230, 60, 70)), 820, 640, eob((t - vn["start"]) / 0.25), rot=-6)
+        draw_char(img, "H", hx, hy, t, "shock" if t > st else "happy", hs, arms=(-160, 160) if t > st else (-150, -120))
+        foam(img, hx, hy, hs, t, 1.0 if not wet else max(0, 1 - (t - st - 0.25) / 0.3))
+        if back and t < st - 0.1: stamp(img, "PAANI WAPIS!", W / 2, 300, t - wt + 0.1, GRN, -5, 110)
+        if lt_ - 0.1 < t < st - 0.1:
+            paste_c(img, pill("SAARA… EK SAATH!", 56, RED, WHITE), W / 2, 470, eob((t - lt_ + 0.1) / 0.25), rot=-3)
+            paste_c(img, emoji("⬆️", 110), hx, 420, eob((t - lt_) / 0.25) * (1 + 0.1 * math.sin(t * 12)))
+        if t > st - 0.1:
+            q = t - st + 0.1
+            splash(img, hx, hy + 330, q); shake(img, t, st, 28, 0.6)
+            stamp(img, "SHARAAP!", W / 2, 300, q, (40, 120, 230), -6, 140)
+            if q > 0.5:
+                d = ImageDraw.Draw(img); d.rectangle([0, 1330, W, H], fill=WAT + (int(255 * eo((q - 0.5) / 0.4)),))
+                drops(img, hx - 120, hx + 120, 700, t, 5, 1.0, 0.6)
+    elif t < vh["start"]:
+        q = t - va["start"]
+        d = ImageDraw.Draw(img); d.rectangle([0, 1330, W, H], fill=WAT + (255,))
+        draw_char(img, "A", 250, 1000, t, "det", 0.92, arms=(-150, -30))
+        draw_char(img, "H", 760, 1010, t, "shock", 0.88, arms=(-160, 160))
+        drops(img, 640, 880, 700, t, 5, 1.0, 0.6)
+        stamp(img, "GHAR GEELA!", W / 2, 300, q, RED, -5, 110); shake(img, t, va["start"], 16, 0.4)
+        paste_c(img, emoji("😡", 110), 250, 600, eob((q - 0.2) / 0.25))
+    elif t < b["start"]:
+        q = t - vh["start"]
+        d = ImageDraw.Draw(img); d.rectangle([0, 1330, W, H], fill=WAT + (255,))
+        draw_char(img, "A", 250, 1000, t, "det", 0.92, arms=(-20, 20))
+        draw_char(img, "H", 760, 1010, t, "happy", 0.88, arms=(-20, 120))
+        drops(img, 640, 880, 700, t, 4, 1.0, 0.6)
+        paste_c(img, pill("SAABUN TOH UTAR GAYA!", 48, YEL, INK), W / 2, 300, eob((q - 0.2) / 0.3), rot=2)
+        paste_c(img, emoji("😁", 110), 950, 600, eob(q / 0.25))
+    else:
+        q = t - b["start"]
+        d = ImageDraw.Draw(img); d.rectangle([0, 1330, W, H], fill=WAT + (255,))
+        draw_char(img, "A", 420, 1000, t, "det", 0.92, arms=(-150, 120))
+        draw_char(img, "H", 760, 1040, t, "sad", 0.86, arms=(-160, -20))
+        paste_c(img, emoji("🧹", 150), 900, 1180, eob(q / 0.25), rot=-20)
+        stamp(img, "AB POOCHA LAGAO!", W / 2, 300, q, (240, 150, 30), -6, 100); shake(img, t, b["start"], 18, 0.4)
+        paste_c(img, emoji("😂", 100), 950, 560, eob((q - 0.2) / 0.2))
+
+def sc_truth_wat(img, t, lt):
+    (v1,) = L("truth_wat"); k = t - v1["start"]
+    img.alpha_composite(grad((20, 20, 50), (70, 40, 110))); sky_stars(img, t, 40)
+    globe(img, 860, 1260, 180, t, dark=0.2)
+    paste_c(img, card14(), W / 2, 740, 0.95 * eob(k / 0.3), rot=-2)
+    draw_char(img, "H", 230, 1190, t, "happy", 0.7, arms=(-20, 20))
+    st = word_t(v1, "kahani", v1["end"] - 0.8)
+    if t > st - 0.1: stamp(img, "SIRF KAHANI!", W / 2, 300, t - st + 0.1, GRN, -6, 100)
+
+def sc_end_wat(img, t, lt):
+    img.alpha_composite(bg_street("day"))
+    draw_char(img, "H", 360, 1000, t, "happy", 0.92, arms=(-20, 110), hold=hold_cup)
+
+
 WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "shop_net": sc_shop_net, "city_net": sc_city_net,
          "roof_net": sc_roof_net, "back_net": sc_back_net,
          "hook_grav": sc_hook_grav, "room_grav": sc_room_grav, "street_grav": sc_street_grav, "sky_grav": sc_sky_grav,
@@ -2273,7 +2489,9 @@ WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "s
          "hook_fric": sc_hook_fric, "slip_fric": sc_slip_fric, "kitchen_fric": sc_kitchen_fric, "bike_fric": sc_bike_fric,
          "twist_fric": sc_twist_fric, "naara_fric": sc_naara_fric, "truth_fric": sc_truth_fric, "end_fric": sc_end_fric,
          "hook_snd": sc_hook_snd, "scold_snd": sc_scold_snd, "cooker_snd": sc_cooker_snd, "bike_snd": sc_bike_snd,
-         "twist_snd": sc_twist_snd, "truth_snd": sc_truth_snd, "end_snd": sc_end_snd}
+         "twist_snd": sc_twist_snd, "truth_snd": sc_truth_snd, "end_snd": sc_end_snd,
+         "hook_wat": sc_hook_wat, "bath_wat": sc_bath_wat, "chai_wat": sc_chai_wat, "sea_wat": sc_sea_wat,
+         "twist_wat": sc_twist_wat, "truth_wat": sc_truth_wat, "end_wat": sc_end_wat}
 SC.update(WI_SC)
 
 exec(compile(_MAIN + _main, HR, "exec"), globals())
