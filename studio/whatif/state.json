@@ -1,6 +1,6 @@
 {
  "series": "Kya Hoga Agar?",
- "last_n": 14,
+ "last_n": 15,
  "episodes": [
   {
    "n": 1,
@@ -156,6 +156,16 @@
    "buffer_id": "6b12bfb69968a0dd8697d8aa",
    "elevenlabs_chars": 621,
    "length_s": 53.9
+  },
+  {
+   "n": 15,
+   "title": "Chaand Gayab: Asli Khatra",
+   "topic": "Serious fact-based: Moon gone -> tides ~1/3, no eclipses, Earth's tilt unstable (1993 model 0-85 deg; 2012 simulations milder), Moon receding 3.8 cm/yr. Same subject as #11, new style at owner's request.",
+   "why": "Owner approved the new 3D cinematic factual style on 2026-12-05",
+   "file": "whatif/ep015/KyaHogaAgar_015.mp4",
+   "posted_at": "2026-12-05 22:00 Asia/Dubai",
+   "elevenlabs_chars": 479,
+   "length_s": 30.2
   }
  ],
  "trend_notes": [
