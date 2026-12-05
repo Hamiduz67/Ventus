@@ -1,0 +1,160 @@
+[
+{
+"who": "H",
+"mode": "vo",
+"scene": "hook45",
+"dev": "بارہ ہزار فیس… آج چار بجے تک! ورنہ نام کٹ!",
+"rom": "Baarah hazaar fees… aaj chaar baje tak! Warna naam kat!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "daycard",
+"dev": "دن پینتالیس۔",
+"rom": "Din paintalees."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "window45",
+"dev": "جیب میں صرف پانچ سو…",
+"rom": "Jeb mein sirf paanch sau…"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "window45",
+"dev": "سر، قسطوں میں دے دوں؟",
+"rom": "Sir, qiston mein de doon?"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "window45",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bilal45",
+"dev": "[excited] فکر نہ کر! میں اپنا فون بیچتا ہوں!",
+"rom": "Fikr na kar! Main apna phone bechta hoon!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "bilal45",
+"dev": "بلال… یہ تو ڈمی فون ہے!",
+"rom": "Bilal… yeh toh dummy phone hai!"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bilal45",
+"dev": "[laughs] پہلی سکیم کا آخری پیس!",
+"rom": "Pehli scheme ka aakhri piece!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "shop45",
+"dev": "پھر موبائل مارکیٹ… اپنا فون بیچنے۔",
+"rom": "Phir mobile market… apna phone bechne."
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "shop45",
+"dev": "صرف پندرہ سو؟! یہ فون ہے، کھلونا نہیں!",
+"rom": "Sirf pandrah sau?! Yeh phone hai, khilona nahi!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "shop45",
+"dev": "ابو کی کال اسی پہ آتی ہے… نہیں بیچا۔",
+"rom": "Abbu ki call isi pe aati hai… nahi becha."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "paid45",
+"dev": "تین بج کر پچپن… پھر وہی کھڑکی۔",
+"rom": "Teen baj kar pachpan… phir wohi khidki."
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "paid45",
+"dev": "سر، بس ایک دن اور دے دیں!",
+"rom": "Sir, bas ek din aur de dein!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "paid45",
+"dev": "سر نے رجسٹر کھولا… فیس جمع ہے!",
+"rom": "Sir ne register khola… fees jama hai!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "paid45",
+"dev": "جمع؟ کس نے بھری؟!",
+"rom": "Jama? Kisne bhari?!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "paid45",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "paid45",
+"dev": "نام نہیں… بس لکھا تھا: ایک دوست۔",
+"rom": "Naam nahi… bas likha tha: ek dost."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win45",
+"dev": "بیس کپ بھی گئے… آج بھی بچ گئے!",
+"rom": "Bees cup bhi gaye… aaj bhi bach gaye!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "cliff45",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff45",
+"dev": "رات کو سعدیہ کا میسج…",
+"rom": "Raat ko Sadia ka message…"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "cliff45",
+"dev": "[sad] حامد… کل سے میں کالج نہیں آؤں گی۔",
+"rom": "Hamid… kal se main college nahi aaungi."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff45",
+"outro": true,
+"dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!",
+"rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"
+}
+]
