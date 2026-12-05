@@ -59,7 +59,8 @@ if VOICE_LED:
     if len(_beats) > 4: _errs.append(f"{len(_beats)} wordless beats (max 4)")
     if any(b + 1 in _beats for b in _beats): _errs.append("two wordless beats in a row")
     _mx = float(json.load(open(f"{D}/meta.json")).get("max_len", 62))   # longer reels (owner, 2026-12-05 sample): meta "max_len"
-    if not 45 <= TOTAL <= _mx: _errs.append(f"length {TOTAL:.1f} s (want 45-{_mx:.0f} s)")
+    _mn = float(json.load(open(f"{D}/meta.json")).get("min_len", 45))   # shorter reels (owner, 2026-12-05 growth: 30-45 s): meta "min_len"
+    if not _mn <= TOTAL <= _mx: _errs.append(f"length {TOTAL:.1f} s (want {_mn:.0f}-{_mx:.0f} s)")
     _meta = json.load(open(f"{D}/meta.json"))
     if _DAY >= 15 and not (_meta.get("hook") or {}).get("text"):
         _errs.append('meta.json needs "hook": {"text", "emoji"} (cold-open hook, owner 2026-11-19)')

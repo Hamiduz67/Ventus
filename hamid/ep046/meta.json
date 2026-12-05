@@ -1,0 +1,4 @@
+{"day": 46, "city": "Karachi", "money": 0, "money_start": 1000, "title": "Sadia Ka Raaz", "diary_follow": false, "min_len": 30, "max_len": 45,
+ "hook": {"text": "COLLEGE CHHOD DIYA?!", "emoji": "🎓", "sub": "MERI WAJAH SE?"},
+ "thumb": {"t": 5.0, "l1": "FEES KISNE BHARI?", "l2": "SADIA NE?!", "emoji": "🎓", "tag": "Rs 12,000", "mood": "shock"},
+ "money_steps": [[10, 0, 0.8]]}

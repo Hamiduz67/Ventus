@@ -1,0 +1,117 @@
+[
+{
+"who": "H",
+"mode": "vo",
+"scene": "hook46",
+"dev": "سعدیہ نے کالج چھوڑ دیا… میری وجہ سے؟!",
+"rom": "Sadia ne college chhod diya… meri wajah se?!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "window46",
+"dev": "کلرک بولا: فیس ایک لڑکی نے بھری… نیلی قمیض!",
+"rom": "Clerk bola: fees ek ladki ne bhari… neeli kameez!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "window46",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "sadia46",
+"dev": "سعدیہ! تم نے اپنی فیس مجھے دے دی؟",
+"rom": "Sadia! Tumne apni fees mujhe de di?"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "sadia46",
+"dev": "[softly] تمہاری ڈگری پہلے… میری اگلے سال۔",
+"rom": "Tumhari degree pehle… meri agle saal."
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "sadia46",
+"dev": "یہ قرض ہے… واپس کروں گا!",
+"rom": "Yeh qarz hai… wapas karunga!"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bilal46",
+"dev": "[excited] پیسے ڈبل ایپ! پانچ سو ڈال دیے!",
+"rom": "Paise double app! Paanch sau daal diye!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "bilal46",
+"dev": "بلال! یہ تو فراڈ ہے!",
+"rom": "Bilal! Yeh toh fraud hai!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "bilal46",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bilal46",
+"dev": "[crying] ایپ بھی غائب… پانچ سو بھی گئے!",
+"rom": "App bhi gayab… paanch sau bhi gaye!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "gullak46",
+"dev": "جیب کے ہزار… نیا گلّک۔",
+"rom": "Jeb ke hazaar… naya gullak."
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "gullak46",
+"dev": "سعدیہ کی فیس! روز کا آدھا اسی میں!",
+"rom": "Sadia ki fees! Roz ka aadha isi mein!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff46",
+"dev": "رات کو سعدیہ کی کال…",
+"rom": "Raat ko Sadia ki call…"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "cliff46",
+"dev": "[whispers] حامد… میرا رشتہ پکا ہو گیا۔",
+"rom": "Hamid… mera rishta pakka ho gaya."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff46",
+"dev": "آپ ہوتے تو؟ بات کرتے یا چپ رہتے؟ ایک یا دو، کمنٹ کرو!",
+"rom": "Aap hote toh? Baat karte ya chup rehte? 1 ya 2, comment karo!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff46",
+"outro": true,
+"dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!",
+"rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"
+}
+]
