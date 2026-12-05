@@ -38,8 +38,8 @@ for _l in tl:
 PACE = [("VOICE_TEMPO = 1.12", "VOICE_TEMPO = 1.15"), ("GAP = 0.06 ", "GAP = 0.12 "),
         ("BEAT_MAX = 0.6; SCENE_GAP = 0.04", "BEAT_MAX = 1.1; SCENE_GAP = 0.3"),
         ("t += d + GAP; prev_scene", "t += d + GAP + float(l.get('pause', 0)); prev_scene"),
-        ("if len(_beats) > 4:", "if len(_beats) > 6:"), ("(max 4)", "(max 6)"),
-        ("if not 45 <= TOTAL <= 62:", "if not 45 <= TOTAL <= 80:"), ("(want 45-60 s)", "(want 50-80 s)")]
+        ("if len(_beats) > 4:", "if len(_beats) > 6:"), ("(max 4)", "(max 6)")]
+# length: the engine now reads meta.json "min_len"/"max_len" (default 45-62 s); What If reels set 30-45 s there (owner, 2026-12-05).
 for _o, _n in PACE:
     assert _o in a, "hamid_audio.py changed: " + _o
     a = a.replace(_o, _n)

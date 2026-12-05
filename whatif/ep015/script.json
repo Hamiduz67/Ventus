@@ -1,0 +1,11 @@
+[
+{"who": "N", "mode": "vo", "scene": "hook_rang", "dev": "[excited] اچانک… دنیا کے سارے رنگ غائب! صرف دس سیکنڈ!", "rom": "Achanak… duniya ke saare RANG GAYAB! Sirf 10 second!", "sfx": ["whoosh"], "pause": 0.4},
+{"who": "N", "mode": "vo", "scene": "title_rang", "dev": "[curious] سب بلیک اینڈ وائٹ… تو کیا ہوگا؟", "rom": "Sab black and white… toh kya hoga?", "sfx": ["whoosh"], "pause": 0.3},
+{"who": "N", "mode": "vo", "scene": "kitchen_rang", "dev": "[curious] امی نے ہلدی سمجھ کے… حلوے میں لال مرچ ڈال دی!", "rom": "Ammi ne haldi samajh ke… halwe mein laal mirch daal di!", "stamp": "1 SECOND"},
+{"who": "N", "mode": "vo", "scene": "signal_rang", "dev": "[excited] بلال سگنل پہ… لال ہے یا ہرا؟ اور پھر… دھڑام!", "rom": "Bilal signal pe… laal hai ya hara? Aur phir… DHARAAM!", "stamp": "5 SECOND", "pause": 0.3, "sfx": ["boom@3.75"]},
+{"who": "N", "mode": "vo", "scene": "twist_rang", "dev": "[excited] دسویں سیکنڈ… رنگ واپس! لیکن حامد نے… امی کا گلابی دوپٹہ اوڑھا ہوا تھا!", "rom": "Daswein second… RANG WAPIS! Lekin Hamid ne… Ammi ka GULABI dupatta odha hua tha!", "stamp": "10 SECOND", "pause": 0.3, "sfx": ["whoosh@1.1", "chime@1.3", "boom@3.7"]},
+{"who": "L", "mode": "talk", "scene": "twist_rang", "dev": "[laughs] حامد! فوٹو تو بنتی ہے", "rom": "Hamid! Photo toh banti hai!", "sfx": ["chime@1.0"]},
+{"who": "H", "mode": "talk", "scene": "twist_rang", "dev": "بلال! ڈیلیٹ کر!", "rom": "Bilal! Delete kar!"},
+{"who": "N", "mode": "vo", "scene": "truth_rang", "dev": "[curious] ویسے رنگ تو روشنی سے بنتے ہیں… یہ صرف کہانی ہے!", "rom": "Waise rang toh roshni se bante hain… yeh sirf kahani hai!"},
+{"who": "N", "mode": "vo", "scene": "end_rang", "dev": "[curious] آپ بتاؤ… دس سیکنڈ بنا رنگ… ڈرو گے یا ہنسو گے؟ کمنٹ کرو!", "rom": "Aap batao… 10 second bina rang… daroge ya hansoge? Comment karo!", "final": true}
+]
