@@ -58,7 +58,8 @@ if VOICE_LED:
     _errs = []
     if len(_beats) > 4: _errs.append(f"{len(_beats)} wordless beats (max 4)")
     if any(b + 1 in _beats for b in _beats): _errs.append("two wordless beats in a row")
-    if not 45 <= TOTAL <= 62: _errs.append(f"length {TOTAL:.1f} s (want 45-60 s)")
+    _mx = float(json.load(open(f"{D}/meta.json")).get("max_len", 62))   # longer reels (owner, 2026-12-05 sample): meta "max_len"
+    if not 45 <= TOTAL <= _mx: _errs.append(f"length {TOTAL:.1f} s (want 45-{_mx:.0f} s)")
     _meta = json.load(open(f"{D}/meta.json"))
     if _DAY >= 15 and not (_meta.get("hook") or {}).get("text"):
         _errs.append('meta.json needs "hook": {"text", "emoji"} (cold-open hook, owner 2026-11-19)')
@@ -1156,6 +1157,33 @@ if "cliff39" in SPN:
     add(sfx, kick(), c39[0]["start"] + 1.8, 1.0); add(sfx, noise(0.5, 0.2), c39[0]["start"] + 1.8, 0.4)
     for k in range(3): add(sfx, kick(), c39[0]["start"] + 2.3 + k * 0.45, 0.6)
 
+# ---- Style 2 (owner, 2026-12-05: "more like the famous reels"): whoosh on every camera cut, a punch on wordless beats,
+# and a quiet ambience bed per scene (street murmur by day, crickets + fan hum at night) so the reel never sounds empty.
+_M2 = json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {}
+if _M2.get("style", 1) >= 2:
+    for k_, sc_ in enumerate(scenes):
+        if k_ > 0: add(sfx, WHOOSH, max(0, sc_["vstart"] - 0.12), 0.35)
+    for l_ in tl:
+        if l_.get("mode") == "beat": add(sfx, kick(), l_["start"] + 0.02, 0.7); add(sfx, noise(0.25, 0.08), l_["start"] + 0.02, 0.25)
+    amb = _M2.get("ambience", {})
+    for sc_ in scenes:
+        kind = amb.get(sc_["scene"], "")
+        n_s = sc_["vend"] - sc_["vstart"]
+        if n_s <= 0.2 or not kind: continue
+        m_ = int(n_s * SR); xx = np.arange(m_) / SR
+        if kind == "street":
+            bed = np.convolve(rng.standard_normal(m_), np.ones(40) / 40, mode="same") * (0.6 + 0.4 * np.sin(xx * 0.9))
+            bed = bed.astype(np.float32) * 0.9
+            for j in range(int(n_s / 2.5)): add(sfx, honk(0.18), sc_["vstart"] + 0.8 + j * 2.5 + (j % 3) * 0.4, 0.08)
+        elif kind == "night":
+            bed = (crickets(n_s)[:m_] * 0.5 + np.sin(2 * np.pi * 50 * xx).astype(np.float32) * 0.02)
+        elif kind == "hospital":
+            bed = np.convolve(rng.standard_normal(m_), np.ones(80) / 80, mode="same").astype(np.float32) * 0.6
+            for j in range(int(n_s / 1.0)): add(sfx, beep(1050, 0.08, 0.3), sc_["vstart"] + 0.3 + j * 1.0, 0.25)
+        else: continue
+        bed = np.pad(bed[:m_], (0, max(0, m_ - len(bed))))
+        fd = np.minimum(1, np.minimum(xx / 0.3, (n_s - xx) / 0.3)).astype(np.float32)
+        add(sfx, (bed[:m_] * fd).astype(np.float32), sc_["vstart"], 0.5)
 HOOK = _DAY >= 15 or "hook" in (json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {})
 if HOOK:
     n_ = int(0.9 * SR); x_ = np.arange(n_) / SR

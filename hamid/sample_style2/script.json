@@ -1,0 +1,209 @@
+[
+{
+"who": "H",
+"mode": "vo",
+"scene": "hook44b",
+"dev": "لاہور واپس… ہمیشہ کے لیے؟ سب چھوڑ دوں؟",
+"rom": "Lahore wapas… hamesha ke liye? Sab chhod doon?"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "daycard",
+"dev": "دن چوالیس۔",
+"rom": "Din chawalees."
+},
+{
+"who": "A",
+"mode": "talk",
+"scene": "call44b",
+"dev": "[crying] ابو کی ضد ہے… کل کی بس پکڑو!",
+"rom": "Abbu ki zid hai… kal ki bus pakdo!"
+},
+{
+"who": "A",
+"mode": "talk",
+"scene": "call44b",
+"dev": "[crying] ابو بہت کمزور ہو گئے ہیں، بیٹا…",
+"rom": "Abbu bohat kamzor ho gaye hain, beta…"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "call44b",
+"dev": "امی، ٹکٹ کے پیسے بھی نہیں!",
+"rom": "Ammi, ticket ke paise bhi nahi!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "pack44b",
+"dev": "اور یہاں… ٹھیلا، کالج، سعدیہ…",
+"rom": "Aur yahan… thela, college, Sadia…"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "pack44b",
+"dev": "[excited] فکر نہ کر! تیرا بیگ میں پیک کرتا ہوں!",
+"rom": "Fikr na kar! Tera bag main pack karta hoon!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "pack44b",
+"dev": "بلال! کیتلی نہیں!",
+"rom": "Bilal! Ketli nahi!"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "pack44b",
+"dev": "[laughs] اچھا… تو گلّک کے بٹن رکھ دوں؟",
+"rom": "Achha… toh gullak ke button rakh doon?"
+},
+{
+"who": "R",
+"mode": "talk",
+"scene": "rauf44b",
+"dev": "[angry] جا رہا ہے؟ اور میرا قرضہ کون دے گا؟",
+"rom": "Ja raha hai? Aur mera karza kaun dega?"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "rauf44b",
+"dev": "[sad] تم… سچ میں چلے جاؤ گے؟",
+"rom": "Tum… sach mein chale jaoge?"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "rauf44b",
+"dev": "پتہ نہیں سعدیہ… کچھ پتہ نہیں۔",
+"rom": "Pata nahi Sadia… kuch pata nahi."
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "rauf44b",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "vcall44b",
+"dev": "میں نے خود ابو کو ویڈیو کال کی…",
+"rom": "Maine khud Abbu ko video call ki…"
+},
+{
+"who": "B",
+"mode": "talk",
+"scene": "vcall44b",
+"dev": "[tired] بیٹا… اکیلے کیسے رہو گے؟",
+"rom": "Beta… akele kaise rahoge?"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "vcall44b",
+"dev": "ابو، دیکھو… میں اکیلا نہیں ہوں!",
+"rom": "Abbu, dekho… main akela nahi hoon!"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "vcall44b",
+"dev": "[excited] سلام انکل! میں بلال!",
+"rom": "Salaam uncle! Main Bilal!"
+},
+{
+"who": "R",
+"mode": "talk",
+"scene": "vcall44b",
+"dev": "[proud] آپ کا بیٹا… میرا سب سے محنتی بندہ ہے!",
+"rom": "Aap ka beta… mera sab se mehnati banda hai!"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "vcall44b",
+"dev": "[soft] اور ہم پارٹنر ہیں، انکل۔",
+"rom": "Aur hum partner hain, uncle."
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "vcall44b",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "B",
+"mode": "talk",
+"scene": "vcall44b",
+"dev": "[pause] ٹھیک ہے… شرط وہی۔ تیس ہزار…",
+"rom": "Theek hai… shart wahi. Tees hazaar…"
+},
+{
+"who": "B",
+"mode": "talk",
+"scene": "vcall44b",
+"dev": "[firm] ورنہ لاہور!",
+"rom": "Warna Lahore!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win44b",
+"dev": "ڈیل پکی! آج کے بیس کپ… پانچ سو!",
+"rom": "Deal pakki! Aaj ke bees cup… paanch sau!"
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "win44b",
+"dev": "[happy] پارٹنر! تیس ہزار… مل کے کریں گے!",
+"rom": "Partner! Tees hazaar… mil ke karenge!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win44b",
+"dev": "آج بھی بچ گئے!",
+"rom": "Aaj bhi bach gaye!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "cliff44b",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff44b",
+"dev": "رات کو کالج کا میسج… فیس بارہ ہزار…",
+"rom": "Raat ko college ka message… fees baarah hazaar…"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff44b",
+"dev": "آخری تاریخ… کل!",
+"rom": "Aakhri tareekh… kal!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff44b",
+"outro": true,
+"dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!",
+"rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"
+}
+]

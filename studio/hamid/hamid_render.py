@@ -62,7 +62,7 @@ def ssf(im): return im.resize((im.width // SS, im.height // SS), Image.LANCZOS)
 SKIN = {"H": (214, 164, 128), "A": (214, 160, 122), "B": (182, 128, 92), "L": (176, 122, 84), "K": (190, 136, 98), "C": (176, 124, 90), "X": (170, 118, 82), "G": (186, 132, 96), "M": (196, 142, 104), "T": (192, 138, 100), "Z": (168, 116, 80), "R": (188, 130, 92), "P": (184, 130, 94), "N": (206, 156, 120), "J": (194, 140, 102), "W": (180, 126, 88), "S": (226, 180, 150), "F": (196, 140, 104)}
 HW = 300
 @lru_cache(None)
-def head(who, eyes, mouth, brows):
+def head(who, eyes, mouth, brows, look=0):
     s = SS; c = HW * s; im = Image.new("RGBA", (c, c), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     cx, cy, r = c / 2, c / 2 + 14 * s, 112 * s; skin = SKIN[who]
     if who in ("A", "N"):  # dupatta / white chaddar behind head
@@ -211,8 +211,9 @@ def head(who, eyes, mouth, brows):
             d.ellipse([ex - rr * s, ey - (rr + 4) * s, ex + rr * s, ey + (rr + 4) * s], fill=WHITE, outline=INK, width=5 * s)
             dy = 8 * s if eyes == "down" else 0
             pr = 8 if eyes == "wide" else 11
-            d.ellipse([ex - pr * s, ey - pr * s + dy, ex + pr * s, ey + pr * s + dy], fill=INK)
-            d.ellipse([ex - 3 * s, ey - 8 * s + dy, ex + 4 * s, ey - 1 * s + dy], fill=WHITE)
+            lx_ = look * 7 * s
+            d.ellipse([ex - pr * s + lx_, ey - pr * s + dy, ex + pr * s + lx_, ey + pr * s + dy], fill=INK)
+            d.ellipse([ex - 3 * s + lx_, ey - 8 * s + dy, ex + 4 * s + lx_, ey - 1 * s + dy], fill=WHITE)
         if who == "H" and eyes in ("open", "down"):   # relaxed, slightly hooded upper lid (owner's photo)
             d.chord([ex - 26 * s, ey - 32 * s, ex + 26 * s, ey - 6 * s], 180, 360, fill=SKIN["H"])
             d.arc([ex - 24 * s, ey - 26 * s, ex + 24 * s, ey - 8 * s], 200, 340, fill=INK, width=5 * s)
@@ -264,7 +265,7 @@ def head(who, eyes, mouth, brows):
     elif mouth == 0:
         d.arc([cx - 30 * s, my - 22 * s, cx + 30 * s, my + 12 * s], 20, 160, fill=INK, width=7 * s)
     else:
-        h = {1: 14, 2: 26, 3: 38}[mouth]; w = {1: 28, 2: 34, 3: 30}[mouth]
+        h = {1: 14, 2: 26, 3: 38, 4: 30}[mouth]; w = {1: 28, 2: 34, 3: 30, 4: 17}[mouth]
         d.rounded_rectangle([cx - w * s, my - h * s / 2, cx + w * s, my + h * s / 2 + 8 * s], radius=min(h, w) * s * 0.9, fill=(110, 20, 35), outline=INK, width=6 * s)
         if h > 18: d.ellipse([cx - 13 * s, my + h * s / 2 - 8 * s, cx + 13 * s, my + h * s / 2 + 6 * s], fill=(235, 90, 110))
         d.rectangle([cx - (w - 8) * s, my - h * s / 2 + 3 * s, cx + (w - 8) * s, my - h * s / 2 + 10 * s], fill=WHITE)
@@ -305,7 +306,7 @@ def head(who, eyes, mouth, brows):
                 d.line([(ax, ay), (ax + sx * 14 * s, ay - 12 * s)], fill=INK, width=5 * s)
         if eyes in ("open", "down", "wide"):   # warm brown irises
             for sx in (-1, 1):
-                ex = cx + sx * 44 * s; dy = 8 * s if eyes == "down" else 0
+                ex = cx + sx * 44 * s + look * 6 * s; dy = 8 * s if eyes == "down" else 0
                 d.ellipse([ex - 14 * s, ey - 14 * s + dy, ex + 14 * s, ey + 14 * s + dy], fill=(115, 70, 40), outline=INK, width=3 * s)
                 d.ellipse([ex - 7 * s, ey - 7 * s + dy, ex + 7 * s, ey + 7 * s + dy], fill=INK)
                 d.ellipse([ex - 8 * s, ey - 11 * s + dy, ex - 1 * s, ey - 4 * s + dy], fill=WHITE)
@@ -435,6 +436,7 @@ def speaking(who, t):
 def blink(t, seed): return (t + seed) % 3.6 < 0.11
 
 def draw_char(img, who, x, y, t, mood="n", sc=1.0, arms=(-15, 15), hold=None, laugh=False):
+    if V2: return draw_char2(img, who, x, y, t, mood, sc, arms, hold, laugh)
     amp = speaking(who, t)
     if laugh: amp = max(amp, 0.35 + 0.5 * abs(math.sin(t * 11 + x)))
     talking = amp > 0.08
@@ -453,6 +455,139 @@ def draw_char(img, who, x, y, t, mood="n", sc=1.0, arms=(-15, 15), hold=None, la
     if talking: mouth = 1 if amp < 0.3 else (2 if amp < 0.6 else 3)
     else: mouth = "sad" if mood in ("sad",) else (2 if mood == "shock" else 0)
     paste_c(img, head(who, eyes, mouth, brows), x, y - 70 * sc + breathe + bob, sc, rot=math.sin(t * 1.3 + x) * 2)
+
+# ======================= STYLE 2 (owner, 2026-12-05: "make these reels look like the famous reels" - no paid apps, no GPU)
+# Opt-in per episode with meta.json "style": 2. Adds: a speaker-following camera (punch-ins on whoever talks, slow drift on
+# narration, a punch + shake on wordless beats, handheld float), whip-pan cuts, spring follow-through on arms (overshoot +
+# settle), walk bounce + lean, eye-lines + head turns toward the speaker, listener nods, rounder mouth shapes, bloom +
+# contrast/colour grade + vignette, floating light motes. Old episodes render exactly as before.
+from PIL import ImageEnhance
+V2 = META.get("style", 1) >= 2
+CANVAS = [None]; POS = {}; POS_PREV = {}; _SPR = {}
+def spring(key, target, t, w=16.0, z=0.42):
+    """Per-frame spring for sequential renders (overshoot + settle); stills and jumps snap to the target."""
+    st = _SPR.get(key)
+    if st is None or not (0 < t - st[2] <= 0.1):
+        _SPR[key] = [target, 0.0, t]; return target
+    x, v, t0 = st; h = (t - t0) / 4
+    for _ in range(4):
+        a = w * w * (target - x) - 2 * z * w * v; v += a * h; x += v * h
+    _SPR[key] = [x, v, t]; return x
+def cur_line(t):
+    cur = None
+    for l in LINES:
+        if l["start"] - 0.05 <= t: cur = l
+        else: break
+    return cur
+def draw_char2(img, who, x, y, t, mood, sc, arms, hold, laugh):
+    main = img is CANVAS[0]; key = (who, main)
+    px = _SPR.get(key + ("x",)); vx = 0.0
+    if px and 0 < t - px[2] <= 0.1: vx = (x - px[0]) / (t - px[2])
+    _SPR[key + ("x",)] = [x, 0.0, t]
+    walking = abs(vx) > 80
+    amp = speaking(who, t)
+    if laugh: amp = max(amp, 0.35 + 0.5 * abs(math.sin(t * 11 + x)))
+    talking = amp > 0.08
+    breathe = math.sin(t * 2.1 + hash(who) % 3) * 4 * sc
+    bob = math.sin(t * 9) * 6 * min(1, amp * 1.5) * sc if talking else 0
+    ga = (math.sin(t * 4.2) * 0.5 + 0.5) * 45 if talking else 0
+    step = abs(math.sin(t * 13)) * 18 * sc if walking else 0
+    lean = max(-8, min(8, -vx / 70)) if walking else 0
+    y2 = y - step
+    cl = cur_line(t)
+    spk = cl["who"] if cl and cl.get("mode") == "talk" and t <= cl["end"] + 0.3 else None
+    look = 0; turn = 0; nod = 0
+    if spk and spk != who and spk in POS_PREV and abs(POS_PREV[spk][0] - x) > 20:
+        look = 1 if POS_PREV[spk][0] > x else -1; turn = -3.5 * look
+        nod = 4 * max(0, math.sin((t - cl["start"]) * 4.5)) * sc
+    elif talking:
+        others = [(abs(p[0] - x), p[0]) for w2, p in POS_PREV.items() if w2 != who and abs(p[0] - x) > 20]
+        if others: look = 1 if min(others)[1] > x else -1
+    a0 = spring(key + ("a0",), arms[0], t); a1 = spring(key + ("a1",), arms[1], t)
+    ax = 100 if who == "S" else 150; asc = sc * (0.85 if who == "S" else 1.0)
+    rot_arm(img, who, x - ax * sc, y2 + 110 * sc + breathe, a0 - ga * 0.3, asc)
+    rot_arm(img, who, x + ax * sc, y2 + 110 * sc + breathe, a1 + ga, asc)
+    tor = torso(who)
+    if abs(lean) > 0.5: tor = tor.rotate(lean, Image.BICUBIC, expand=True)
+    if main:
+        paste_c(img, shadow_of("t", who), x + 16 * sc, y2 + 190 * sc + breathe + 10 * sc, sc)
+        paste_c(img, shadow_of("h", who), x + 16 * sc, y2 - 60 * sc + breathe, sc)
+    paste_c(img, tor, x, y2 + 190 * sc + breathe, sc)
+    if hold: hold(img, x, y2, sc)
+    eyes = {"sad": "down", "happy": "happy" if (not talking or laugh) else "open", "shock": "wide", "det": "open"}.get(mood, "open")
+    if blink(t, hash(who) % 5 * 0.7) and eyes in ("open", "down"): eyes = "closed"
+    if mood == "sleep": eyes = "closed"
+    brows = {"sad": "sad", "shock": "up", "det": "angry", "happy": "up"}.get(mood, "n")
+    if talking:
+        syl = int((t + (hash(who) % 7) * 0.03) * 8); r_ = (syl * 7919) % 9
+        mouth = 1 if amp < 0.3 else ((4 if r_ < 2 else 2) if amp < 0.6 else (4 if r_ < 3 else 3))
+    else: mouth = "sad" if mood in ("sad",) else (2 if mood == "shock" else 0)
+    hr = math.sin(t * 1.3 + x) * 2 + turn + (amp * 5 * math.sin(t * 4.3) if talking else 0) + lean * 0.6
+    paste_c(img, head(who, eyes, mouth, brows, look), x + lean * 2, y2 - 70 * sc + breathe + bob + nod, sc, rot=hr)
+    if main: POS[who] = (x, y2, sc)
+
+@lru_cache(None)
+def shadow_of(kind, who):
+    im = torso(who) if kind == "t" else head(who, "open", 0, "n")
+    a = im.getchannel("A").reduce(2).filter(ImageFilter.GaussianBlur(7)).resize(im.size, Image.BILINEAR)
+    sh = Image.new("RGBA", im.size, (20, 10, 35, 0)); sh.putalpha(a.point(lambda v: int(v * 0.38))); return sh
+@lru_cache(None)
+def vignette_layer():
+    m = Image.new("L", (W // 4, H // 4), 0); ImageDraw.Draw(m).ellipse([-W // 10, -H // 14, W // 4 + W // 10, H // 4 + H // 14], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(45)).resize((W, H), Image.BILINEAR)
+    lay = Image.new("RGBA", (W, H), (12, 6, 24, 0)); lay.putalpha(m.point(lambda v: int((255 - v) * 0.5)))
+    return lay
+def grade(img):
+    rgb = img.convert("RGB")
+    br = rgb.reduce(4).point(lambda v: max(0, v - 205) * 2).filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BILINEAR)
+    rgb = ImageChops.add(rgb, br.point(lambda v: int(v * 0.4)))
+    rgb = ImageEnhance.Color(ImageEnhance.Contrast(rgb).enhance(1.06)).enhance(1.1)
+    out = rgb.convert("RGBA"); out.alpha_composite(vignette_layer()); return out
+def motes(img, t):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for j in range(22):
+        sx = (j * 397 % W + 30 * math.sin(t * 0.6 + j)) % W
+        sy = (H - ((t * (18 + j % 5 * 7) + j * 233) % (H + 100))) % H
+        r = 3 + j % 4 * 2; a = int(40 + 40 * (0.5 + 0.5 * math.sin(t * 2 + j)))
+        d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(255, 240, 200, a))
+    img.alpha_composite(lay)
+def frame2(t, plain=False):
+    POS_PREV.clear(); POS_PREV.update(POS); POS.clear()
+    s = next((x for x in SCENES if x["vstart"] <= t < x["vend"]), SCENES[-1])
+    lt = t - s["vstart"]
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 255)); CANVAS[0] = img
+    SC[s["scene"]](img, t, lt)
+    if plain: return img.convert("RGB")
+    # camera: follow whoever talks, drift on narration, punch on beats
+    cl = cur_line(t); hx, hy, z = W / 2, H * 0.46, 1.03
+    if cl and cl["start"] >= s["vstart"] - 0.2:
+        if cl.get("mode") == "talk" and cl["who"] in POS:
+            px_, py_, ps_ = POS[cl["who"]]
+            hx = lerp(W / 2, px_, 0.3); hy = lerp(H * 0.46, py_ - 40 * ps_, 0.2); z = 1.08
+        elif cl.get("mode") == "beat": z = 1.06
+        else: hx = W / 2 + 25 * math.sin(t * 0.35 + len(s["scene"])); z = 1.03 + 0.025 * eio((t - cl["start"]) / 3)
+    ck = ("cam", s["scene"])
+    hx = spring(ck + ("x",), hx, t, 4.5, 0.95); hy = spring(ck + ("y",), hy, t, 4.5, 0.95); z = spring(ck + ("z",), z, t, 4.5, 0.95)
+    shx = 5 * math.sin(t * 1.7) + 3 * math.sin(t * 3.1); shy = 4 * math.sin(t * 1.3 + 1)
+    if cl and cl.get("mode") == "beat":
+        k = t - cl["start"]; z += 0.07 * (1 - eo(k / 0.35)); a = 16 * (1 - eo(k / 0.4))
+        shx += a * math.sin(t * 90); shy += a * math.cos(t * 70)
+    cw, ch = W / z, H / z
+    x0 = min(max(hx - cw / 2 + shx, 0), W - cw); y0 = min(max(hy - ch / 2 + shy, 0), H - ch)
+    img = img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+    # whip-pan cut
+    if lt < 0.2 and s is not SCENES[0]:
+        off = (1 - eo(lt / 0.2)) * 320; acc = None
+        for j in range(5):
+            sh = ImageChops.offset(img, int(off * (1 - j * 0.22)), 0)
+            acc = sh if acc is None else Image.blend(acc, sh, 1 / (j + 1))
+        img = acc
+    img = grade(img); motes(img, t)
+    if hook_on(): img = hook_fx(img, t)
+    outro(img, t); hud(img, t); caption(img, t)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([80, 1868, W - 80, 1878], radius=5, fill=(70, 70, 90)); d.rounded_rectangle([80, 1868, 80 + (W - 160) * t / TOTAL, 1878], radius=5, fill=YEL)
+    return img.convert("RGB")
 
 # ======================= BACKGROUNDS
 def grad(c1, c2, h=H):
@@ -10558,7 +10693,7 @@ def sc_hook44(img, t, lt):
     T_NOW[0] = t
     img.alpha_composite(bg_room("night"))
     img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 40 + int(25 * math.sin(t * 6)))))
-    (h0,) = L("hook44")
+    (h0,) = L("hook44") or L("hook44b")
     draw_char(img, "H", 330, 1060, t, "shock", 0.84, arms=(-150, 110), hold=hold_phone)
     paste_c(img, phone_card("AMMI • LAHORE", [("WAPAS AA JAO…", RED)], 0.0, t, (60, 110, 220), 460), 800, 640, eob((t - 1.3) / 0.25), rot=4)
     st = word_t(h0, "sab", h0["start"] + 2.4)
@@ -10702,7 +10837,7 @@ def sc_win44(img, t, lt):
 def sc_cliff44(img, t, lt):
     T_NOW[0] = t
     img.alpha_composite(bg_room("night"))
-    bt, h19, h20, ol = L("cliff44")
+    bt, h19, h20, ol = L("cliff44") or L("cliff44b")
     img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 30 + int(25 * math.sin(t * 6)))))
     draw_char(img, "H", 300, 1060, t, "n" if t < h19["start"] else "shock", 0.82, arms=(-20, 110) if t < h20["start"] else (-150, 110), hold=hold_phone)
     if t < h19["start"]:
@@ -10722,6 +10857,164 @@ def sc_cliff44(img, t, lt):
 
 SC.update({"hook44": sc_hook44, "call44": sc_call44, "pack44": sc_pack44, "rauf44": sc_rauf44, "vcall44": sc_vcall44,
            "win44": sc_win44, "cliff44": sc_cliff44})
+
+# ======================= Style-2 sample (owner, 2026-12-05): Day 44 extended to ~68 s with the new camera/acting/grade.
+def sc_call44b(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    a2, a3, h4 = L("call44b")
+    draw_char(img, "H", 300, 1080, t, "sad" if t < h4["start"] else "shock", 0.84, arms=(-20, 110) if t < h4["start"] else (-150, 110), hold=hold_phone)
+    rows = [("ABBU KI ZID: WAPAS AAO!", RED)]
+    bt = word_t(a2, "kal", a2["start"] + 1.4)
+    if t > bt - 0.1: rows.append(("KAL KI BUS PAKDO!", INK))
+    if t > a3["start"] + 0.2: rows.append(("ABBU BOHAT KAMZOR…", (60, 110, 220)))
+    paste_c(img, phone_card("AMMI • LAHORE", rows, a2["start"] + 0.2, t, (60, 110, 220), 640), W / 2, 300 + 41 * len(rows), eob((t - a2["start"]) / 0.25), rot=-2)
+    if t < a3["start"]:
+        if t > bt - 0.1: paste_c(img, bus_img(), 800, 800, eob((t - bt + 0.1) / 0.25) * 0.55, rot=-4)
+    elif t < h4["start"]:
+        k = t - a3["start"]
+        paste_c(img, emoji("🏥", 110), 820, 820, eob(k / 0.25), rot=-6)
+        paste_c(img, emoji("😢", 100), 140, 700, eob((k - 0.3) / 0.25))
+    else:
+        k = t - h4["start"]
+        ticket_fan(img, 780, 760, k, 0.9, 1)
+        tt = word_t(h4, "ticket", h4["start"] + 0.6)
+        if t > tt - 0.1: paste_c(img, pill("TICKET: Rs 2,500", 52, WHITE, INK), 790, 960, eob((t - tt + 0.1) / 0.2), rot=4)
+        nt = word_t(h4, "nahi", h4["start"] + 1.4)
+        if t > nt - 0.2:
+            stamp(img, "JEB: Rs 0!", W / 2, 640, t - nt + 0.2, RED, -6, 120)
+            paste_c(img, emoji("😩", 100), 140, 700, eob((t - nt) / 0.25))
+
+def sc_pack44b(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_college())
+    h4, l5, h6, l8 = L("pack44b")
+    thela(img, 300, 1290, t, False, True, kettle=t < l5["start"] + 1.0)
+    bx = lerp(1350, 800, eo((t - l5["start"] + 0.4) / 0.7))
+    grab = t > l5["start"] + 1.0
+    if t > l5["start"] - 0.4:
+        draw_char(img, "L", bx, 1060, t, "happy" if t < h6["start"] or t > l8["start"] else "shock", 0.8,
+                  arms=(-150, 110) if grab else (-150, 20), hold=hold_bag_ketli44 if grab else hold_bag44, laugh=t > h6["start"] + 0.9)
+    draw_char(img, "H", 330, 1000, t, "sad" if t < l5["start"] else ("n" if t < h6["start"] else "det"), 0.78,
+              arms=(-20, 20) if t < h6["start"] else ((-150, 150) if t < l8["start"] else (-20, -170)))
+    if t < l5["start"]:
+        for j, (w, txt, col) in enumerate((("thela", "THELA", (255, 120, 40)), ("college", "COLLEGE", (60, 110, 220)), ("sadia", "SADIA", (200, 60, 120)))):
+            wt = word_t(h4, w, h4["start"] + 0.9 + j * 0.8)
+            if t > wt - 0.1: paste_c(img, pill(txt, 60, col, WHITE), 250 + j * 290, 300 + (j % 2) * 90, eob((t - wt + 0.1) / 0.2), rot=(-4, 3, -2)[j])
+        if t > h4["start"] + 2.6: paste_c(img, emoji("🥺", 100), 860, 660, eob((t - h4["start"] - 2.6) / 0.25))
+    elif t < h6["start"]:
+        k = t - l5["start"]
+        paste_c(img, bubble([("FIKR NA KAR!", INK), ("BAG MAIN PACK KARTA HOON!", (255, 120, 40))], 48, tail="right"), 560, 360, eob(k / 0.2))
+        if grab:
+            kk = k - 1.0
+            paste_c(img, pill("KETLI BHI?!", 56, YEL, INK), 820, 580, eob(kk / 0.2), rot=5)
+    elif t < l8["start"]:
+        k = t - h6["start"]
+        paste_c(img, glow_text("KETLI NAHI!", "Anton-Regular.ttf", 150, WHITE, (230, 60, 70)), W / 2, 330, eob(k / 0.15), rot=-4 + 3 * math.sin(t * 25))
+    else:
+        k = t - l8["start"]
+        paste_c(img, bubble([("ACHHA… TOH", INK), ("GULLAK KE BUTTON?", (255, 120, 40))], 50, tail="right"), 560, 360, eob(k / 0.2))
+        bt_ = word_t(l8, "button", l8["start"] + 1.6)
+        if t > bt_ - 0.3:
+            for j in range(3): paste_c(img, emoji("🔘", 70), 700 + j * 90, 620 + 10 * math.sin(t * 8 + j), eob((t - bt_ + 0.3 - j * 0.08) / 0.2))
+            paste_c(img, emoji("🤦", 110), 170, 660, eob((t - bt_) / 0.25))
+            for j in range(4): paste_c(img, emoji("😂", 66), 600 + j * 100, 860 + 20 * math.sin(t * 9 + j), eob((t - bt_ - 0.3 - j * 0.08) / 0.2))
+
+def sc_rauf44b(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_college())
+    r7, s8, h11, bt = L("rauf44b")
+    thela(img, 560, 1290, t, False, True)
+    rx = lerp(1400, 880, eo((t - r7["start"] + 0.5) / 0.7))
+    draw_char(img, "R", rx, 980, t, "det" if t < s8["start"] else "sad", 0.86, arms=(-20, -140 + 15 * math.sin(t * 9)) if r7["start"] < t < r7["end"] else (-20, 20))
+    if t > s8["start"] - 0.5:
+        sx = lerp(-200, 560, eo((t - s8["start"] + 0.5) / 0.7))
+        draw_char(img, "S", sx, 1040, t, "sad", 0.72, arms=(-20, 20))
+    draw_char(img, "H", 220, 1060, t, "shock" if t < s8["start"] else "sad", 0.78, arms=(-20, 20))
+    if t < s8["start"]:
+        k = t - r7["start"]
+        paste_c(img, bubble([("JA RAHA HAI?", INK), ("MERA KARZA KAUN DEGA?", RED)], 50, tail="right"), 540, 360, eob(k / 0.2))
+        kt = word_t(r7, "karza", r7["start"] + 1.4)
+        if t > kt - 0.1: paste_c(img, pill("KARZA: Rs 5,000 + PURANA", 46, WHITE, RED), W / 2, 560, eob((t - kt + 0.1) / 0.2), rot=3)
+        paste_c(img, emoji("😠", 100), 1000, 660, eob((k - 0.3) / 0.25), rot=10 * math.sin(t * 10))
+    elif t < h11["start"]:
+        k = t - s8["start"]
+        paste_c(img, bubble([("TUM… SACH MEIN", INK), ("CHALE JAOGE?", (200, 60, 120))], 52, tail="left"), 560, 360, eob(k / 0.2))
+        paste_c(img, emoji("🥺", 90), 760, 660, eob((k - 0.3) / 0.25))
+    elif t < bt["start"]:
+        k = t - h11["start"]
+        paste_c(img, bubble([("PATA NAHI SADIA…", INK), ("KUCH PATA NAHI.", (60, 110, 220))], 50, tail="left"), 480, 360, eob(k / 0.2))
+    else:
+        k = t - bt["start"]
+        paste_c(img, glow_text("KYA KAROON?", "Anton-Regular.ttf", 140, YEL, (230, 60, 70)), W / 2, 400, eob(k / 0.15), rot=-3)
+        paste_c(img, emoji("💔", 100), 220, 660, eob((k - 0.1) / 0.2))
+
+def sc_vcall44b(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_college())
+    h10, b11, h12, l16, r17, s18, bt, b14, b15 = L("vcall44b")
+    thela(img, 560, 1330, t, False, True)
+    for j, (who, x, ln) in enumerate((("L", 470, l16), ("R", 930, r17), ("S", 700, s18))):
+        if t > ln["start"] - 0.4:
+            yy = lerp(1550, 1160, eo((t - ln["start"] + 0.4) / 0.4))
+            draw_char(img, who, x, yy, t, "happy", 0.6, arms=(-20, -160 + 25 * math.sin(t * 10 + j)) if t < ln["end"] or t > bt["start"] else (-20, 20),
+                      laugh=bt["start"] < t < bt["end"] + 0.2)
+    draw_char(img, "H", 200, 1140, t, "sad" if t < h12["start"] else ("det" if t < b14["start"] else ("shock" if t < b15["end"] + 0.1 else "happy")), 0.7,
+              arms=(-20, -150) if t < b14["start"] else (-20, 20))
+    amood = "sad" if t < h12["start"] else ("happy" if t < b14["start"] else "det")
+    aarms = (-20, 20) if t < b15["start"] else (-20, -140)
+    paste_c(img, vcall_screen44(t, amood, aarms), 660, 560, eob((t - h10["start"]) / 0.25), rot=2)
+    if t < b11["start"]:
+        k = t - h10["start"]
+        paste_c(img, pill("LAHORE • HOSPITAL", 44, WHITE, INK), 660, 200, eob(k / 0.2), rot=-3)
+        paste_c(img, emoji("📱", 100), 200, 660, eob((k - 0.2) / 0.25))
+    elif t < h12["start"]:
+        paste_c(img, bubble([("BETA…", INK), ("AKELE KAISE RAHOGE?", (40, 110, 70))], 44, tail="right"), 330, 940, eob((t - b11["start"]) / 0.2))
+    elif t < l16["start"]:
+        paste_c(img, glow_text("MAIN AKELA NAHI!", "Anton-Regular.ttf", 96, YEL, (40, 160, 90)), W / 2, 930, eob((t - h12["start"]) / 0.2), rot=-3)
+    elif t < r17["start"]:
+        paste_c(img, bubble([("SALAAM UNCLE!", INK), ("MAIN BILAL!", (255, 120, 40))], 46, tail="left"), 420, 930, eob((t - l16["start"]) / 0.2))
+    elif t < s18["start"]:
+        paste_c(img, bubble([("AAP KA BETA… SAB SE", INK), ("MEHNATI BANDA HAI!", (40, 110, 70))], 44, tail="right"), 600, 930, eob((t - r17["start"]) / 0.2))
+        paste_c(img, emoji("💪", 90), 1000, 900, eob((t - r17["start"] - 0.4) / 0.25))
+    elif t < b14["start"]:
+        if t < bt["start"]: paste_c(img, bubble([("AUR HUM PARTNER", INK), ("HAIN, UNCLE.", (200, 60, 120))], 46, tail="left"), 560, 930, eob((t - s18["start"]) / 0.2))
+        else:
+            for j in range(5): paste_c(img, emoji("👋", 70), 420 + j * 130, 1430 + 10 * math.sin(t * 9 + j), eob((t - bt["start"] - j * 0.06) / 0.2))
+            paste_c(img, emoji("🥹", 100), 900, 300, eob((t - bt["start"]) / 0.2))
+    else:
+        k = t - b14["start"]
+        paste_c(img, pill("SHART WAHI:", 48, WHITE, INK), 300, 915, eob(k / 0.2), rot=-3)
+        tt = word_t(b14, "tees", b14["start"] + 1.6)
+        if t > tt - 0.1: paste_c(img, glow_text("Rs 30,000", "Anton-Regular.ttf", 110, YEL, (40, 160, 90)), 720, 925, eob((t - tt + 0.1) / 0.2), rot=3)
+        if t > b15["start"] - 0.1: stamp(img, "WARNA LAHORE!", W / 2, 230, t - b15["start"] + 0.1, RED, -5, 110)
+
+def sc_win44b(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_college())
+    h16, s23, h17 = L("win44b")
+    thela(img, 600, 1270, t, False, True)
+    draw_char(img, "S", 900, 1060, t, "happy", 0.74, arms=(-140, 140) if t < s23["start"] or t > s23["end"] else (-20, -150), laugh=t > h17["start"])
+    draw_char(img, "H", 230, 1110, t, "happy", 0.78, arms=(-20, 110) if t > h16["start"] + 1.0 else (-150, 150), hold=hold_notes500 if t > h16["start"] + 1.0 else None)
+    k = t - h16["start"]
+    if not (s23["start"] <= t < h17["start"]): paste_c(img, pill("DEAL PAKKI!", 56, GRN, WHITE), W / 2, 220, eob(k / 0.2), rot=3)
+    if t < s23["start"]:
+        ct = word_t(h16, "bees", h16["start"] + 1.4)
+        if t > ct - 0.1: paste_c(img, pill("11 BAJE: 20 CUP - DONE", 48, WHITE, INK), W / 2, 330, eob((t - ct + 0.1) / 0.2), rot=-2)
+        pt = word_t(h16, "paanch", h16["start"] + 2.4)
+        if t > pt - 0.1: paste_c(img, glow_text("Rs 500!", "Anton-Regular.ttf", 130, YEL, (40, 160, 90)), W / 2, 470, eob((t - pt + 0.1) / 0.2), rot=-3)
+    elif t < h17["start"]:
+        kk = t - s23["start"]
+        paste_c(img, bubble([("PARTNER! TEES HAZAAR…", INK), ("MIL KE KARENGE!", (200, 60, 120))], 50, tail="right"), 560, 380, eob(kk / 0.2))
+        paste_c(img, emoji("🤝", 110), W / 2, 640, eob((kk - 0.4) / 0.25))
+    else:
+        at = h17["start"]
+        paste_c(img, glow_text("AAJ BHI BACH GAYE!", "Anton-Regular.ttf", 110, YEL, (255, 120, 40)), W / 2, 420, eob((t - at + 0.1) / 0.25), rot=-3)
+        for j in range(8):
+            q = ((t - at) * 0.8 + j * 0.13) % 1
+            paste_c(img, emoji(["☕", "⭐"][j % 2], 56), 120 + j * 120, 560 + q * 300, 0.9, rot=q * 200)
+
+SC.update({"call44b": sc_call44b, "pack44b": sc_pack44b, "rauf44b": sc_rauf44b, "vcall44b": sc_vcall44b, "win44b": sc_win44b, "hook44b": sc_hook44, "cliff44b": sc_cliff44})
 
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.
@@ -10751,6 +11044,7 @@ def hook_fx(img, t):
     return img
 
 def frame(t, plain=False):
+    if V2: return frame2(t, plain)
     s = next((x for x in SCENES if x["vstart"] <= t < x["vend"]), SCENES[-1])
     lt = t - s["vstart"]
     img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
@@ -10824,10 +11118,28 @@ def make_thumb():
     out = img.convert("RGB"); out.save(f"{D}/thumb.png"); out.save(f"{D}/thumb.jpg", quality=92)
     return out
 
+if V2:   # depth of field: backgrounds slightly soft, characters + props stay sharp
+    import inspect
+    def _dof(fn):
+        memo = {}; cached = hasattr(fn, "cache_info")
+        def g(*a, **k):
+            key = (a, tuple(sorted(k.items())))
+            if cached and key in memo: return memo[key]
+            im = fn(*a, **k)
+            if not isinstance(im, Image.Image) or im.size != (W, H): return im
+            out = im.reduce(2).filter(ImageFilter.GaussianBlur(1.8)).resize(im.size, Image.BILINEAR)
+            if cached: memo[key] = out
+            return out
+        return g
+    for _nm in [n for n in list(globals()) if n.startswith("bg_")]:
+        _fn = globals()[_nm]
+        if callable(_fn) and "img" not in inspect.signature(_fn).parameters: globals()[_nm] = _dof(_fn)
 if ONLY == "thumb":
     make_thumb(); print("thumb written:", f"{D}/thumb.png"); sys.exit()
 if ONLY and ONLY.startswith("still:"):
-    for tt in ONLY[6:].split(","): frame(float(tt)).save(f"{D}/still_{tt}.png")
+    for tt in ONLY[6:].split(","):
+        if V2: frame(max(0, float(tt) - 1 / FPS))   # previous frame: eye-lines + springs
+        frame(float(tt)).save(f"{D}/still_{tt}.png")
     sys.exit()
 THUMB = make_thumb()
 n = int(TOTAL * FPS)
