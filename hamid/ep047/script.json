@@ -1,0 +1,17 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook47", "dev": "سعدیہ کا رشتہ پکا… اور لڑکا فراڈ؟!", "rom": "Sadia ka rishta pakka… aur ladka fraud?!"},
+{"who": "H", "mode": "vo", "scene": "photo47", "dev": "لڑکے کی فوٹو آئی… دبئی والا فراز!", "rom": "Ladke ki photo aayi… Dubai wala Faraz!"},
+{"who": "L", "mode": "talk", "scene": "photo47", "dev": "[shocked] ابے! یہی تو پیسے ڈبل ایپ والا ہے!", "rom": "Abey! Yehi toh paise double app wala hai!"},
+{"who": "H", "mode": "beat", "scene": "photo47", "dev": "", "rom": "", "dur": 0.6},
+{"who": "L", "mode": "talk", "scene": "photo47", "dev": "[angry] میرے پانچ سو اسی نے کھائے!", "rom": "Mere paanch sau isi ne khaaye!"},
+{"who": "H", "mode": "vo", "scene": "daftar47", "dev": "سیدھا سعدیہ کے ابو کے دفتر…", "rom": "Seedha Sadia ke Abbu ke daftar…"},
+{"who": "H", "mode": "talk", "scene": "daftar47", "dev": "انکل… یہ لڑکا فراڈ ہے!", "rom": "Uncle… yeh ladka fraud hai!"},
+{"who": "F", "mode": "talk", "scene": "daftar47", "dev": "[angry] چائے والا مجھے رشتے سکھائے گا؟", "rom": "Chai wala mujhe rishte sikhayega?"},
+{"who": "H", "mode": "beat", "scene": "daftar47", "dev": "", "rom": "", "dur": 0.6},
+{"who": "L", "mode": "talk", "scene": "proof47", "dev": "[excited] انکل! ثبوت دیکھو… یہی چہرہ!", "rom": "Uncle! Saboot dekho… yehi chehra!"},
+{"who": "F", "mode": "talk", "scene": "proof47", "dev": "[shocked] یہ تو… فراز ہی ہے!", "rom": "Yeh toh… Faraz hi hai!"},
+{"who": "F", "mode": "talk", "scene": "proof47", "dev": "[firmly] رشتہ ختم! بیٹا… شکریہ۔", "rom": "Rishta khatam! Beta… shukriya."},
+{"who": "H", "mode": "vo", "scene": "cliff47", "dev": "رات کو فراز کا میسج… کل تیرا ٹھیلا نہیں بچے گا!", "rom": "Raat ko Faraz ka message… kal tera thela nahi bachega!"},
+{"who": "H", "mode": "vo", "scene": "cliff47", "dev": "آپ ہوتے تو؟ پولیس بلاتے یا خود نمٹتے؟ ایک یا دو، کمنٹ کرو!", "rom": "Aap hote toh? Police bulate ya khud nipatte? 1 ya 2, comment karo!"},
+{"who": "H", "mode": "vo", "scene": "cliff47", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]

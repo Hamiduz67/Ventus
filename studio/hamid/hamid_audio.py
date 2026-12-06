@@ -1158,6 +1158,19 @@ if "cliff39" in SPN:
     add(sfx, kick(), c39[0]["start"] + 1.8, 1.0); add(sfx, noise(0.5, 0.2), c39[0]["start"] + 1.8, 0.4)
     for k in range(3): add(sfx, kick(), c39[0]["start"] + 2.3 + k * 0.45, 0.6)
 
+# ---- Day 47: scam reveal stamp, office laugh beat, proof chime, "rishta khatam" stamp, threat message buzz
+if "photo47" in SPN:
+    p47 = LS_("photo47"); add(sfx, kick(), p47[3]["start"] + 0.02, 1.0); add(sfx, noise(0.3, 0.1), p47[3]["start"] + 0.02, 0.5)
+if "daftar47" in SPN:
+    d47 = LS_("daftar47"); add(sfx, kick(), d47[2]["start"] + 0.1, 0.7)
+    add(sfx, kick(), d47[3]["start"] + 0.02, 0.9); add(sfx, sad_trombone(), d47[3]["start"] + 0.05, 0.4)
+if "proof47" in SPN:
+    q47 = LS_("proof47"); add(sfx, WHOOSH, q47[0]["start"] - 0.2, 0.6); add(sfx, CHIME, q47[1]["start"] + 0.3, 0.5)
+    add(sfx, kick(), q47[2]["start"] + 0.1, 0.9); add(sfx, CHIME, q47[2]["start"] + 0.2, 0.6)
+if "cliff47" in SPN:
+    c47 = LS_("cliff47")
+    for k in range(3): add(sfx, beep(880, 0.08, 0.5), c47[0]["start"] + 0.1 + k * 0.18)
+    add(sfx, kick(), c47[0]["start"] + 2.4, 1.0)
 # ---- Style 2 (owner, 2026-12-05: "more like the famous reels"): whoosh on every camera cut, a punch on wordless beats,
 # and a quiet ambience bed per scene (street murmur by day, crickets + fan hum at night) so the reel never sounds empty.
 _M2 = json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {}

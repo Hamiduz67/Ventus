@@ -11355,6 +11355,171 @@ def sc_cliff46(img, t, lt):
 
 SC.update({"hook46": sc_hook46, "window46": sc_window46, "sadia46": sc_sadia46, "bilal46": sc_bilal46, "gullak46": sc_gullak46, "cliff46": sc_cliff46})
 
+# ======================= Day 47: Dubai Wala Rishta (Sadia's rishta = "Dubai wala Faraz"; Bilal recognises him as the "paise double" app guy who took his Rs 500;
+# Hamid warns Rasheed Sahab in his daftar - "chai wala mujhe rishte sikhayega?" (whole office laughs); Bilal shows the app ad = same face -> "rishta khatam!";
+# cliffhanger: Faraz's threat "kal tera thela nahi bachega!"; viewer question 1 = police bulate / 2 = khud nipatte)
+@lru_cache(None)
+def faraz_card47(ad=False):
+    """Phone photo of 'Faraz' (original character, built on the trickster head J): rishta photo (Dubai towers) or the scam app's ad."""
+    w_, h_ = 460, 600
+    fr = Image.new("RGBA", (w_, h_), (0, 0, 0, 0)); d = ImageDraw.Draw(fr)
+    d.rounded_rectangle([0, 0, w_ - 1, h_ - 1], radius=50, fill=(25, 25, 32), outline=INK, width=8)
+    scr = Image.new("RGBA", (w_ - 60, h_ - 150), (0, 0, 0, 255)); sd = ImageDraw.Draw(scr)
+    sw, sh = scr.size
+    if ad:
+        sd.rectangle([0, 0, sw, sh], fill=(30, 150, 90))
+        for k in range(6): sd.ellipse([20 + k * 64, sh - 90 - (k % 2) * 30, 60 + k * 64, sh - 50 - (k % 2) * 30], fill=(250, 210, 60), outline=INK, width=3)
+    else:
+        for y_ in range(sh): sd.line([(0, y_), (sw, y_)], fill=(int(250 - y_ * 0.25), int(170 + y_ * 0.05), int(110 + y_ * 0.2)))
+        for k, (x0, ht) in enumerate(((10, 260), (80, 330), (170, 230), (250, 380), (330, 280))):
+            sd.rectangle([x0, sh - ht, x0 + 60, sh], fill=(70, 80, 120), outline=INK, width=3)
+            for r_ in range(sh - ht + 20, sh - 10, 34): sd.rectangle([x0 + 14, r_, x0 + 24, r_ + 12], fill=(255, 220, 120))
+        sd.polygon([(250 + 30, sh - 380), (250 + 20, sh - 430), (250 + 40, sh - 430)], fill=(70, 80, 120))
+    hd = head("J", "open", 0, "n")
+    sc_ = 300 / hd.width; hd = hd.resize((int(hd.width * sc_), int(hd.height * sc_)), Image.LANCZOS)
+    tor = Image.new("RGBA", (sw, sh), (0, 0, 0, 0)); td = ImageDraw.Draw(tor)
+    td.rounded_rectangle([sw / 2 - 130, sh - 120, sw / 2 + 130, sh + 60], radius=60, fill=(20, 20, 26), outline=INK, width=5)   # black suit
+    td.polygon([(sw / 2 - 30, sh - 120), (sw / 2 + 30, sh - 120), (sw / 2, sh - 60)], fill=WHITE)
+    td.line([(sw / 2 - 60, sh - 112), (sw / 2, sh - 70), (sw / 2 + 60, sh - 112)], fill=(240, 200, 60), width=6)   # gold chain
+    scr.alpha_composite(tor)
+    scr.alpha_composite(hd, (int(sw / 2 - hd.width / 2), int(sh - 120 - hd.height * 0.86)))
+    if ad:
+        sd = ImageDraw.Draw(scr)
+        sd.rounded_rectangle([20, 14, sw - 20, 70], radius=14, fill=WHITE, outline=INK, width=4)
+        sd.text((sw / 2, 42), "Rs 500 = Rs 1,000!", font=fnt("Poppins-Black.ttf", 30), fill=(30, 130, 70), anchor="mm")
+    fr.alpha_composite(scr, (30, 100))
+    d = ImageDraw.Draw(fr)
+    d.rounded_rectangle([30, 24, w_ - 31, 84], radius=16, fill=(40, 150, 90) if ad else (200, 60, 120))
+    d.text((w_ / 2, 54), "PAISE DOUBLE APP" if ad else "RISHTA • FARAZ", font=fnt("Poppins-Black.ttf", 30), fill=WHITE, anchor="mm")
+    d.rounded_rectangle([w_ / 2 - 40, h_ - 38, w_ / 2 + 40, h_ - 26], radius=6, fill=(90, 90, 100))
+    return fr
+
+def sc_hook47(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_college())
+    img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 40 + int(25 * math.sin(t * 6)))))
+    (h0,) = L("hook47")
+    draw_char(img, "H", 290, 1060, t, "shock", 0.84, arms=(-150, 110), hold=hold_phone)
+    paste_c(img, faraz_card47(False), 790, 700, 0.95 * eob((t - 1.3) / 0.25), rot=4)
+    ft = word_t(h0, "fraud", h0["start"] + 2.2)
+    if t > ft - 0.1:
+        paste_c(img, glow_text("FRAUD?!", "Anton-Regular.ttf", 170, YEL, (230, 60, 70)), W / 2, 260, eob((t - ft + 0.1) / 0.2), rot=-4)
+        paste_c(img, emoji("😨", 100), 140, 700, eob((t - ft) / 0.25))
+
+def sc_photo47(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_college())
+    h1, l2, bt, l4 = L("photo47")
+    thela(img, 560, 1300, t, False, True)
+    bx = lerp(1350, 840, eo((t - l2["start"] + 0.3) / 0.4))
+    draw_char(img, "L", bx, 1060, t, "shock" if t < l4["start"] else "sad", 0.8, arms=(-150, 20) if t < bt["start"] else (-150, 150))
+    draw_char(img, "H", 230, 1060, t, "n" if t < l2["start"] else "shock", 0.78, arms=(-20, 110), hold=hold_phone)
+    if t < l2["start"]:
+        k = t - h1["start"]
+        paste_c(img, faraz_card47(False), W / 2 + 60, 560, eob(k / 0.25), rot=-3)
+        paste_c(img, pill("SADIA KA RISHTA", 44, WHITE, (200, 60, 120)), W / 2 + 60, 200, eob((k - 0.2) / 0.2), rot=3)
+        dt_ = word_t(h1, "dubai", h1["start"] + 1.5)
+        if t > dt_ - 0.1: paste_c(img, pill("DUBAI WALA • FARAZ", 46, WHITE, INK), W / 2 + 60, 920, eob((t - dt_ + 0.1) / 0.2), rot=-2)
+    elif t < bt["start"]:
+        k = t - l2["start"]
+        paste_c(img, pill("BILAL • BEST FRIEND", 40, WHITE, (255, 120, 40)), 830, 180, eob(k / 0.2), rot=3)
+        paste_c(img, faraz_card47(False), 330, 560, 0.72, rot=-5)
+        paste_c(img, faraz_card47(True), 760, 560, 0.72 * eob((k - 0.5) / 0.25), rot=5)
+        if k > 0.9: paste_c(img, glow_text("=", "Anton-Regular.ttf", 160, YEL, (230, 60, 70)), 545, 560, eob((k - 0.9) / 0.2))
+    else:
+        paste_c(img, faraz_card47(False), 330, 560, 0.72, rot=-5)
+        paste_c(img, faraz_card47(True), 760, 560, 0.72, rot=5)
+        stamp(img, "SCAMMER!", W / 2, 560, t - bt["start"], RED, -8, 170)
+        if t >= l4["start"]:
+            kk = t - l4["start"]
+            paste_c(img, bubble([("MERE Rs 500", RED), ("ISI NE KHAAYE!", INK)], 50, tail="right"), 700, 960, eob(kk / 0.2))
+            for j in range(3): paste_c(img, emoji("😭" if j % 2 else "💸", 70), 760 + j * 110, 200 + 20 * math.sin(t * 9 + j), eob((kk - 0.3 - j * 0.08) / 0.2))
+
+def sc_daftar47(img, t, lt):
+    T_NOW[0] = t
+    h5, h6, f7, bt = L("daftar47")
+    img.alpha_composite(bg_daftar())
+    clock(img, 290, 260, 11.0)
+    angry = t >= f7["start"]
+    draw_char(img, "F", 800, 960, t, "det" if angry else "n", 0.8, arms=(-20, 20) if t < f7["start"] else (-150, 20))
+    desk(img)
+    hx = lerp(-200, 330, eo((t - h5["start"]) / 0.9))
+    draw_char(img, "H", hx, 1140, t, "sad" if t >= bt["start"] else ("det" if t >= h6["start"] else "n"), 0.74, arms=(-20, 110), hold=hold_tray20)
+    if t < h6["start"]:
+        k = t - h5["start"]
+        paste_c(img, pill("RASHEED SAHAB • SADIA KE ABBU", 40, WHITE, INK), W / 2, 190, eob(k / 0.2), rot=-2)
+        paste_c(img, pill("11 BAJE • 20 CHAI", 44, WHITE, (40, 150, 90)), W / 2, 300, eob((k - 0.3) / 0.2), rot=2)
+    elif t < f7["start"]:
+        k = t - h6["start"]
+        paste_c(img, bubble([("UNCLE… YEH LADKA", INK), ("FRAUD HAI!", RED)], 54, tail="left"), 470, 420, eob(k / 0.2))
+    elif t < bt["start"]:
+        k = t - f7["start"]
+        paste_c(img, bubble([("CHAI WALA MUJHE", INK), ("RISHTE SIKHAYEGA?", RED)], 50, tail="right"), 620, 420, eob(k / 0.2))
+        paste_c(img, emoji("😡", 90), 980, 640, eob((k - 0.3) / 0.25), rot=8 * math.sin(t * 20))
+    else:
+        k = t - bt["start"]
+        stamp(img, "BEIZZATI!", W / 2, 420, k, RED, -6, 150)
+        for j, (x_, y_) in enumerate(((150, 620), (960, 600), (560, 700), (300, 820))):
+            paste_c(img, emoji("😂", 80), x_, y_ + 15 * math.sin(t * 12 + j), eob((k - 0.05 - j * 0.06) / 0.15))
+        paste_c(img, pill("HA HA HA!", 44, YEL, INK), W / 2, 580, eob((k - 0.1) / 0.15), rot=4)
+
+def sc_proof47(img, t, lt):
+    T_NOW[0] = t
+    l9, f10, f11 = L("proof47")
+    img.alpha_composite(bg_daftar())
+    clock(img, 290, 260, 11.0)
+    done = t >= f11["start"]
+    draw_char(img, "F", 800, 960, t, "shock" if t < f11["start"] else "det", 0.8, arms=(-150, 150) if t >= f10["start"] and not done else (-20, 20))
+    desk(img)
+    lx = lerp(1350, 900, eo((t - l9["start"] + 0.3) / 0.4))
+    draw_char(img, "L", lx, 1140, t, "happy" if done else "shock", 0.72, arms=(-150, 20), hold=hold_phone_l46)
+    draw_char(img, "H", 300, 1140, t, "happy" if done else "det", 0.74, arms=(-20, 110), hold=hold_tray20)
+    if t < f10["start"]:
+        k = t - l9["start"]
+        paste_c(img, faraz_card47(True), W / 2, 560, 0.85 * eob(k / 0.25), rot=-3)
+        paste_c(img, pill("SABOOT: APP KA AD", 44, WHITE, RED), W / 2, 180, eob((k - 0.2) / 0.2), rot=3)
+    elif t < f11["start"]:
+        k = t - f10["start"]
+        paste_c(img, faraz_card47(True), W / 2, 600, 0.75, rot=-3)
+        paste_c(img, glow_text("FARAZ HI HAI!", "Anton-Regular.ttf", 130, YEL, (230, 60, 70)), W / 2, 230, eob(k / 0.2), rot=-3)
+        paste_c(img, emoji("😳", 100), 180, 620, eob((k - 0.2) / 0.25))
+    else:
+        k = t - f11["start"]
+        stamp(img, "RISHTA KHATAM!", W / 2, 360, k, GRN, -6, 130)
+        st = word_t(f11, "shukriya", f11["start"] + 2.4)
+        if t > st - 0.1:
+            paste_c(img, bubble([("BETA… SHUKRIYA.", (40, 140, 80))], 54, tail="right"), 640, 560, eob((t - st + 0.1) / 0.2))
+            paste_c(img, emoji("🙏", 90), 180, 640, eob((t - st) / 0.25))
+
+def sc_cliff47(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    h12, h13, ol = L("cliff47")
+    img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 30 + int(25 * math.sin(t * 6)))))
+    draw_char(img, "H", 300, 1060, t, "shock" if t > h12["start"] + 1.4 else "n", 0.82, arms=(-150, 110) if t > h12["start"] + 1.4 else (-20, 110), hold=hold_phone)
+    if t < h13["start"]:
+        k = t - h12["start"]
+        paste_c(img, pill("RAAT 11 BAJE…", 52, WHITE, INK), W / 2, 220, eob(k / 0.2), rot=-3)
+        rows = [("NEW MESSAGE", INK)]
+        if k > 1.3: rows.append(("KAL TERA THELA", RED))
+        if k > 2.2: rows.append(("NAHI BACHEGA!", RED))
+        paste_c(img, phone_card("FARAZ", rows, h12["start"], t, (20, 20, 26), 580), 750, 560 + 41 * len(rows), eob(k / 0.25), rot=3)
+        if k > 2.4:
+            paste_c(img, glow_text("DHAMKI!", "Anton-Regular.ttf", 150, YEL, (230, 60, 70)), W / 2, 360, eob((k - 2.4) / 0.2), rot=-4 + 2 * math.sin(t * 20))
+            paste_c(img, emoji("⚠️", 100), 150, 660, eob((k - 2.5) / 0.25))
+    elif t < ol["start"] - 0.1:
+        k = t - h13["start"]
+        img.alpha_composite(Image.new("RGBA", (W, H), (8, 6, 20, int(150 * eo(k / 0.3)))))
+        paste_c(img, glow_text("AAP HOTE TOH?", "Anton-Regular.ttf", 120, WHITE, (90, 160, 255)), W / 2, 330, eob(k / 0.2), rot=-3)
+        pt = word_t(h13, "police", h13["start"] + 1.2); ct = word_t(h13, "khud", h13["start"] + 2.2)
+        if t > pt - 0.1: paste_c(img, pill("1  POLICE BULATE", 70, (40, 110, 200), WHITE), W / 2, 560, eob((t - pt + 0.1) / 0.2), rot=-2)
+        if t > ct - 0.1: paste_c(img, pill("2  KHUD NIPATTE", 70, RED, WHITE), W / 2, 720, eob((t - ct + 0.1) / 0.2), rot=2)
+        cm = word_t(h13, "comment", h13["start"] + 3.6)
+        if t > cm - 0.2:
+            paste_c(img, pill("COMMENT KARO!", 54, YEL, INK), W / 2, 880, eob((t - cm + 0.2) / 0.2) * (1 + 0.05 * math.sin(t * 8)))
+
+SC.update({"hook47": sc_hook47, "photo47": sc_photo47, "daftar47": sc_daftar47, "proof47": sc_proof47, "cliff47": sc_cliff47})
+
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.
 # First ~1.5 s: white flash, screen shake, rotating burst behind a slammed-in headline (+ boom/whoosh sting in hamid_audio.py).
