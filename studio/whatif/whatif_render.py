@@ -2625,6 +2625,192 @@ def sc_end_rang(img, t, lt):
     draw_char(img, "H", 360, 1000, t, "sad", 0.92, arms=(-20, 20)); dupatta(img, 360, 1000, 0.92, t)
 
 
+# ======================= EPISODE 16: Waqt Ruk Gaya (10 second ka freeze)
+FT = 0.37   # frozen characters are drawn at this fixed time (no breathing, no blinking)
+ICE = (120, 180, 255)
+def freeze_tint(img, a=1.0):
+    if a <= 0.01: return
+    img.alpha_composite(Image.new("RGBA", (W, H), ICE + (int(55 * a),)))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for j in range(26):
+        e = int(150 * a * (1 - j / 26)); d.rectangle([j * 6, j * 6, W - j * 6, H - j * 6], outline=(200, 230, 255, e), width=6)
+    img.alpha_composite(lay)
+def pause_icon(img, x, y, a=1.0, size=150):
+    if a <= 0.02: return
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([4, 4, size - 4, size - 4], fill=(255, 255, 255, 230), outline=INK, width=8)
+    bw = size * 0.13; d.rectangle([size * 0.32, size * 0.27, size * 0.32 + bw, size * 0.73], fill=INK)
+    d.rectangle([size * 0.68 - bw, size * 0.27, size * 0.68, size * 0.73], fill=INK)
+    paste_c(img, im, x, y, a)
+@lru_cache(None)
+def samosa16():
+    s = Image.new("RGBA", (130, 120), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    d.polygon([(6, 112), (65, 6), (124, 112)], fill=(220, 160, 70)); d.line([(6, 112), (65, 6), (124, 112), (6, 112)], fill=INK, width=6)
+    return s
+@lru_cache(None)
+def half_samosa16():
+    s = Image.new("RGBA", (130, 120), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    d.polygon([(6, 112), (65, 6), (95, 60), (80, 75), (100, 90), (88, 112)], fill=(220, 160, 70))
+    d.line([(88, 112), (6, 112), (65, 6), (95, 60)], fill=INK, width=6)
+    return s
+@lru_cache(None)
+def marker16():
+    im = Image.new("RGBA", (60, 240), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([8, 40, 52, 230], radius=10, fill=(30, 30, 40), outline=INK, width=5)
+    d.rectangle([12, 110, 48, 150], fill=WHITE); d.polygon([(16, 40), (44, 40), (34, 6), (26, 6)], fill=(20, 20, 20), outline=INK)
+    return im
+def hold_marker(img, x, y, sc): paste_c(img, marker16(), x + 160 * sc, y + 130 * sc, sc * 0.8, rot=-35)
+def hold_half16(img, x, y, sc): paste_c(img, half_samosa16(), x - 150 * sc, y + 150 * sc, sc * 1.1, rot=10)
+def samosa_mouth(img, x, y, sc): paste_c(img, samosa16(), x + 125 * sc, y - 10 * sc, sc * 1.0, rot=-25)
+def mooch(img, x, y, sc, prog=1.0):
+    """handlebar moustache drawn on a face (x, y = draw_char anchor), revealed left -> right."""
+    if prog <= 0.02: return
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    cx, cy = x, y - 70 * sc + 34 * sc; w = 88 * sc
+    for side in (-1, 1):
+        d.arc([cx + (side - 1) * w / 2 * 1.0 - (0 if side < 0 else 0), cy - 20 * sc, cx + (side + 1) * w / 2, cy + 30 * sc], 180, 360, fill=INK, width=int(22 * sc))
+        d.ellipse([cx + side * w - 14 * sc, cy - 22 * sc, cx + side * w + 14 * sc, cy + 6 * sc], outline=INK, width=int(9 * sc))
+    m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rectangle([0, 0, cx - w * 1.3 + 2.6 * w * prog, H], fill=255)
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0)); out.paste(lay, (0, 0), m); img.alpha_composite(out)
+def frozen_props(img, t, a=1.0):
+    """things stopped mid-air: birds, a cricket ball, a water drop."""
+    paste_c(img, emoji("🐦", 90), 200, 380, a, rot=-10); paste_c(img, emoji("🐦", 70), 330, 330, a, rot=8)
+    paste_c(img, emoji("🏏", 90), 900, 760, a, rot=30); d = ImageDraw.Draw(img)
+    d.ellipse([820, 640, 860, 680], fill=(220, 40, 50), outline=INK, width=4)
+@lru_cache(None)
+def card16():
+    im = Image.new("RGBA", (800, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 799, 599], radius=32, fill=(252, 250, 245), outline=INK, width=8)
+    d.rounded_rectangle([0, 0, 799, 120], radius=32, fill=INK); d.rectangle([0, 80, 799, 120], fill=INK)
+    d.text((400, 62), "SACH KYA HAI?", font=fnt("Anton-Regular.ttf", 60), fill=WHITE, anchor="mm")
+    d.text((400, 210), "WAQT KABHI", font=fnt("Anton-Regular.ttf", 96), fill=INK, anchor="mm")
+    d.text((400, 320), "NAHI RUKTA", font=fnt("Anton-Regular.ttf", 96), fill=(60, 120, 255), anchor="mm")
+    d.text((400, 440), "PAUSE BUTTON SIRF PHONE MEIN…", font=fnt("Poppins-Black.ttf", 38), fill=(120, 120, 130), anchor="mm")
+    d.text((400, 520), "YEH SIRF KAHANI HAI!", font=fnt("Poppins-Black.ttf", 50), fill=GRN, anchor="mm")
+    return im
+
+def sc_hook_time(img, t, lt):
+    (v0,) = L("hook_time")
+    img.alpha_composite(bg_street("day"))
+    ft = word_t(v0, "ruk", v0["start"] + 1.4); frozen = t > ft - 0.1
+    te = min(t, ft - 0.1)
+    # before the freeze: birds fly, the ball flies, Bilal jumps
+    bxo = 120 * ((te * 0.6) % 1)
+    paste_c(img, emoji("🐦", 90), 120 + 300 * ((te * 0.3) % 1), 380 - 30 * math.sin(te * 6), 1.0, rot=-10)
+    d = ImageDraw.Draw(img); bx = 700 + 160 * math.sin(te * 3); by = 600 - 120 * abs(math.sin(te * 3))
+    d.ellipse([bx - 20, by - 20, bx + 20, by + 20], fill=(220, 40, 50), outline=INK, width=4)
+    jy = 1020 - 140 * abs(math.sin(te * 3.2))
+    draw_char(img, "L", 790, jy, te if not frozen else ft, "happy", 0.85, arms=(-150, 150)); samosa_mouth(img, 790, jy, 0.85)
+    draw_char(img, "H", 300, 1010, t, "shock" if frozen else "happy", 0.92, arms=(-160, 160) if frozen else (-20, 20))
+    if not frozen:
+        paste_c(img, pill("SAB CHAL RAHA THA…", 48, WHITE, INK), W / 2, 470, eob((t - 0.05) / 0.2), rot=3)
+    else:
+        q = t - ft + 0.1
+        freeze_tint(img, eo(q / 0.25)); shake(img, t, ft, 20, 0.4)
+        stamp(img, "WAQT RUK GAYA!", W / 2, 300, q, (40, 110, 230), -6, 104)
+        pause_icon(img, 790, 560, eob((q - 0.1) / 0.25))
+    st = word_t(v0, "10", v0["end"] - 0.8)
+    if t > st - 0.1: paste_c(img, pill("SIRF 10 SECOND!", 56, YEL, INK), W / 2, 470, eob((t - st + 0.1) / 0.25), rot=-3)
+
+def sc_title_time(img, t, lt):
+    sc_title(img, t, lt); freeze_tint(img, 1.0)
+    paste_c(img, pill(META.get("title_pill"), 54, RED, WHITE), W / 2, 780, eob((lt - 1.0) / 0.3) * (1 + 0.04 * math.sin(t * 8)), rot=2)
+    paste_c(img, pill("SAB FREEZE… SIRF HAMID NAHI!", 44, WHITE, INK), W / 2, 300, eob((lt - 0.4) / 0.3), rot=-3)
+    pause_icon(img, 900, 1300, 1.0, 130)
+
+def sc_samosa_time(img, t, lt):
+    (vn,) = L("samosa_time"); k = t - vn["start"]
+    img.alpha_composite(bg_street("day")); frozen_props(img, t)
+    kt = word_t(vn, "kha", vn["end"] - 0.8); mt = word_t(vn, "munh", vn["start"] + 1.2)
+    eaten = t > kt - 0.1
+    lx, ly = 760, 1000
+    draw_char(img, "L", lx, ly, FT, "happy", 0.88, arms=(-20, -150))
+    if not eaten: samosa_mouth(img, lx, ly, 0.88)
+    hx = 160 + 330 * eo(min(1, k / 2.2))
+    draw_char(img, "H", hx, 1010, t, "happy", 0.9, arms=(-20, 20) if not eaten else (-20, 20), hold=hold_half16 if eaten else None)
+    freeze_tint(img, 1.0)
+    if mt - 0.1 < t < kt - 0.1:
+        paste_c(img, pill("1 INCH DOOR!", 50, YEL, INK), W / 2, 300, eob((t - mt + 0.1) / 0.25), rot=-2)
+        paste_c(img, emoji("👀", 100), hx, 640, eob((t - mt) / 0.25))
+    if eaten:
+        q = t - kt + 0.1
+        stamp(img, "GAP!", W / 2, 300, q, (240, 150, 30), -6, 140); shake(img, t, kt, 14, 0.35)
+        paste_c(img, emoji("😋", 120), hx + 10, 620, eob((q - 0.2) / 0.25), rot=6 * math.sin(t * 5))
+
+def sc_mooch_time(img, t, lt):
+    (vn,) = L("mooch_time"); k = t - vn["start"]
+    img.alpha_composite(bg_street("day")); frozen_props(img, t)
+    mt = word_t(vn, "marker", vn["start"] + 0.3); dt_ = word_t(vn, "moonchh", vn["start"] + 1.5)
+    lx, ly, ls = 700, 1000, 0.95
+    draw_char(img, "L", lx, ly, FT, "happy", ls, arms=(-20, -150))
+    prog = eo((t - dt_ + 0.2) / 1.0) if t > dt_ - 0.2 else 0
+    mooch(img, lx, ly, ls, prog)
+    draw_char(img, "H", 330, 1010, t, "happy", 0.9, arms=(-20, -95 + 25 * math.sin(t * 14) * (0 < prog < 1)), hold=hold_marker if t > mt - 0.1 else None)
+    freeze_tint(img, 1.0)
+    if t > mt - 0.1 and t < dt_ - 0.1:
+        paste_c(img, pill("MARKER NIKALA…", 50, WHITE, INK), W / 2, 300, eob((t - mt + 0.1) / 0.25), rot=-2)
+        paste_c(img, emoji("😈", 100), 330, 640, eob((t - mt) / 0.25))
+    if t > dt_ - 0.1:
+        q = t - dt_ + 0.1
+        stamp(img, "MOONCHHEIN!", W / 2, 300, q, INK, -5, 116); shake(img, t, dt_, 12, 0.3)
+        paste_c(img, pill("APNE BILAL KO TAG KARO!", 46, YEL, INK), W / 2, 450, eob((q - 0.5) / 0.3), rot=3)
+        paste_c(img, emoji("🥸", 110), 960, 620, eob((q - 0.3) / 0.25), rot=8 * math.sin(t * 4))
+
+def sc_twist_time(img, t, lt):
+    vn, vl, vh = L("twist_time")
+    img.alpha_composite(bg_street("day"))
+    wt = word_t(vn, "waqt", vn["start"] + 1.0); mt = word_t(vn, "marker", vn["start"] + 2.2)
+    back = t > wt - 0.1
+    lx, ly, ls = 720, 1000, 0.95; hx = 330
+    if t < vl["start"]:
+        draw_char(img, "L", lx, ly, t if back else FT, "shock" if t > mt else ("happy" if back else "happy"), ls,
+                  arms=(-20, -150) if not back else ((-160, 160) if t > mt else (-20, 20)))
+        mooch(img, lx, ly, ls)
+        draw_char(img, "H", hx, 1010, t, "shock" if t > mt - 0.1 else "happy", 0.9, arms=(-20, -95), hold=hold_marker)
+        if not back:
+            freeze_tint(img, 1.0)
+            paste_c(img, glow_text("10", "Anton-Regular.ttf", 260, YEL, (230, 60, 70)), 820, 600, eob((t - vn["start"]) / 0.25), rot=-6)
+        else:
+            freeze_tint(img, 1 - eo((t - wt + 0.1) / 0.3))
+            if t < mt - 0.1:
+                stamp(img, "WAQT WAPIS!", W / 2, 300, t - wt + 0.1, GRN, -5, 110)
+                paste_c(img, emoji("▶️", 110), 900, 560, eob((t - wt) / 0.25))
+        if t > mt - 0.1:
+            q = t - mt + 0.1
+            stamp(img, "PAKDA GAYA!", W / 2, 300, q, RED, -5, 116); shake(img, t, mt + 0.3, 18, 0.4)
+            ring = Image.new("RGBA", (260, 260), (0, 0, 0, 0)); ImageDraw.Draw(ring).ellipse([8, 8, 252, 252], outline=RED, width=14)
+            paste_c(img, ring, hx + 150, 1130, eob((q - 0.2) / 0.25))
+            paste_c(img, emoji("😳", 110), hx, 620, eob((q - 0.4) / 0.25))
+    elif t < vh["start"]:
+        q = t - vl["start"]
+        draw_char(img, "L", lx, ly, t, "det", ls, arms=(-150, 120)); mooch(img, lx, ly, ls)
+        draw_char(img, "H", hx, 1010, t, "shock", 0.9, arms=(-20, -95), hold=hold_marker)
+        stamp(img, "MERA SAMOSA?!", W / 2, 300, q, RED, -5, 110); shake(img, t, vl["start"], 16, 0.4)
+        paste_c(img, emoji("😡", 110), lx + 190, 620, eob((q - 0.1) / 0.25))
+        if t > vl["start"] + 0.8: paste_c(img, emoji("🥸", 100), lx - 190, 640, eob((q - 0.8) / 0.25))
+    else:
+        q = t - vh["start"]
+        draw_char(img, "L", lx, ly, t, "det", ls, arms=(-20, 20)); mooch(img, lx, ly, ls)
+        draw_char(img, "H", hx, 1010, t, "happy", 0.9, arms=(-20, -95), hold=hold_marker)
+        paste_c(img, pill("MAIN TOH YAHAN THA HI NAHI!", 46, YEL, INK), W / 2, 300, eob(q / 0.25), rot=-2)
+        paste_c(img, emoji("😇", 120), hx, 620, eob((q - 0.1) / 0.25), rot=6 * math.sin(t * 4))
+        paste_c(img, emoji("🤨", 100), lx + 190, 640, eob((q - 0.4) / 0.25))
+
+def sc_truth_time(img, t, lt):
+    (v1,) = L("truth_time"); k = t - v1["start"]
+    img.alpha_composite(grad((20, 20, 50), (70, 40, 110))); sky_stars(img, t, 40)
+    paste_c(img, emoji("⏰", 200), 860, 1290, 1.0, rot=8 * math.sin(t * 6))
+    paste_c(img, card16(), W / 2, 740, 0.95 * eob(k / 0.3), rot=-2)
+    draw_char(img, "H", 230, 1190, t, "happy", 0.7, arms=(-20, 20))
+    st = word_t(v1, "kahani", v1["end"] - 0.8)
+    if t > st - 0.1: stamp(img, "SIRF KAHANI!", W / 2, 300, t - st + 0.1, GRN, -6, 100)
+
+def sc_end_time(img, t, lt):
+    img.alpha_composite(bg_street("day"))
+    draw_char(img, "L", 760, 1000, t, "det", 0.9, arms=(-20, 20)); mooch(img, 760, 1000, 0.9)
+    draw_char(img, "H", 330, 1010, t, "happy", 0.9, arms=(-20, -95), hold=hold_marker)
+
+
 WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "shop_net": sc_shop_net, "city_net": sc_city_net,
          "roof_net": sc_roof_net, "back_net": sc_back_net,
          "hook_grav": sc_hook_grav, "room_grav": sc_room_grav, "street_grav": sc_street_grav, "sky_grav": sc_sky_grav,
@@ -2654,7 +2840,9 @@ WI_SC = {"hook_net": sc_hook_net, "title": sc_title, "room_net": sc_room_net, "s
          "hook_wat": sc_hook_wat, "bath_wat": sc_bath_wat, "chai_wat": sc_chai_wat, "sea_wat": sc_sea_wat,
          "twist_wat": sc_twist_wat, "truth_wat": sc_truth_wat, "end_wat": sc_end_wat,
          "hook_rang": sc_hook_rang, "title_rang": sc_title_rang, "kitchen_rang": sc_kitchen_rang, "signal_rang": sc_signal_rang,
-         "twist_rang": sc_twist_rang, "truth_rang": sc_truth_rang, "end_rang": sc_end_rang}
+         "twist_rang": sc_twist_rang, "truth_rang": sc_truth_rang, "end_rang": sc_end_rang,
+         "hook_time": sc_hook_time, "title_time": sc_title_time, "samosa_time": sc_samosa_time, "mooch_time": sc_mooch_time,
+         "twist_time": sc_twist_time, "truth_time": sc_truth_time, "end_time": sc_end_time}
 SC.update(WI_SC)
 
 exec(compile(_MAIN + _main, HR, "exec"), globals())

@@ -1,0 +1,86 @@
+[
+{
+"who": "N",
+"mode": "vo",
+"scene": "hook_time",
+"dev": "[excited] اچانک… پوری دنیا رک گئی! صرف دس سیکنڈ!",
+"rom": "Achanak… poori duniya RUK GAYI! Sirf 10 second!",
+"sfx": [
+"whoosh"
+],
+"pause": 0.4
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "title_time",
+"dev": "[curious] سب جم گئے… سوائے حامد کے! تو کیا ہوگا؟",
+"rom": "Sab jam gaye… siwaye Hamid ke! Toh kya hoga?",
+"sfx": [
+"whoosh"
+],
+"pause": 0.3
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "samosa_time",
+"dev": "[curious] بلال کا سموسہ… منہ کے پاس رکا تھا… حامد نے کھا لیا!",
+"rom": "Bilal ka samosa… munh ke paas ruka tha… Hamid ne kha liya!",
+"stamp": "1 SECOND"
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "mooch_time",
+"dev": "[excited] پھر مارکر سے… بلال کی مونچھیں بنا دیں!",
+"rom": "Phir marker se… Bilal ki MOONCHHEIN bana di!",
+"stamp": "5 SECOND",
+"pause": 0.3,
+"sfx": [
+"chime@2.0"
+]
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "twist_time",
+"dev": "[excited] دسویں سیکنڈ… وقت واپس! لیکن مارکر… حامد کے ہاتھ میں تھا!",
+"rom": "Daswein second… WAQT WAPIS! Lekin marker… Hamid ke haath mein tha!",
+"stamp": "10 SECOND",
+"pause": 0.3,
+"sfx": [
+"whoosh@1.0",
+"boom@3.4"
+]
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "twist_time",
+"dev": "[shouting] میرا سموسہ؟! اور یہ مونچھیں؟!",
+"rom": "Mera samosa?! Aur yeh moonchhein?!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "twist_time",
+"dev": "میں تو یہاں تھا ہی نہیں!",
+"rom": "Main toh yahan tha hi nahi!"
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "truth_time",
+"dev": "[curious] وقت کبھی نہیں رکتا… یہ صرف کہانی ہے!",
+"rom": "Waqt kabhi nahi rukta… yeh sirf kahani hai!"
+},
+{
+"who": "N",
+"mode": "vo",
+"scene": "end_time",
+"dev": "[curious] آپ بتاؤ… دس سیکنڈ… شرارت کرو گے یا سو جاؤ گے؟ کمنٹ کرو!",
+"rom": "Aap batao… 10 second… shararat karoge ya so jaoge? Comment karo!",
+"final": true
+}
+]
