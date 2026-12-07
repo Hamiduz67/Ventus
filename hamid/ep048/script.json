@@ -1,0 +1,110 @@
+[
+{
+"who": "H",
+"mode": "vo",
+"scene": "hook48",
+"dev": "میرا ٹھیلا… ٹرک پر لد رہا ہے!",
+"rom": "Mera thela… truck par lad raha hai!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "truck48",
+"dev": "رکو! یہ میرا ٹھیلا ہے… پرمٹ ہے!",
+"rom": "Ruko! Yeh mera thela hai… permit hai!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "truck48",
+"dev": "وردی والا بولا… ٹھیلا تو بک چکا ہے!",
+"rom": "Wardi wala bola… thela toh bik chuka hai!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "truck48",
+"dev": "",
+"rom": "",
+"dur": 0.6
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bilal48",
+"dev": "[nervous] یار… دو ہزار میں بیچ دیا!",
+"rom": "Yaar… do hazaar mein bech diya!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "bilal48",
+"dev": "بلال! ٹھیلا میرا ہے!",
+"rom": "Bilal! Thela mera hai!"
+},
+{
+"who": "L",
+"mode": "talk",
+"scene": "bilal48",
+"dev": "[sheepish] اسی لیے تو… آدھے تمہارے!",
+"rom": "Isi liye toh… aadhe tumhare!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "reveal48",
+"dev": "پھر ٹرک دیکھا… کمیٹی نہیں، فراز کا نام!",
+"rom": "Phir truck dekha… committee nahi, Faraz ka naam!"
+},
+{
+"who": "H",
+"mode": "beat",
+"scene": "reveal48",
+"dev": "",
+"rom": "",
+"dur": 0.5
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "reveal48",
+"dev": "[firmly] سب ریکارڈ ہو رہا ہے… پولیس آ رہی ہے!",
+"rom": "Sab record ho raha hai… police aa rahi hai!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "win48",
+"dev": "بندے بھاگ گئے… دو ہزار بلال کے پاس!",
+"rom": "Bande bhaag gaye… do hazaar Bilal ke paas!"
+},
+{
+"who": "H",
+"mode": "talk",
+"scene": "win48",
+"dev": "یہ دو ہزار… سعدیہ کی گلک میں!",
+"rom": "Yeh do hazaar… Sadia ki gullak mein!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff48",
+"dev": "رات کو تھانے سے کال… فراز نے چوری کا کیس کر دیا!",
+"rom": "Raat ko thane se call… Faraz ne chori ka case kar diya!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff48",
+"dev": "آپ ہوتے تو؟ بلال کو معاف کرتے یا ناراض ہوتے؟ ایک یا دو، کمنٹ کرو!",
+"rom": "Aap hote toh? Bilal ko maaf karte ya naraz hote? 1 ya 2, comment karo!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff48",
+"outro": true,
+"dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!",
+"rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"
+}
+]

@@ -1171,6 +1171,22 @@ if "cliff47" in SPN:
     c47 = LS_("cliff47")
     for k in range(3): add(sfx, beep(880, 0.08, 0.5), c47[0]["start"] + 0.1 + k * 0.18)
     add(sfx, kick(), c47[0]["start"] + 2.4, 1.0)
+# ---- Day 48: truck engine, "bik gaya" stamp, Bilal's sheepish trombone, sticker rip + "naqli" stamp, run-away whoosh, gullak chime, thana call
+if "hook48" in SPN:
+    add(sfx, engine(2.4), 0.3, 0.35)
+if "truck48" in SPN:
+    t48 = LS_("truck48"); add(sfx, kick(), t48[2]["start"] + 0.02, 1.0); add(sfx, noise(0.3, 0.1), t48[2]["start"] + 0.02, 0.5)
+if "bilal48" in SPN:
+    b48 = LS_("bilal48"); add(sfx, kick(), b48[1]["start"] + 0.05, 0.7); add(sfx, sad_trombone(), b48[2]["start"] + 1.2, 0.35)
+if "reveal48" in SPN:
+    r48 = LS_("reveal48"); add(sfx, scrape(0.4), r48[1]["start"] - 0.7, 0.6)
+    add(sfx, kick(), r48[1]["start"] + 0.02, 1.0); add(sfx, WHOOSH, r48[2]["start"] + 0.9, 0.6)
+if "win48" in SPN:
+    w48 = LS_("win48"); add(sfx, WHOOSH, w48[0]["start"], 0.6); add(sfx, CHIME, w48[1]["start"] + 1.2, 0.7)
+if "cliff48" in SPN:
+    c48 = LS_("cliff48")
+    for k in range(3): add(sfx, beep(880, 0.08, 0.5), c48[0]["start"] + 0.1 + k * 0.18)
+    add(sfx, kick(), c48[0]["start"] + 2.4, 1.0)
 # ---- Style 2 (owner, 2026-12-05: "more like the famous reels"): whoosh on every camera cut, a punch on wordless beats,
 # and a quiet ambience bed per scene (street murmur by day, crickets + fan hum at night) so the reel never sounds empty.
 _M2 = json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {}
