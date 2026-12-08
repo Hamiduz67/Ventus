@@ -4,7 +4,15 @@
  "slot": "21:00 Asia/Dubai daily",
  "last_part": 1,
  "parts": [
-  {"n": 1, "file": "studio/aakhri/part01/AakhriSignature_Part01.mp4", "length_s": 105.1, "title": "", "buffer_id": "", "posted_at": ""}
+  {
+   "n": 1,
+   "file": "studio/aakhri/part01/AakhriSignature_Part01.mp4",
+   "length_s": 105.1,
+   "title": "",
+   "buffer_id": "",
+   "posted_at": ""
+  }
  ],
- "next": "Part 2 opens on the key with the inverted ZAIN tag and the Thursday countdown. Needs new scenes/poses."
+ "next": "Part 2 opens on the key with the inverted ZAIN tag and the Thursday countdown. Needs new scenes/poses.",
+ "playlist_url": "https://www.youtube.com/playlist?list=PLTDlV-lJz-To"
 }
