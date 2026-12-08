@@ -14,7 +14,7 @@ import os
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts") + "/"; EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 YEL = (255, 210, 60); WHITE = (255, 255, 255); RED = (230, 60, 70); GRN = (40, 190, 110); INK = (34, 28, 40)
 NAMES = {"H": ("HAMID", (60, 150, 255)), "A": ("AMMI", (230, 90, 140)), "B": ("ABBU", (150, 120, 90)), "L": ("BILAL", (255, 130, 40)), "C": ("CHACHA", (110, 140, 170)),
-         "G": ("CHACHA GHAFOOR", (120, 150, 80)), "M": ("MANAGER", (80, 110, 170)), "T": ("MASTER SALEEM", (150, 50, 70)), "Z": ("BACHA", (230, 130, 50)), "R": ("SETH RAUF", (40, 110, 70)), "P": ("SIR", (40, 60, 110)), "N": ("AMMA JI", (150, 120, 200)), "J": ("JADUGAR", (110, 50, 170)), "W": ("PAKODE WALA", (200, 110, 30)), "S": ("SADIA", (220, 70, 140)), "F": ("SADIA KE ABBU", (80, 82, 96))}
+         "G": ("CHACHA GHAFOOR", (120, 150, 80)), "M": ("MANAGER", (80, 110, 170)), "T": ("MASTER SALEEM", (150, 50, 70)), "Z": ("BACHA", (230, 130, 50)), "R": ("SETH RAUF", (40, 110, 70)), "P": ("SIR", (40, 60, 110)), "N": ("AMMA JI", (150, 120, 200)), "J": ("JADUGAR", (110, 50, 170)), "W": ("PAKODE WALA", (200, 110, 30)), "S": ("SADIA", (220, 70, 140)), "F": ("SADIA KE ABBU", (80, 82, 96)), "X": ("THANEDAR", (40, 60, 120))}
 
 @lru_cache(None)
 def fnt(name, size): return ImageFont.truetype(F + name, size)
@@ -11694,6 +11694,249 @@ def sc_cliff48(img, t, lt):
             paste_c(img, pill("COMMENT KARO!", 54, YEL, INK), W / 2, 880, eob((t - cm + 0.2) / 0.2) * (1 + 0.05 * math.sin(t * 8)))
 
 SC.update({"hook48": sc_hook48, "truck48": sc_truck48, "bilal48": sc_bilal48, "reveal48": sc_reveal48, "win48": sc_win48, "cliff48": sc_cliff48})
+
+# ======================= Day 49: Thane Mein Hamid (Faraz's false chori case: the thanedar grills Hamid while Faraz smirks; Bilal blurts
+# "paise toh maine liye the!" -> "dono ko andar karo!"; Sadia shows her live video of the naqli committee truck -> "Faraz ko pakdo!";
+# Faraz goes behind bars; cliffhanger: the video went viral and Abbu saw it - "thane mein? kal hi Lahore wapas aao!";
+# viewer question 1 = Abbu ko sach batate / 2 = chup rehte)
+FARAZ_ON = [False]
+@lru_cache(None)
+def faraz_torso49():
+    """Faraz's look from his Day 47 photo: black suit, white shirt, gold chain (head = J with dark glasses)."""
+    s = SS; w, h = 440 * s, 440 * s; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([60 * s, 50 * s, w - 60 * s, h + 80 * s], radius=130 * s, fill=(26, 26, 34), outline=INK, width=7 * s)
+    d.polygon([(w / 2 - 60 * s, 50 * s), (w / 2, 220 * s), (w / 2 + 60 * s, 50 * s)], fill=(245, 245, 240), outline=INK)
+    d.polygon([(w / 2 - 40 * s, 50 * s), (w / 2, 100 * s), (w / 2 + 40 * s, 50 * s)], fill=SKIN["J"], outline=INK)
+    for sx in (-1, 1): d.line([(w / 2 + sx * 62 * s, 55 * s), (w / 2 + sx * 10 * s, 230 * s)], fill=(60, 60, 75), width=8 * s)   # lapels
+    d.arc([w / 2 - 50 * s, 40 * s, w / 2 + 50 * s, 150 * s], 20, 160, fill=(240, 200, 60), width=8 * s)   # gold chain
+    return ssf(im)
+_torso0_49 = torso
+def torso(who):
+    return faraz_torso49() if (who == "J" and FARAZ_ON[0]) else _torso0_49(who)
+def draw_faraz(img, x, y, t, mood="n", sc=0.8, arms=(-15, 15)):
+    FARAZ_ON[0] = True
+    try: draw_char(img, "J", x, y, t, mood, sc, arms=arms)
+    finally: FARAZ_ON[0] = False
+
+@lru_cache(None)
+def bg_thana49():
+    """Police station room (original): pale green wall, notice board, lock-up on the left, blue THANA sign."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 255)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 1180], fill=(176, 200, 184)); d.rectangle([0, 1180, W, H], fill=(120, 104, 96))
+    for k in range(0, W, 120): d.line([(k, 1180), (k - 200, H)], fill=(104, 90, 84), width=4)
+    d.rectangle([0, 900, W, 1180], fill=(150, 176, 160))   # dado band
+    d.line([(0, 900), (W, 900)], fill=INK, width=5)
+    d.rectangle([30, 380, 360, 1180], fill=(40, 40, 52), outline=INK, width=10)   # lock-up (bars drawn on top by lockup49)
+    d.rounded_rectangle([360, 210, 720, 300], radius=14, fill=(40, 60, 120), outline=INK, width=6)
+    d.text((540, 255), "THANA • SADDAR", font=fnt("Anton-Regular.ttf", 52), fill=WHITE, anchor="mm")
+    d.rectangle([780, 380, 1040, 700], fill=(200, 160, 110), outline=INK, width=7)   # notice board
+    for j, (x0, y0, c) in enumerate(((800, 400, (250, 250, 240)), (910, 410, (255, 230, 150)), (810, 540, (230, 240, 255)), (920, 560, (250, 250, 240)))):
+        d.rectangle([x0, y0, x0 + 100, y0 + 120], fill=c, outline=INK, width=3)
+        for r_ in range(4): d.line([(x0 + 12, y0 + 22 + r_ * 24), (x0 + 88, y0 + 22 + r_ * 24)], fill=(150, 150, 160), width=4)
+    return im
+def lockup49(img, x0=30, x1=360, y0=380, y1=1180):
+    d = ImageDraw.Draw(img)
+    for x in range(x0 + 30, x1, 46): d.rectangle([x - 7, y0, x + 7, y1], fill=(120, 124, 135), outline=INK, width=3)
+    for y in (y0 + 10, (y0 + y1) // 2, y1 - 30): d.rectangle([x0, y - 10, x1, y + 10], fill=(110, 114, 125), outline=INK, width=3)
+def desk49(img):
+    d = ImageDraw.Draw(img)
+    d.rectangle([330, 1150, 760, 1200], fill=(120, 78, 46), outline=INK, width=7); d.rectangle([350, 1200, 740, 1430], fill=(140, 92, 56), outline=INK, width=7)
+    d.rectangle([380, 1095, 560, 1150], fill=(240, 220, 160), outline=INK, width=4)   # file
+    d.text((470, 1122), "FIR", font=fnt("Anton-Regular.ttf", 36), fill=RED, anchor="mm")
+    d.rectangle([600, 1110, 700, 1150], fill=(60, 60, 70), outline=INK, width=4)   # stamp pad
+def thana_base(img, t, red=False):
+    img.alpha_composite(bg_thana49()); fan(img, 560, 120, t, (220, 225, 230))
+    if red: img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 35 + int(25 * math.sin(t * 6)))))
+@lru_cache(None)
+def video_card49():
+    """Sadia's phone: the live video of the 'committee' truck with FARAZ TRADERS showing."""
+    w_, h_ = 520, 720
+    fr = Image.new("RGBA", (w_, h_), (0, 0, 0, 0)); d = ImageDraw.Draw(fr)
+    d.rounded_rectangle([0, 0, w_ - 1, h_ - 1], radius=50, fill=(25, 25, 32), outline=INK, width=8)
+    scr = grad((120, 180, 230), (230, 220, 190), h_ - 160).crop((0, 0, w_ - 60, h_ - 160))
+    sd = ImageDraw.Draw(scr); sd.rectangle([0, scr.height - 150, scr.width, scr.height], fill=(130, 130, 135))
+    tr = fake_truck48(1.0); r = (scr.width - 20) / tr.width
+    tr = tr.resize((int(tr.width * r), int(tr.height * r)), Image.LANCZOS); scr.alpha_composite(tr, (10, scr.height - 40 - tr.height))
+    sd.rounded_rectangle([16, 16, 196, 66], radius=12, fill=(230, 30, 40)); sd.text((106, 41), "● LIVE", font=fnt("Poppins-Black.ttf", 28), fill=WHITE, anchor="mm")
+    fr.alpha_composite(scr, (30, 90))
+    d.text((w_ / 2, 50), "SADIA • VIDEO", font=fnt("Poppins-Black.ttf", 30), fill=WHITE, anchor="mm")
+    d.rounded_rectangle([w_ / 2 - 40, h_ - 44, w_ / 2 + 40, h_ - 32], radius=6, fill=(90, 90, 100))
+    return fr
+def viral_card49(views):
+    w_, h_ = 560, 560
+    fr = Image.new("RGBA", (w_, h_), (0, 0, 0, 0)); d = ImageDraw.Draw(fr)
+    d.rounded_rectangle([0, 0, w_ - 1, h_ - 1], radius=46, fill=(25, 25, 32), outline=INK, width=8)
+    d.rounded_rectangle([24, 24, w_ - 25, h_ - 25], radius=28, fill=WHITE)
+    vc = video_card49().resize((200, 277), Image.LANCZOS); fr.alpha_composite(vc, (40, 60))
+    d.text((390, 120), "VIRAL", font=fnt("Anton-Regular.ttf", 70), fill=RED, anchor="mm")
+    d.text((390, 220), views, font=fnt("Anton-Regular.ttf", 56), fill=INK, anchor="mm")
+    d.text((390, 280), "VIEWS", font=fnt("Poppins-Black.ttf", 32), fill=(120, 120, 130), anchor="mm")
+    d.text((w_ / 2, 400), "'CHAI WALA THANE MEIN'", font=fnt("Poppins-Black.ttf", 30), fill=INK, anchor="mm")
+    d.text((w_ / 2, 460), "48K LIKES • 9K COMMENTS", font=fnt("Poppins-Black.ttf", 30), fill=(200, 60, 120), anchor="mm")
+    return fr
+def abbu_call49(t):
+    """Video call from Abbu (hospital bed, Lahore): his head talks in the call window."""
+    w_, h_ = 520, 640
+    fr = Image.new("RGBA", (w_, h_), (0, 0, 0, 0)); d = ImageDraw.Draw(fr)
+    d.rounded_rectangle([0, 0, w_ - 1, h_ - 1], radius=46, fill=(25, 25, 32), outline=INK, width=8)
+    scr = grad((235, 240, 245), (190, 210, 220), h_ - 150).crop((0, 0, w_ - 60, h_ - 150)); fr.alpha_composite(scr, (30, 90))
+    amp = speaking("B", t); mouth = 1 if amp < 0.3 else (2 if amp < 0.6 else 3)
+    if amp < 0.08: mouth = 0
+    hd = head("B", "open", mouth, "angry"); r = 330 / hd.width; hd = hd.resize((int(hd.width * r), int(hd.height * r)), Image.LANCZOS)
+    fr.alpha_composite(hd, (int(w_ / 2 - hd.width / 2), 150))
+    d = ImageDraw.Draw(fr)
+    d.rounded_rectangle([30, 30, w_ - 31, 86], radius=14, fill=(40, 140, 90))
+    d.text((w_ / 2, 58), "ABBU • VIDEO CALL", font=fnt("Poppins-Black.ttf", 30), fill=WHITE, anchor="mm")
+    d.rounded_rectangle([w_ / 2 - 120, h_ - 130, w_ / 2 + 120, h_ - 76], radius=14, fill=(255, 255, 255, 230), outline=INK, width=3)
+    d.text((w_ / 2, h_ - 103), "LAHORE • HOSPITAL", font=fnt("Poppins-Black.ttf", 24), fill=INK, anchor="mm")
+    return fr
+def hold_phone_r49(img, x, y, sc): paste_c(img, phone_img(True), x + 150 * sc, y + 60 * sc, sc * 0.85, rot=-8)
+
+def sc_hook49(img, t, lt):
+    T_NOW[0] = t
+    thana_base(img, t, True); police_light(img, t, 900, 330)
+    (h0,) = L("hook49")
+    lockup49(img)
+    draw_char(img, "X", 520, 1040, t, "det", 0.8, arms=(-20, -150))
+    desk49(img)
+    draw_char(img, "H", 860, 1080, t, "shock", 0.8, arms=(-150, 150))
+    ct = word_t(h0, "chori", h0["start"] + 1.5)
+    if t > ct - 0.1:
+        stamp(img, "CHORI: Rs 2,000", W / 2, 330, t - ct + 0.1, RED, -6, 110)
+        paste_c(img, emoji("😨", 100), 980, 650, eob((t - ct) / 0.25))
+
+def sc_thana49(img, t, lt):
+    T_NOW[0] = t
+    thana_base(img, t)
+    x1, h2, h3 = L("thana49")
+    lockup49(img)
+    fx = lerp(-250, 190, eo((t - h3["start"]) / 0.4))
+    if t >= h3["start"]: draw_faraz(img, fx, 1090, t, "happy", 0.76, arms=(-20, 20))
+    draw_char(img, "X", 520, 1040, t, "det", 0.8, arms=(-20, -150) if t < h2["start"] else (-20, 20))
+    desk49(img)
+    draw_char(img, "H", 860, 1080, t, "shock" if t < h3["start"] else "det", 0.8, arms=(-20, 20) if t < h2["start"] else (-150, 150))
+    if t < h2["start"]:
+        k = t - x1["start"]
+        paste_c(img, pill("THANEDAR", 42, WHITE, (40, 60, 120)), 520, 400, eob(k / 0.2), rot=-3)
+        paste_c(img, bubble([("DO HAZAAR CHORI KIYE?", INK), ("SACH BOLO!", RED)], 48, tail="left"), 600, 560, eob((k - 0.2) / 0.2))
+    elif t < h3["start"]:
+        k = t - h2["start"]
+        paste_c(img, bubble([("SIR, MAINE KUCH", INK), ("NAHI CHURAYA!", (40, 140, 80))], 52, tail="right"), 640, 480, eob(k / 0.2))
+        paste_c(img, emoji("🙏", 100), 900, 700, eob((k - 0.3) / 0.25))
+    else:
+        k = t - h3["start"]
+        paste_c(img, pill("FARAZ • SCAMMER", 44, WHITE, INK), 270, 330, eob((k - 0.2) / 0.2), rot=-3)
+        ft = word_t(h3, "musk", h3["start"] + 1.4)
+        if t > ft - 0.1:
+            paste_c(img, glow_text("MUSKURA RAHA THA…", "Anton-Regular.ttf", 96, YEL, (230, 60, 70)), W / 2, 470, eob((t - ft + 0.1) / 0.2), rot=-3)
+            paste_c(img, emoji("😏", 110), 190, 700, eob((t - ft) / 0.25))
+
+def sc_bilal49(img, t, lt):
+    T_NOW[0] = t
+    thana_base(img, t)
+    bt, l5, x6 = L("bilal49")
+    lockup49(img)
+    draw_faraz(img, 190, 1090, t, "happy", 0.76, arms=(-20, 20))
+    draw_char(img, "X", 520, 1040, t, "shock" if t < x6["start"] else "det", 0.8, arms=(-20, 20) if t < x6["start"] else (-20, -150))
+    desk49(img)
+    bx = lerp(1350, 900, eo((t - bt["start"]) / 0.35))
+    if t < l5["start"] + 0.6:
+        draw_char(img, "L", bx, 1080, t, "shock", 0.8, arms=(-150, 150))
+    else:
+        draw_char(img, "H", 990, 1060, t, "shock", 0.64, arms=(-150, 20))
+        draw_char(img, "L", 800, 1080, t, "sad" if t < x6["start"] else "shock", 0.74, arms=(-150, 20) if t < x6["start"] else (-150, 150))
+    if t < l5["start"]:
+        stamp(img, "BILAL AA GAYA!", W / 2, 400, t - bt["start"], (255, 120, 40), -6, 110)
+    elif t < x6["start"]:
+        k = t - l5["start"]
+        paste_c(img, pill("BILAL • BEST FRIEND", 40, WHITE, (255, 120, 40)), 820, 200, eob(k / 0.2), rot=3)
+        paste_c(img, bubble([("SIR… PAISE TOH", INK), ("MAINE LIYE THE!", RED)], 52, tail="right"), 600, 400, eob((k - 0.1) / 0.2))
+        if k > 0.7: paste_c(img, emoji("🤦", 110), 960, 700, eob((k - 0.7) / 0.25))
+        if k > 1.2: paste_c(img, emoji("😂", 80), 190, 700, eob((k - 1.2) / 0.25))
+    else:
+        k = t - x6["start"]
+        stamp(img, "DONO ANDAR!", W / 2, 380, k, RED, -6, 140)
+        paste_c(img, emoji("🔒", 110), 900, 640, eob((k - 0.15) / 0.2), rot=8 * math.sin(t * 20))
+
+def sc_proof49(img, t, lt):
+    T_NOW[0] = t
+    thana_base(img, t)
+    s7, h8, x9 = L("proof49")
+    lockup49(img)
+    if t < x9["start"] + 0.6: draw_faraz(img, 190, 1090, t, "n" if t < h8["start"] else "shock", 0.76, arms=(-20, 20))
+    else: draw_faraz(img, lerp(190, -300, eo((t - x9["start"] - 0.6) / 0.6)), 1090, t, "shock", 0.76, arms=(-150, 150))
+    draw_char(img, "X", 520, 1040, t, "det" if t < x9["start"] else "shock", 0.8, arms=(-20, 20) if t < x9["start"] else (-20, -150))
+    desk49(img)
+    sx = lerp(1350, 860, eo((t - s7["start"] + 0.2) / 0.4))
+    draw_char(img, "S", sx, 1080, t, "det", 0.78, arms=(-150, 20), hold=hold_rec48)
+    if t < h8["start"]:
+        k = t - s7["start"]
+        paste_c(img, pill("SADIA • CHAI PARTNER", 40, WHITE, (200, 60, 120)), 760, 200, eob(k / 0.2), rot=3)
+        paste_c(img, bubble([("RUKIYE!", RED), ("YEH VIDEO DEKHEIN.", INK)], 52, tail="right"), 600, 420, eob((k - 0.1) / 0.2))
+    elif t < x9["start"]:
+        k = t - h8["start"]
+        paste_c(img, video_card49(), W / 2, 640, 0.9 * eob(k / 0.25), rot=-3)
+        nt = word_t(h8, "naqli", h8["start"] + 1.4)
+        if t > nt - 0.1: paste_c(img, glow_text("NAQLI TRUCK!", "Anton-Regular.ttf", 120, YEL, (230, 60, 70)), W / 2, 220, eob((t - nt + 0.1) / 0.2), rot=-3)
+    else:
+        k = t - x9["start"]
+        paste_c(img, video_card49(), 760, 560, 0.55, rot=4)
+        stamp(img, "FARAZ KO PAKDO!", W / 2, 330, k - 0.6, RED, -6, 110)
+        paste_c(img, emoji("🚨", 100), 180, 600, eob((k - 0.8) / 0.25), rot=10 * math.sin(t * 12))
+
+def sc_win49(img, t, lt):
+    T_NOW[0] = t
+    thana_base(img, t)
+    bt, h11 = L("win49")
+    draw_faraz(img, 200, 1000, t, "sad", 0.7, arms=(-150, 150))
+    lockup49(img)
+    draw_char(img, "L", 920, 1080, t, "happy", 0.7, arms=(-20, 150), laugh=t >= h11["start"])
+    draw_char(img, "S", 690, 1080, t, "happy", 0.72, arms=(-20, 20))
+    draw_char(img, "H", 460, 1080, t, "happy" if t >= h11["start"] else "shock", 0.78, arms=(-150, 110) if t >= h11["start"] else (-20, 20))
+    if t < h11["start"]:
+        stamp(img, "ANDAR!", 200, 330, t - bt["start"], RED, -8, 130)
+    else:
+        k = t - h11["start"]
+        paste_c(img, pill("FARAZ ANDAR • HUM BAHAR", 46, WHITE, (40, 150, 90)), W / 2, 200, eob(k / 0.2), rot=-2)
+        at = word_t(h11, "aaj", h11["start"] + 1.8)
+        if t > at - 0.1:
+            paste_c(img, glow_text("AAJ BHI BACH GAYE!", "Anton-Regular.ttf", 110, WHITE, (40, 190, 110)), W / 2, 450, eob((t - at + 0.1) / 0.25), rot=-3)
+            for j in range(3): paste_c(img, emoji("🎉" if j != 1 else "😎", 80), 600 + j * 160, 600 + 15 * math.sin(t * 8 + j), eob((t - at - j * 0.1) / 0.25))
+
+def sc_cliff49(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    h12, b13, h14, ol = L("cliff49")
+    img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 30 + int(25 * math.sin(t * 6)))))
+    shock = t > h12["start"] + 1.6
+    draw_char(img, "H", 270, 1080, t, "shock" if shock else "n", 0.8, arms=(-150, 110) if shock else (-20, 110), hold=hold_phone)
+    if t < b13["start"]:
+        k = t - h12["start"]
+        paste_c(img, pill("RAAT KO…", 52, WHITE, INK), W / 2, 210, eob(k / 0.2), rot=-3)
+        v = int(lerp(12, 210, eo(k / 1.6)))
+        paste_c(img, viral_card49(f"{v // 100}.{v % 100 // 10} LAKH" if v >= 100 else f"{v}K"), 740, 640, 0.95 * eob(k / 0.25), rot=3)
+        at = word_t(h12, "abbu", h12["start"] + 1.7)
+        if t > at - 0.1:
+            paste_c(img, glow_text("ABBU NE DEKH LI!", "Anton-Regular.ttf", 110, YEL, (230, 60, 70)), W / 2, 360, eob((t - at + 0.1) / 0.2), rot=-4)
+            paste_c(img, emoji("😰", 100), 150, 660, eob((t - at) / 0.25))
+    elif t < h14["start"]:
+        k = t - b13["start"]
+        paste_c(img, abbu_call49(t), 740, 680, 0.95 * eob(k / 0.25), rot=3)
+        lt_ = word_t(b13, "lahore", b13["start"] + 1.0)
+        if t > lt_ - 0.1:
+            paste_c(img, glow_text("LAHORE WAPAS?!", "Anton-Regular.ttf", 120, YEL, (230, 60, 70)), W / 2, 250, eob((t - lt_ + 0.1) / 0.2), rot=-4 + 2 * math.sin(t * 20))
+    elif t < ol["start"] - 0.1:
+        k = t - h14["start"]
+        img.alpha_composite(Image.new("RGBA", (W, H), (8, 6, 20, int(150 * eo(k / 0.3)))))
+        paste_c(img, glow_text("AAP HOTE TOH?", "Anton-Regular.ttf", 120, WHITE, (90, 160, 255)), W / 2, 330, eob(k / 0.2), rot=-3)
+        st = word_t(h14, "sach", h14["start"] + 1.6); ct = word_t(h14, "chup", h14["start"] + 2.6)
+        if t > st - 0.1: paste_c(img, pill("1  SACH BATATE", 70, (40, 150, 90), WHITE), W / 2, 560, eob((t - st + 0.1) / 0.2), rot=-2)
+        if t > ct - 0.1: paste_c(img, pill("2  CHUP REHTE", 70, RED, WHITE), W / 2, 720, eob((t - ct + 0.1) / 0.2), rot=2)
+        cm = word_t(h14, "comment", h14["start"] + 4.2)
+        if t > cm - 0.2:
+            paste_c(img, pill("COMMENT KARO!", 54, YEL, INK), W / 2, 880, eob((t - cm + 0.2) / 0.2) * (1 + 0.05 * math.sin(t * 8)))
+
+SC.update({"hook49": sc_hook49, "thana49": sc_thana49, "bilal49": sc_bilal49, "proof49": sc_proof49, "win49": sc_win49, "cliff49": sc_cliff49})
 
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.

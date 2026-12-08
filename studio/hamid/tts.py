@@ -17,6 +17,7 @@ VOICES = {
     "T": ("zT03pEAEi0VHKciJODfn", "eleven_v3", 0.5, True),   # Master Saleem (retired teacher, Karachi) - "Raju"
     "S": ("gHu9GtaHOXcSqFTK06ux", "eleven_v3", 0.5, True),   # Sadia - "Anjali", cheerful (Season 2, Karachi)
     "F": ("xAaocai1XIj9cSNrfd96", "eleven_v3", 0.5, True),   # Rasheed Sahab, Sadia's Abbu (Day 36, strict accountant) - "Khair Muhammad"
+    "X": ("qsz5tTEjPvsiIJZIpM8S", "eleven_v3", 0.5, True),   # Thanedar / uniformed man (head X, first speaks Day 49) - "Kamal"
 }
 
 lines = json.load(open(f"{D}/script.json")); used = 0

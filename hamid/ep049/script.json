@@ -1,0 +1,18 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook49", "dev": "تھانے میں… مجھ پر چوری کا کیس!", "rom": "Thane mein… mujh par chori ka case!"},
+{"who": "X", "mode": "talk", "scene": "thana49", "dev": "[stern] دو ہزار چوری کیے؟ سچ بولو!", "rom": "Do hazaar chori kiye? Sach bolo!"},
+{"who": "H", "mode": "talk", "scene": "thana49", "dev": "سر، میں نے کچھ نہیں چرایا!", "rom": "Sir, maine kuch nahi churaya!"},
+{"who": "H", "mode": "vo", "scene": "thana49", "dev": "اور فراز… پیچھے مسکرا رہا تھا۔", "rom": "Aur Faraz… peeche muskura raha tha."},
+{"who": "H", "mode": "beat", "scene": "bilal49", "dev": "", "rom": "", "dur": 0.5},
+{"who": "L", "mode": "talk", "scene": "bilal49", "dev": "[nervous] سر… پیسے تو میں نے لیے تھے!", "rom": "Sir… paise toh maine liye the!"},
+{"who": "X", "mode": "talk", "scene": "bilal49", "dev": "[angry] دونوں کو اندر کرو!", "rom": "Dono ko andar karo!"},
+{"who": "S", "mode": "talk", "scene": "proof49", "dev": "[firmly] رکیے! یہ ویڈیو دیکھیں۔", "rom": "Rukiye! Yeh video dekhein."},
+{"who": "H", "mode": "vo", "scene": "proof49", "dev": "ویڈیو میں… فراز کا نقلی ٹرک!", "rom": "Video mein… Faraz ka naqli truck!"},
+{"who": "X", "mode": "talk", "scene": "proof49", "dev": "[angry] نقلی کمیٹی؟ فراز کو پکڑو!", "rom": "Naqli committee? Faraz ko pakdo!"},
+{"who": "H", "mode": "beat", "scene": "win49", "dev": "", "rom": "", "dur": 0.5},
+{"who": "H", "mode": "vo", "scene": "win49", "dev": "فراز اندر… ہم باہر! آج بھی بچ گئے۔", "rom": "Faraz andar… hum bahar! Aaj bhi bach gaye."},
+{"who": "H", "mode": "vo", "scene": "cliff49", "dev": "رات کو ویڈیو وائرل… ابو نے بھی دیکھ لی!", "rom": "Raat ko video viral… Abbu ne bhi dekh li!"},
+{"who": "B", "mode": "talk", "scene": "cliff49", "dev": "[angry] تھانے میں؟ کل ہی لاہور واپس آؤ!", "rom": "Thane mein? Kal hi Lahore wapas aao!"},
+{"who": "H", "mode": "vo", "scene": "cliff49", "dev": "آپ ہوتے تو؟ ابو کو سچ بتاتے یا چپ رہتے؟ ایک یا دو، کمنٹ کرو!", "rom": "Aap hote toh? Abbu ko sach batate ya chup rehte? 1 ya 2, comment karo!"},
+{"who": "H", "mode": "vo", "scene": "cliff49", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]
