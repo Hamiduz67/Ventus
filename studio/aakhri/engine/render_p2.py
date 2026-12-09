@@ -23,7 +23,7 @@ def fit_sub(text, who, maxw=980):
         tw = d.textlength(l, font=f)
         d.text(((wm + 40 - tw) / 2, 10 + i * int(sz * 1.4)), l, font=f, fill=R.COL[who] + (255,), stroke_width=6, stroke_fill=(0, 0, 0, 255))
     return np.array(im)
-SUBL = [(c['start'], c['start'] + c['dur'] + 0.45, fit_sub(p2plan.SUBS[c['i']], c['who'])) for c in CL]
+SUBL = [(c['start'], c['start'] + c['dur'] + 0.45, fit_sub(p2plan.SUBS[c['i']], c['who'])) for c in CL if c['i'] <= 15]
 
 # ---------------------------------------------------------------- props
 def paper(w, h, col=(222, 214, 190)):

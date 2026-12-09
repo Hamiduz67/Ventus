@@ -1,17 +1,92 @@
 [
-["N","ज़ैन के हाथ में चाबी थी। टैग पर उसका अपना नाम... उल्टा लिखा था।","Zain ke haath mein chaabi thi. Tag par uska apna naam... ulta likha tha."],
-["N","उसने टैग पलटा। पीछे एक नंबर खुदा था: दो सौ सात।","Usne tag palta. Peeche ek number khuda tha: 207."],
-["N","वो गेट पर पहुँचा। रजिस्टर में, चौदह नवंबर का पन्ना।","Woh gate par pahuncha. Register mein 14 November ka panna."],
-["N","रात के दो बजकर दस मिनट। एंट्री: ज़ैन मलिक।","Raat ke 2:10. Entry: Zain Malik."],
-["N","उस रात का गार्ड-रिकॉर्ड, बाकी सब पन्नों से अलग था।","Us raat ka guard-record, baaki sab pannon se alag tha."],
-["N","ज़ैन ने बटुआ खोला। आई-डी कार्ड अंदर ही था।","Zain ne wallet khola. ID card andar hi tha."],
-["N","तो उस रात, किसने उसका कार्ड स्वाइप किया?","Toh us raat, kisne uska card swipe kiya?"],
-["N","बटुए में एक और चीज़ थी। इनाया की बनाई तस्वीर।","Wallet mein ek aur cheez thi. Inaya ki banayi tasveer."],
-["N","पापा और बेटी, हाथ पकड़े। नीचे लिखा था: थर्सडे, पक्का।","Papa aur beti, haath pakde. Neeche likha tha: Thursday, pakka."],
-["N","तभी फ़ोन चमका। इनाया।","Tabhi phone chamka. Inaya."],
-["I","पापा... आप कहाँ हो? मुझे डर लग रहा है।","Papa... aap kahan ho? Mujhe dar lag raha hai."],
-["Z","[tired] मैं आ रहा हूँ, बेटा। तुम सो जाओ।","Main aa raha hoon, beta. Tum so jao."],
-["I","[whispers] पापा... घर के बाहर कोई है।","Papa... ghar ke bahar koi hai."],
-["N","ज़ैन की साँस रुक गई।","Zain ki saans ruk gayi."],
-["N","फ़ोन पर बस एक आवाज़ आई... दरवाज़े की घंटी।","Phone par bas ek awaaz aayi... darwaze ki ghanti."]
+[
+"N",
+"ज़ैन के हाथ में चाबी थी। टैग पर उसका अपना नाम... उल्टा लिखा था।",
+"Zain ke haath mein chaabi thi. Tag par uska apna naam... ulta likha tha."
+],
+[
+"N",
+"उसने टैग पलटा। पीछे एक नंबर खुदा था: दो सौ सात।",
+"Usne tag palta. Peeche ek number khuda tha: 207."
+],
+[
+"N",
+"वो गेट पर पहुँचा। रजिस्टर में, चौदह नवंबर का पन्ना।",
+"Woh gate par pahuncha. Register mein 14 November ka panna."
+],
+[
+"N",
+"रात के दो बजकर दस मिनट। एंट्री: ज़ैन मलिक।",
+"Raat ke 2:10. Entry: Zain Malik."
+],
+[
+"N",
+"उस रात का गार्ड-रिकॉर्ड, बाकी सब पन्नों से अलग था।",
+"Us raat ka guard-record, baaki sab pannon se alag tha."
+],
+[
+"N",
+"ज़ैन ने बटुआ खोला। आई-डी कार्ड अंदर ही था।",
+"Zain ne wallet khola. ID card andar hi tha."
+],
+[
+"N",
+"तो उस रात, किसने उसका कार्ड स्वाइप किया?",
+"Toh us raat, kisne uska card swipe kiya?"
+],
+[
+"N",
+"बटुए में एक और चीज़ थी। इनाया की बनाई तस्वीर।",
+"Wallet mein ek aur cheez thi. Inaya ki banayi tasveer."
+],
+[
+"N",
+"पापा और बेटी, हाथ पकड़े। नीचे लिखा था: थर्सडे, पक्का।",
+"Papa aur beti, haath pakde. Neeche likha tha: Thursday, pakka."
+],
+[
+"N",
+"तभी फ़ोन चमका। इनाया।",
+"Tabhi phone chamka. Inaya."
+],
+[
+"I",
+"पापा... आप कहाँ हो? मुझे डर लग रहा है।",
+"Papa... aap kahan ho? Mujhe dar lag raha hai."
+],
+[
+"Z",
+"[tired] मैं आ रहा हूँ, बेटा। तुम सो जाओ।",
+"Main aa raha hoon, beta. Tum so jao."
+],
+[
+"I",
+"[whispers] पापा... घर के बाहर कोई है।",
+"Papa... ghar ke bahar koi hai."
+],
+[
+"N",
+"ज़ैन की साँस रुक गई।",
+"Zain ki saans ruk gayi."
+],
+[
+"N",
+"फ़ोन पर बस एक आवाज़ आई... दरवाज़े की घंटी।",
+"Phone par bas ek awaaz aayi... darwaze ki ghanti."
+],
+[
+"N",
+"घर के बाहर कौन है?",
+"Ghar ke bahar kaun hai?"
+],
+[
+"N",
+"दो सौ सात, किस ताले का नंबर?",
+"207, kis tale ka number?"
+],
+[
+"N",
+"और ज़ैन का कार्ड, किसने बनाया?",
+"Aur Zain ka card, kisne banaya?"
+]
 ]

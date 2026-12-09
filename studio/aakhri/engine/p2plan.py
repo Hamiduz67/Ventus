@@ -19,7 +19,7 @@ SUBS = {1:"Zain ke haath mein chaabi thi.\nTag par naam... ulta likha tha.",
 15:"Phone par bas ek awaaz aayi...\ndarwaze ki ghanti."}
 def build():
     clips = []; shots = []; t = 2.2
-    for i, (w, tx, _) in enumerate(SCRIPT, 1):
+    for i, (w, tx, _) in enumerate(SCRIPT[:15], 1):
         d = dur(f"{D}/vo/p{i:02d}.wav")
         clips.append(dict(i=i, who=w, start=round(t, 3), dur=round(d, 3)))
         end = t + d
@@ -36,6 +36,8 @@ def build():
     door_at = clips[14]['start'] + clips[14]['dur'] + 0.35
     q0 = door_at + 2.4
     qs = [round(q0 + 3.6 * k, 3) for k in range(3)]
+    for k in range(3):
+        w, tx, _ = SCRIPT[15 + k]; clips.append(dict(i=16 + k, who=w, start=round(qs[k] + 0.35, 3), dur=round(dur(f"{D}/vo/p{16+k:02d}.wav"), 3)))
     total = round(qs[2] + 3.8 + 1.2, 2)
     return dict(clips=clips, shots=shots, ring_at=round(ring_at, 3), door_at=round(door_at, 3), qs=qs, total=total)
 if __name__ == "__main__":
