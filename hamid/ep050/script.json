@@ -1,0 +1,19 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook50", "dev": "تھانے والی ویڈیو… پورے خاندان میں!", "rom": "Thane wali video… poore khandan mein!"},
+{"who": "H", "mode": "vo", "scene": "hook50", "dev": "پھپھو نے لکھا: خاندان کی ناک کٹ گئی!", "rom": "Phuppo ne likha: khandan ki naak kat gayi!"},
+{"who": "B", "mode": "talk", "scene": "call50", "dev": "[angry] بس! کل ہی لاہور واپس آؤ!", "rom": "Bas! Kal hi Lahore wapas aao!"},
+{"who": "H", "mode": "talk", "scene": "call50", "dev": "ابو، بس ایک دن دے دیں!", "rom": "Abbu, bas ek din de dein!"},
+{"who": "H", "mode": "beat", "scene": "rush50", "dev": "", "rom": "", "dur": 0.5},
+{"who": "H", "mode": "vo", "scene": "rush50", "dev": "اگلی صبح… ٹھیلے پر لمبی لائن!", "rom": "Agli subah… thele par lambi line!"},
+{"who": "L", "mode": "talk", "scene": "rush50", "dev": "[excited] تھانے والا چائے والا! سیلفی پچاس روپے!", "rom": "Thane wala chai wala! Selfie pachaas rupay!"},
+{"who": "H", "mode": "vo", "scene": "rush50", "dev": "بلال نے سیلفی بھی بیچ دی!", "rom": "Bilal ne selfie bhi bech di!"},
+{"who": "S", "mode": "talk", "scene": "count50", "dev": "[happy] سو کپ! تین ہزار روپے!", "rom": "Sau cup! Teen hazaar rupay!"},
+{"who": "H", "mode": "vo", "scene": "count50", "dev": "میں نے ابو کو لائیو دکھایا…", "rom": "Maine Abbu ko live dikhaya…"},
+{"who": "B", "mode": "talk", "scene": "count50", "dev": "[softly] ٹھیک ہے… مہینے کے آخر تک۔", "rom": "Theek hai… mahine ke aakhir tak."},
+{"who": "H", "mode": "vo", "scene": "count50", "dev": "آج بھی بچ گئے!", "rom": "Aaj bhi bach gaye!"},
+{"who": "H", "mode": "beat", "scene": "cliff50", "dev": "", "rom": "", "dur": 0.5},
+{"who": "R", "mode": "talk", "scene": "cliff50", "dev": "[smug] میرے ڈھابے پر آؤ… پچاس ہزار مہینہ!", "rom": "Mere dhabe par aao… pachaas hazaar mahina!"},
+{"who": "H", "mode": "vo", "scene": "cliff50", "dev": "شرط؟ ٹھیلا بند، سعدیہ بھی نہیں!", "rom": "Shart? Thela band, Sadia bhi nahi!"},
+{"who": "H", "mode": "vo", "scene": "cliff50", "dev": "آپ ہوتے تو؟ ٹھیلا یا نوکری؟ ایک یا دو، کمنٹ کرو!", "rom": "Aap hote toh? Thela ya naukri? 1 ya 2, comment karo!"},
+{"who": "H", "mode": "vo", "scene": "cliff50", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]

@@ -1,0 +1,3 @@
+{"day": 50, "city": "Karachi", "money": 1500, "money_start": 0, "money_steps": [[8, 1500, 0.6]], "title": "Khandan Ki Naak", "diary_follow": false, "min_len": 30, "max_len": 45,
+ "hook": {"text": "KHANDAN MEIN VIRAL?!", "emoji": "📱", "sub": "THANE WALI VIDEO"},
+ "thumb": {"t": 3.0, "l1": "THANE WALI VIDEO", "l2": "KHANDAN MEIN VIRAL!", "emoji": "📱", "tag": "2 LAKH VIEWS", "mood": "shock"}}
