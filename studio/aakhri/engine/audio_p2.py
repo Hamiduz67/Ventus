@@ -26,6 +26,26 @@ def swell(a,pk,b,notes,amp):
     return lp(x,2000)*e*amp
 h1=P['ring_at']+2.8; h2=P['qs'][0]+1.0
 music=pad+swell(h1-3.0,h1,h1+3.5,(62,66,69,74),0.010)+swell(h2-2.5,h2,h2+6.0,(50,57,62,66,69,74),0.014)
+
+# ---- suspense bed: low cello drone, tremolo strings with a minor-second (D / Eb) tension, rising to the ending
+def saw(f, n=10):
+    x=np.zeros(N)
+    for h in range(1,n+1): x+=np.sin(2*np.pi*f*h*t+rng.uniform(0,6))/h
+    return x
+ramp=np.clip(t/DUR,0,1)**1.2
+drone=lp(saw(mtof(38)),500)*(0.6+0.4*np.sin(2*np.pi*t/9.0)**2)*0.030
+trem=0.55+0.45*np.sin(2*np.pi*6.2*t)
+tension=np.zeros(N)
+for a,notes in ((10,(74,77)),(26,(74,75)),(40,(72,75,77)),(P['ring_at']-3,(74,75,81)),(P['door_at']-4,(73,74,81,86))):
+    for m in notes:
+        for det in (-0.12,0.12):
+            tension+=saw(mtof(m+det),6)*env(a,min(a+11,DUR),4.0,4.0)*0.5
+tension=lp(tension,3200)*trem*(0.010+0.020*ramp)
+hits=np.zeros(N)   # sparse low plucks (soft, no drums): D2 every ~4 beats at 70bpm
+for k in range(int(DUR/3.4)):
+    a=3.0+k*3.4
+    hits+=np.sin(2*np.pi*mtof(38)*t)*np.exp(-np.clip(t-a,0,None)*3.0)*(t>=a)*(0.012+0.010*ramp[int(a*SR)] if a<DUR else 0)
+music=music+drone+tension+hits
 ir=rng.normal(0,1,int(2.0*SR))*np.exp(-np.arange(int(2.0*SR))/SR*2.6); ir=lp(ir,3500); ir/=np.sqrt((ir**2).sum())
 music=hp(music+fftconvolve(music,ir)[:N]*0.15,60)
 fx=np.zeros(N)
