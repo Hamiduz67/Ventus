@@ -2,7 +2,7 @@
  "series": "Aakhri Signature",
  "platform": "YouTube (Buffer --channels youtube), playlist: Aakhri Signature",
  "slot": "21:00 Asia/Dubai daily",
- "last_part": 1,
+ "last_part": 2,
  "parts": [
   {
    "n": 1,
@@ -11,8 +11,31 @@
    "title": "",
    "buffer_id": "",
    "posted_at": ""
+  },
+  {
+   "n": 2,
+   "file": "studio/aakhri/part02/AakhriSignature_Part02.mp4",
+   "length_s": 90.0,
+   "title": "Ghar ke bahar kaun hai? | Aakhri Signature Part 2",
+   "buffer_id": "",
+   "metricool_id": "",
+   "posted_at": "2026-12-09 21:00 Asia/Dubai (scheduled via Metricool)"
   }
  ],
- "next": "Part 2 opens on the key with the inverted ZAIN tag and the Thursday countdown. Needs new scenes/poses.",
- "playlist_url": "https://www.youtube.com/playlist?list=PLTDlV-lJz-To"
+ "next": "Part 3 opens on the doorbell ringing at Zain's home while Inaya whispers on the phone and Zain is stuck at the site gate. Reveal: the visitor is not a stranger (hint of Rehan's wife Mariam or guard Salim), brings a message tied to 207. Keep Thursday countdown.",
+ "playlist_url": "https://www.youtube.com/playlist?list=PLTDlV-lJz-To",
+ "story_so_far": {
+  "part1": "Zain finds a report signed with his signature dated 14 Nov (he was not on site), Rehan's locker is empty except a key with inverted ZAIN tag, Inaya calls about Thursday school, Zain lies 'pakka'.",
+  "part2": "Back of the key tag has 207 scratched. Gate register: 14 Nov 02:10 'Z. Malik' entry, guard column scratched out. His real ID card is still in his wallet, so someone swiped a copy. Inaya's drawing 'Papa + Inaya, Thursday pakka' in wallet. Inaya calls scared: someone is outside the house, doorbell rings. Zain is still at the site."
+ },
+ "facts": {
+  "id_card": "ZAIN MALIK, ID 4471, QA/QC",
+  "key_number": "207",
+  "guard_names": [
+   "Raju (13 Nov)",
+   "Salim (14 Nov day)"
+  ],
+  "thursday": "Tower handover/inspection day and Inaya's school day"
+ },
+ "arc": "8 parts: 3 doorbell visitor + 207 is a storage unit/locker at the site basement; 4 test report batch was faked for the tower handover; 5 Rehan hiding, he knows who forged; 6 Sameer (site manager) suspicious; 7 proof in 207; 8 finale before Thursday: Zain's real signature vs forged one."
 }
