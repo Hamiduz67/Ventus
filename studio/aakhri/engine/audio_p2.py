@@ -47,7 +47,7 @@ for k in range(int(DUR/3.4)):
     hits+=np.sin(2*np.pi*mtof(38)*t)*np.exp(-np.clip(t-a,0,None)*3.0)*(t>=a)*(0.012+0.010*ramp[int(a*SR)] if a<DUR else 0)
 music=music+drone+tension+hits
 ir=rng.normal(0,1,int(2.0*SR))*np.exp(-np.arange(int(2.0*SR))/SR*2.6); ir=lp(ir,3500); ir/=np.sqrt((ir**2).sum())
-music=hp(music+fftconvolve(music,ir)[:N]*0.15,60)
+music=hp(music+fftconvolve(music,ir)[:N]*0.15,60)*2.7
 fx=np.zeros(N)
 for k in range(3):
     for j in range(2):
