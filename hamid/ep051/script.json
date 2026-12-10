@@ -1,0 +1,19 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook51", "dev": "پچاس ہزار کی نوکری… پر سعدیہ کو چھوڑنا ہوگا!", "rom": "Pachaas hazaar ki naukri… par Sadia ko chhodna hoga!"},
+{"who": "R", "mode": "talk", "scene": "hook51", "dev": "[smug] سائن کرو! ٹھیلا بند۔", "rom": "Sign karo! Thela band."},
+{"who": "A", "mode": "talk", "scene": "family51", "dev": "[worried] پھپھو کہتی ہیں، چائے والا مت بنو!", "rom": "Phuppo kehti hain, chai wala mat bano!"},
+{"who": "L", "mode": "talk", "scene": "family51", "dev": "[excited] میں سائن کر دوں؟", "rom": "Main sign kar doon?"},
+{"who": "H", "mode": "vo", "scene": "family51", "dev": "بلال کو تو چائے بنانی بھی نہیں آتی!", "rom": "Bilal ko toh chai banani bhi nahi aati!"},
+{"who": "H", "mode": "beat", "scene": "sadia51", "dev": "", "rom": "", "dur": 0.5},
+{"who": "H", "mode": "vo", "scene": "sadia51", "dev": "پین اٹھایا… تبھی سعدیہ آئی۔", "rom": "Pen uthaya… tabhi Sadia aayi."},
+{"who": "S", "mode": "talk", "scene": "sadia51", "dev": "[sad] پارٹنر تھے نا؟ ٹھیک ہے… جاؤ۔", "rom": "Partner the na? Theek hai… jao."},
+{"who": "H", "mode": "vo", "scene": "sadia51", "dev": "ہاتھ میں فیس کا گلک!", "rom": "Haath mein fees ka gullak!"},
+{"who": "H", "mode": "talk", "scene": "test51", "dev": "سیٹھ صاحب… دوستی نہیں بیچوں گا!", "rom": "Seth sahab… dosti nahi bechunga!"},
+{"who": "R", "mode": "talk", "scene": "test51", "dev": "[laughs] شاباش! یہ ٹیسٹ تھا!", "rom": "Shabash! Yeh test tha!"},
+{"who": "R", "mode": "talk", "scene": "test51", "dev": "ڈھابے کے باہر ٹھیلا لگاؤ… کرایہ فری!", "rom": "Dhabe ke bahar thela lagao… kiraya free!"},
+{"who": "H", "mode": "vo", "scene": "test51", "dev": "آج بھی بچ گئے!", "rom": "Aaj bhi bach gaye!"},
+{"who": "H", "mode": "beat", "scene": "cliff51", "dev": "", "rom": "", "dur": 0.5},
+{"who": "H", "mode": "vo", "scene": "cliff51", "dev": "رات کو دھمکی آئی… فراز جیل سے باہر!", "rom": "Raat ko dhamki aayi… Faraz jail se bahar!"},
+{"who": "H", "mode": "vo", "scene": "cliff51", "dev": "آپ ہوتے تو؟ نوکری یا دوستی؟ ایک یا دو، کمنٹ کرو!", "rom": "Aap hote toh? Naukri ya dosti? 1 ya 2, comment karo!"},
+{"who": "H", "mode": "vo", "scene": "cliff51", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]
