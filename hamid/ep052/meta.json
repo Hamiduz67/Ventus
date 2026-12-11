@@ -1,0 +1,1 @@
+{"day": 52, "city": "Karachi", "money": 1200, "money_start": 1500, "title": "Chai Mein Namak", "diary_follow": false, "min_len": 30, "max_len": 45, "hook": {"text": "CHAI MEIN NAMAK?!", "emoji": "🧂", "sub": "KISI NE MILAYA"}, "thumb": {"t": 3.0, "l1": "CHAI MEIN NAMAK", "l2": "KISNE MILAYA?", "emoji": "🧂", "tag": "RAAT 3 BAJE", "mood": "shock"}, "money_steps": [[4, 1200, 0.5]]}

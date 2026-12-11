@@ -12272,6 +12272,228 @@ def sc_cliff51(img, t, lt):
 
 SC.update({"hook51": sc_hook51, "family51": sc_family51, "sadia51": sc_sadia51, "test51": sc_test51, "cliff51": sc_cliff51})
 
+# ======================= Day 52: Chai Mein Namak (someone filled the thela's sugar box with salt - a customer (pakode wala, W, now voiced) spits
+# "chai hai ya samundar?"; Bilal drinks the whole kettle "mujhe toh achhi lagi"; -Rs 300 doodh; Phuppo forwards the video to Ammi; Sadia: Seth's camera -
+# 3 AM a man with a gold chain = Faraz's man; Rauf gives everyone free chai, the line comes back; cliffhanger: notice - thele ka permit cancel;
+# viewer question 1 = police / 2 = Faraz se baat)
+@lru_cache(None)
+def salt_box52(open_=True):
+    """The thela's sugar box ('CHEENI' label) full of salt crystals."""
+    c = Image.new("RGBA", (300, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+    d.rounded_rectangle([30, 80, 270, 290], radius=26, fill=(235, 215, 120), outline=INK, width=7)
+    d.rounded_rectangle([70, 150, 230, 220], radius=12, fill=WHITE, outline=INK, width=4)
+    d.text((150, 185), "CHEENI", font=fnt("Anton-Regular.ttf", 46), fill=INK, anchor="mm")
+    if open_:
+        d.ellipse([40, 50, 260, 120], fill=(250, 250, 252), outline=INK, width=6)
+        for k in range(22):
+            x = 70 + (k * 37) % 160; y = 66 + (k * 13) % 40
+            d.rectangle([x, y, x + 9, y + 9], fill=(205, 215, 230), outline=(150, 160, 180))
+    else:
+        d.rounded_rectangle([24, 50, 276, 100], radius=18, fill=(220, 60, 70), outline=INK, width=6)
+    return c
+def hold_salt52(img, x, y, sc): paste_c(img, salt_box52(), x + 160 * sc, y + 150 * sc, sc * 0.7, rot=-8 + 4 * math.sin(T_NOW[0] * 8))
+def hold_cup_r52(img, x, y, sc): paste_c(img, cup_img(), x + 150 * sc, y + 70 * sc, sc * 0.95, rot=-12)
+def hold_kettle_l52(img, x, y, sc): paste_c(img, kettle_img(), x - 150 * sc, y + 60 * sc, sc * 0.55, rot=-35 + 6 * math.sin(T_NOW[0] * 7))
+def spit52(img, x, y, k):
+    """Comic chai spray (drops fly out of the mouth)."""
+    if not (0 < k < 0.9): return
+    d = ImageDraw.Draw(img)
+    for j in range(12):
+        a = -0.6 + j * 0.1; r_ = 40 + 420 * k * (0.6 + (j % 3) * 0.2)
+        px, py = x - math.cos(a) * r_, y + math.sin(a) * r_ * 0.5 + 300 * k * k
+        rr = 10 + (j % 4) * 4
+        d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=(200, 150, 90), outline=INK, width=3)
+@lru_cache(None)
+def cctv52_card():
+    """Seth Rauf's CCTV playback on Sadia's phone: night, a man with a gold chain bending over the thela."""
+    w_, h_ = 600, 760
+    fr = Image.new("RGBA", (w_, h_), (0, 0, 0, 0)); d = ImageDraw.Draw(fr)
+    d.rounded_rectangle([0, 0, w_ - 1, h_ - 1], radius=50, fill=(25, 25, 32), outline=INK, width=8)
+    scr = Image.new("RGBA", (w_ - 60, h_ - 170), (40, 60, 52, 255)); sd = ImageDraw.Draw(scr)
+    sd.rectangle([0, scr.height - 170, scr.width, scr.height], fill=(55, 75, 66))
+    th = thela_img().convert("L").convert("RGBA"); th = th.resize((300, 286), Image.LANCZOS)
+    tint = Image.new("RGBA", th.size, (120, 200, 150, 90)); th.alpha_composite(Image.composite(tint, Image.new("RGBA", th.size, (0, 0, 0, 0)), th.split()[3]))
+    scr.alpha_composite(th, (20, scr.height - 320))
+    # hooded man (silhouette) + gold chain
+    mx, my = 390, scr.height - 210
+    sd.rounded_rectangle([mx - 80, my - 40, mx + 80, my + 210], radius=60, fill=(20, 24, 22), outline=(0, 0, 0), width=4)
+    sd.ellipse([mx - 58, my - 150, mx + 58, my - 30], fill=(20, 24, 22))
+    sd.arc([mx - 50, my - 40, mx + 50, my + 70], 20, 160, fill=(250, 210, 60), width=10)
+    sd.ellipse([mx - 28, my - 105, mx - 8, my - 90], fill=(220, 230, 220)); sd.ellipse([mx + 8, my - 105, mx + 28, my - 90], fill=(220, 230, 220))
+    sd.line([(mx - 80, my + 40), (mx - 170, my + 70)], fill=(20, 24, 22), width=26)
+    for k in range(scr.height // 6): sd.line([(0, k * 6), (scr.width, k * 6)], fill=(0, 0, 0, 40), width=2)
+    sd.text((18, 16), "CAM 2 • 03:07 AM", font=fnt("Poppins-Black.ttf", 30), fill=(250, 250, 250))
+    sd.ellipse([scr.width - 52, 20, scr.width - 24, 48], fill=(230, 40, 50))
+    fr.alpha_composite(scr, (30, 90))
+    d.text((w_ / 2, 50), "SETH RAUF • CCTV", font=fnt("Poppins-Black.ttf", 32), fill=WHITE, anchor="mm")
+    return fr
+def circle52(img, x, y, r, k, col=RED):
+    if k <= 0: return
+    d = ImageDraw.Draw(img)
+    d.arc([x - r, y - r, x + r, y + r], -90, -90 + 360 * min(1, k), fill=col, width=14)
+@lru_cache(None)
+def notice52():
+    c = Image.new("RGBA", (560, 640), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+    d.rectangle([0, 0, 559, 639], fill=(252, 248, 235), outline=INK, width=6)
+    d.rectangle([0, 0, 559, 100], fill=(40, 60, 120)); d.text((280, 52), "MUNICIPAL NOTICE", font=fnt("Anton-Regular.ttf", 56), fill=WHITE, anchor="mm")
+    d.text((280, 160), "HAMID CHAI THELA", font=fnt("Poppins-Black.ttf", 34), fill=INK, anchor="mm")
+    d.text((280, 250), "PERMIT", font=fnt("Anton-Regular.ttf", 90), fill=INK, anchor="mm")
+    d.text((280, 350), "CANCEL", font=fnt("Anton-Regular.ttf", 110), fill=RED, anchor="mm")
+    d.text((280, 450), "SHIKAYAT: 'F. TRADERS'", font=fnt("Poppins-Black.ttf", 30), fill=(120, 120, 130), anchor="mm")
+    d.text((280, 520), "KAL SE THELA BAND", font=fnt("Poppins-Black.ttf", 34), fill=RED, anchor="mm")
+    return c
+
+def sc_hook52(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("day"))
+    img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 30 + int(25 * math.sin(t * 6)))))
+    h0, w1 = L("hook52")
+    thela(img, 560, 1330, t)
+    draw_char(img, "H", 230, 1070, t, "shock", 0.8, arms=(-20, -150))
+    draw_char(img, "W", 860, 1060, t, "det" if t >= w1["start"] else "shock", 0.8, arms=(-150, 20) if t >= w1["start"] else (-20, 120), hold=None if t >= w1["start"] else hold_cup_r52)
+    st = word_t(h0, "thook", h0["start"] + 1.6)
+    spit52(img, 790, 820, (t - st + 0.3) / 0.8)
+    if t < w1["start"]:
+        if t > st - 0.2:
+            paste_c(img, glow_text("THOOK DIYA!", "Anton-Regular.ttf", 120, YEL, (230, 60, 70)), W / 2, 270, eob((t - st + 0.2) / 0.2), rot=-4 + 2 * math.sin(t * 20))
+            paste_c(img, emoji("🤮", 100), 960, 560, eob((t - st) / 0.25))
+    else:
+        k = t - w1["start"]
+        paste_c(img, pill("GAHAK • PAKODE WALA", 40, WHITE, (200, 110, 30)), 720, 200, eob(k / 0.2), rot=3)
+        paste_c(img, bubble([("CHAI HAI", INK), ("YA SAMUNDAR?!", RED)], 58, tail="right"), 600, 420, eob((k - 0.1) / 0.2))
+        paste_c(img, emoji("🌊", 100), 180, 600, eob((k - 0.5) / 0.25))
+
+def sc_sugar52(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("day"))
+    h2, l3, h4 = L("sugar52")
+    thela(img, 560, 1330, t)
+    draw_char(img, "H", 230, 1070, t, "shock" if t < l3["start"] else ("happy" if t >= h4["start"] else "shock"), 0.8, arms=(-20, 110), hold=hold_salt52, laugh=t >= h4["start"] + 0.3)
+    if t >= l3["start"] - 0.25:
+        bx = lerp(1350, 840, eo((t - l3["start"] + 0.25) / 0.35))
+        draw_char(img, "L", bx, 1080, t, "happy", 0.78, arms=(-150, 20), hold=hold_kettle_l52, laugh=t < h4["start"])
+    if t < l3["start"]:
+        k = t - h2["start"]
+        paste_c(img, salt_box52(), W / 2 + 80, 640, 1.2 * eob(k / 0.25), rot=-4)
+        nt = word_t(h2, "namak", h2["start"] + 1.4)
+        if t > nt - 0.1:
+            circle52(img, W / 2 + 80, 520, 150, (t - nt + 0.1) / 0.35)
+            paste_c(img, glow_text("CHEENI NAHI… NAMAK!", "Anton-Regular.ttf", 104, YEL, (230, 60, 70)), W / 2, 250, eob((t - nt + 0.1) / 0.2), rot=-3)
+            paste_c(img, emoji("🧂", 110), 200, 560, eob((t - nt) / 0.25))
+    elif t < h4["start"]:
+        k = t - l3["start"]
+        paste_c(img, pill("BILAL • BEST FRIEND", 40, WHITE, (255, 120, 40)), 740, 200, eob(k / 0.2), rot=3)
+        paste_c(img, bubble([("MUJHE TOH", INK), ("ACHHI LAGI!", (40, 140, 80))], 60, tail="right"), 600, 420, eob((k - 0.1) / 0.2))
+        paste_c(img, emoji("😋", 100), 980, 600, eob((k - 0.4) / 0.25))
+    else:
+        k = t - h4["start"]
+        paste_c(img, glow_text("POORI KETLI", "Anton-Regular.ttf", 110, WHITE, (90, 160, 255)), W / 2, 280, eob(k / 0.2), rot=-3)
+        paste_c(img, glow_text("PI LI!", "Anton-Regular.ttf", 140, YEL, (230, 60, 70)), W / 2, 420, eob((k - 0.25) / 0.2), rot=3)
+        paste_c(img, emoji("😂", 100), 160, 430, eob((k - 0.4) / 0.25))
+        paste_c(img, pill("-Rs 300 DOODH ZAAYA", 48, RED, WHITE), W / 2, 600, eob((k - 0.5) / 0.25), rot=-2)
+
+def sc_family52(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("day"))
+    bt, a6, h7 = L("family52")
+    draw_char(img, "H", 280, 1070, t, "sad" if t >= h7["start"] else "shock", 0.8, arms=(-150, 110), hold=hold_phone)
+    if t < a6["start"]:
+        stamp(img, "PING!", W / 2, 380, t - bt["start"], (40, 140, 90), -6, 150)
+        paste_c(img, emoji("📱", 120), 820, 640, eob((t - bt["start"]) / 0.25))
+    elif t < h7["start"]:
+        k = t - a6["start"]
+        paste_c(img, pill("AMMI KA VOICE NOTE", 40, (230, 90, 140), WHITE), W / 2, 210, eob(k / 0.25))
+        paste_c(img, vn_card51(t, a6["end"]), W / 2, 330, eob(k / 0.25))
+        pt = word_t(a6, "phuppo", a6["start"] + 0.1)
+        paste_c(img, pill("PHUPPO NE VIDEO BHEJI…", 48, WHITE, INK), W / 2, 480, eob((t - pt) / 0.2), rot=-2)
+        nt = word_t(a6, "namak", a6["start"] + 1.6)
+        if t > nt - 0.1:
+            paste_c(img, glow_text("NAMAK WALI CHAI?", "Anton-Regular.ttf", 104, YEL, (230, 60, 70)), W / 2, 640, eob((t - nt + 0.1) / 0.2), rot=-3)
+            paste_c(img, emoji("🤦", 100), 880, 800, eob((t - nt) / 0.25))
+    else:
+        k = t - h7["start"]
+        paste_c(img, pill("KHANDAN GROUP", 46, WHITE, (40, 140, 90)), W / 2, 230, eob(k / 0.2))
+        paste_c(img, glow_text("PHIR BE-IZZATI!", "Anton-Regular.ttf", 124, YEL, (230, 60, 70)), W / 2, 400, eob((k - 0.15) / 0.2), rot=-4 + 2 * math.sin(t * 20))
+        paste_c(img, emoji("😩", 110), 860, 640, eob((k - 0.3) / 0.25))
+
+def sc_cctv52(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("day"))
+    s8, h9, r10 = L("cctv52")
+    if t >= r10["start"]: img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 30 + int(20 * math.sin(t * 6)))))
+    draw_char(img, "H", 200, 1080, t, "shock" if t >= h9["start"] else "det", 0.72, arms=(-20, 20))
+    draw_char(img, "S", 470, 1090, t, "happy" if t < h9["start"] else "shock", 0.68, arms=(-150, 20), hold=hold_phone if t < s8["end"] else None)
+    rx = lerp(1350, 880, eo((t - r10["start"] + 0.25) / 0.35))
+    if t >= r10["start"] - 0.25: draw_char(img, "R", rx, 1060, t, "det", 0.8, arms=(-150, -150))
+    if t < h9["start"]:
+        k = t - s8["start"]
+        paste_c(img, pill("SADIA • CHAI PARTNER", 40, WHITE, (200, 60, 120)), 740, 200, eob(k / 0.2), rot=3)
+        paste_c(img, bubble([("SETH SAHAB KA", INK), ("CAMERA DEKHO!", (200, 60, 120))], 56, tail="left"), 620, 400, eob((k - 0.1) / 0.2))
+        paste_c(img, emoji("📹", 100), 960, 600, eob((k - 0.4) / 0.25))
+    elif t < r10["start"]:
+        k = t - h9["start"]
+        paste_c(img, cctv52_card(), 770, 620, 0.95 * eob(k / 0.25), rot=2)
+        ct = word_t(h9, "chain", h9["start"] + 1.8)
+        if t > ct - 0.1:
+            circle52(img, 884, 720, 85, (t - ct + 0.1) / 0.35)
+            paste_c(img, glow_text("SONE KI CHAIN!", "Anton-Regular.ttf", 110, YEL, (230, 60, 70)), W / 2, 220, eob((t - ct + 0.1) / 0.2), rot=-3)
+    else:
+        k = t - r10["start"]
+        paste_c(img, cctv52_card(), 540, 560, 0.55, rot=-3)
+        paste_c(img, pill("SETH RAUF • DHABE KA MALIK", 40, WHITE, (40, 110, 70)), 640, 200, eob(k / 0.2), rot=3)
+        ft = word_t(r10, "faraz", r10["start"] + 0.2)
+        if t > ft - 0.1:
+            paste_c(img, glow_text("FARAZ KA AADMI!", "Anton-Regular.ttf", 120, YEL, (230, 60, 70)), W / 2, 320, eob((t - ft + 0.1) / 0.2), rot=-4 + 2 * math.sin(t * 20))
+            paste_c(img, emoji("😡", 100), 980, 560, eob((t - ft) / 0.25))
+
+def sc_win52(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("day"))
+    r11, h12 = L("win52")
+    draw_char(img, "R", 560, 1040, t, "happy", 0.66, arms=(-150, 20), laugh=t >= h12["start"])
+    thela(img, 540, 1330, t)
+    queue50(img, t, n=3, x0=1160, gap=170, sc=0.5)
+    draw_char(img, "H", 200, 1070, t, "happy", 0.8, arms=(-20, 110), hold=hold_cup_r52, laugh=t >= h12["start"] + 0.2)
+    if t < h12["start"]:
+        k = t - r11["start"]
+        paste_c(img, bubble([("SAB KO", INK), ("MUFT CHAI!", (40, 140, 80))], 64, tail="right"), 560, 380, eob(k / 0.2))
+        mt = word_t(r11, "meri", r11["start"] + 1.4)
+        if t > mt - 0.1: stamp(img, "SETH KI TARAF SE!", W / 2, 600, t - mt + 0.1, (40, 150, 90), -5, 100)
+    else:
+        k = t - h12["start"]
+        paste_c(img, pill("LINE WAPAS!", 64, YEL, INK), W / 2, 230, eob(k / 0.2), rot=-3)
+        paste_c(img, glow_text("AAJ BHI BACH GAYE!", "Anton-Regular.ttf", 110, WHITE, (40, 190, 110)), W / 2, 400, eob((k - 0.4) / 0.25), rot=-3)
+        for j in range(3): paste_c(img, emoji("🎉" if j != 1 else "☕", 80), 360 + j * 180, 570 + 15 * math.sin(t * 8 + j), eob((k - 0.5 - j * 0.1) / 0.25))
+
+def sc_cliff52(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("night"))
+    bt, h14, h15, ol = L("cliff52")
+    img.alpha_composite(Image.new("RGBA", (W, H), (160, 20, 30, 30 + int(25 * math.sin(t * 6)))))
+    thela(img, 760, 1330, t, hot=False)
+    draw_char(img, "H", 260, 1080, t, "shock", 0.8, arms=(-20, 20))
+    if t < h14["start"]:
+        stamp(img, "SHAAM KO…", W / 2, 360, t - bt["start"], RED, -6, 150)
+    elif t < h15["start"]:
+        k = t - h14["start"]
+        paste_c(img, notice52(), 740, 700, 0.9 * eob(k / 0.25), rot=4)
+        pt = word_t(h14, "permit", h14["start"] + 1.6)
+        if t > pt - 0.1:
+            paste_c(img, glow_text("PERMIT CANCEL!", "Anton-Regular.ttf", 120, YEL, (230, 60, 70)), W / 2, 250, eob((t - pt + 0.1) / 0.2), rot=-4 + 2 * math.sin(t * 20))
+            paste_c(img, emoji("😨", 100), 150, 640, eob((t - pt) / 0.25))
+    elif t < ol["start"] - 0.1:
+        k = t - h15["start"]
+        img.alpha_composite(Image.new("RGBA", (W, H), (8, 6, 20, int(150 * eo(k / 0.3)))))
+        paste_c(img, glow_text("AAP HOTE TOH?", "Anton-Regular.ttf", 120, WHITE, (90, 160, 255)), W / 2, 330, eob(k / 0.2), rot=-3)
+        a_ = word_t(h15, "police", h15["start"] + 1.2); b_ = word_t(h15, "faraz", h15["start"] + 1.8)
+        if t > a_ - 0.1: paste_c(img, pill("1  POLICE", 70, (40, 60, 120), WHITE), W / 2, 560, eob((t - a_ + 0.1) / 0.2), rot=-2)
+        if t > b_ - 0.1: paste_c(img, pill("2  FARAZ SE BAAT", 70, RED, WHITE), W / 2, 720, eob((t - b_ + 0.1) / 0.2), rot=2)
+        cm = word_t(h15, "comment", h15["start"] + 3.6)
+        if t > cm - 0.2:
+            paste_c(img, pill("COMMENT KARO!", 54, YEL, INK), W / 2, 880, eob((t - cm + 0.2) / 0.2) * (1 + 0.05 * math.sin(t * 8)))
+
+SC.update({"hook52": sc_hook52, "sugar52": sc_sugar52, "family52": sc_family52, "cctv52": sc_cctv52, "win52": sc_win52, "cliff52": sc_cliff52})
+
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.
 # First ~1.5 s: white flash, screen shake, rotating burst behind a slammed-in headline (+ boom/whoosh sting in hamid_audio.py).

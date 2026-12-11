@@ -1,0 +1,19 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook52", "dev": "چائے میں نمک! گاہک نے تھوک دیا!", "rom": "Chai mein namak! Gahak ne thook diya!"},
+{"who": "W", "mode": "talk", "scene": "hook52", "dev": "[angry] چائے ہے یا سمندر؟", "rom": "Chai hai ya samundar?!"},
+{"who": "H", "mode": "vo", "scene": "sugar52", "dev": "چینی کے ڈبے میں نمک تھا!", "rom": "Cheeni ke dabbe mein namak tha!"},
+{"who": "L", "mode": "talk", "scene": "sugar52", "dev": "[laughs] مجھے تو اچھی لگی!", "rom": "Mujhe toh achhi lagi!"},
+{"who": "H", "mode": "vo", "scene": "sugar52", "dev": "بلال نے پوری کیتلی پی لی!", "rom": "Bilal ne poori ketli pi li!"},
+{"who": "H", "mode": "beat", "scene": "family52", "dev": "", "rom": "", "dur": 0.5},
+{"who": "A", "mode": "talk", "scene": "family52", "dev": "[worried] پھپھو نے ویڈیو بھیجی… نمک والی چائے؟", "rom": "Phuppo ne video bheji… namak wali chai?"},
+{"who": "H", "mode": "vo", "scene": "family52", "dev": "خاندان میں پھر بے عزتی!", "rom": "Khandan mein phir be-izzati!"},
+{"who": "S", "mode": "talk", "scene": "cctv52", "dev": "[excited] سیٹھ صاحب کا کیمرہ دیکھو!", "rom": "Seth sahab ka camera dekho!"},
+{"who": "H", "mode": "vo", "scene": "cctv52", "dev": "رات تین بجے… سونے کی چین والا!", "rom": "Raat teen baje… sone ki chain wala!"},
+{"who": "R", "mode": "talk", "scene": "cctv52", "dev": "[angry] فراز کا آدمی! میرے ڈھابے پر؟", "rom": "Faraz ka aadmi! Mere dhabe par?"},
+{"who": "R", "mode": "talk", "scene": "win52", "dev": "سب کو مفت چائے… میری طرف سے!", "rom": "Sab ko muft chai… meri taraf se!"},
+{"who": "H", "mode": "vo", "scene": "win52", "dev": "لائن واپس! آج بھی بچ گئے!", "rom": "Line wapas! Aaj bhi bach gaye!"},
+{"who": "H", "mode": "beat", "scene": "cliff52", "dev": "", "rom": "", "dur": 0.5},
+{"who": "H", "mode": "vo", "scene": "cliff52", "dev": "شام کو نوٹس آیا… ٹھیلے کا پرمٹ کینسل!", "rom": "Shaam ko notice aaya… thele ka permit cancel!"},
+{"who": "H", "mode": "vo", "scene": "cliff52", "dev": "آپ ہوتے تو؟ پولیس یا فراز سے بات؟ ایک یا دو، کمنٹ کرو!", "rom": "Aap hote toh? Police ya Faraz se baat? 1 ya 2, comment karo!"},
+{"who": "H", "mode": "vo", "scene": "cliff52", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]
