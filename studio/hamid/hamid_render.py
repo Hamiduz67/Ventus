@@ -731,7 +731,7 @@ def caption(img, t):
     for y in range(420): bd.line([(0, y), (W, y)], fill=(10, 8, 20, int(min(200, y * 1.2))))
     img.alpha_composite(band, (0, 1420))
     if cur["mode"] == "talk":
-        nm, col = NAMES[cur["who"]]; paste_c(img, pill(nm, 34, col, WHITE), W / 2, 1520, eob((t - cur["start"]) / 0.2))
+        nm, col = META.get("names", {}).get(cur["who"], NAMES[cur["who"]]); col = tuple(col); paste_c(img, pill(nm, 34, col, WHITE), W / 2, 1520, eob((t - cur["start"]) / 0.2))
     parts = [text_img(w["w"].replace('"', "").upper(), "Poppins-Black.ttf", 60, YEL if i == hl else WHITE, 6, INK) for i, w in enumerate(ws)]
     rows, row, rw = [], [], 0
     for p in parts:

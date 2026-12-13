@@ -1,0 +1,17 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook53", "dev": "میرا ٹھیلا اٹھا کے لے گئے!", "rom": "Mera thela utha ke le gaye!"},
+{"who": "M", "mode": "talk", "scene": "hook53", "dev": "[angry] پرمٹ کینسل! ٹھیلا اب کمیٹی کا!", "rom": "Permit cancel! Thela ab committee ka!"},
+{"who": "H", "mode": "vo", "scene": "office53", "dev": "کمیٹی دفتر… اور لمبی لائن!", "rom": "Committee daftar… aur lambi line!"},
+{"who": "L", "mode": "talk", "scene": "office53", "dev": "[whispers] بابو جی، ایک چائے فری… پرمٹ دے دو؟", "rom": "Babu ji, ek chai free… permit de do?"},
+{"who": "M", "mode": "talk", "scene": "office53", "dev": "[angry] رشوت؟ سب کے سامنے؟", "rom": "Rishwat? Sab ke saamne?"},
+{"who": "H", "mode": "vo", "scene": "office53", "dev": "پوری لائن ہنس پڑی… ویڈیو بھی بن گئی!", "rom": "Poori line hans padi… video bhi ban gayi!"},
+{"who": "H", "mode": "beat", "scene": "proof53", "dev": "", "rom": "", "dur": 0.5},
+{"who": "S", "mode": "talk", "scene": "proof53", "dev": "[excited] یہ دیکھیں! رات تین بجے فراز کا آدمی!", "rom": "Yeh dekhein! Raat teen baje Faraz ka aadmi!"},
+{"who": "H", "mode": "vo", "scene": "proof53", "dev": "شکایت والا ایف ٹریڈرز… فراز ہی ہے!", "rom": "Shikayat wala F. Traders… Faraz hi hai!"},
+{"who": "M", "mode": "talk", "scene": "proof53", "dev": "جھوٹی شکایت؟ ہزار روپے دو، ٹھیلا واپس!", "rom": "Jhooti shikayat? Hazaar rupay do, thela wapas!"},
+{"who": "H", "mode": "vo", "scene": "win53", "dev": "ٹھیلا واپس! آج بھی بچ گئے!", "rom": "Thela wapas! Aaj bhi bach gaye!"},
+{"who": "H", "mode": "beat", "scene": "cliff53", "dev": "", "rom": "", "dur": 0.5},
+{"who": "H", "mode": "vo", "scene": "cliff53", "dev": "پر ٹھیلے پر… فراز خود بیٹھا تھا!", "rom": "Par thele par… Faraz khud baitha tha!"},
+{"who": "H", "mode": "vo", "scene": "cliff53", "dev": "آپ ہوتے تو؟ فراز کی بات سنتے یا بھگا دیتے؟ ایک یا دو، کمنٹ کرو!", "rom": "Aap hote toh? Faraz ki baat sunte ya bhaga dete? 1 ya 2, comment karo!"},
+{"who": "H", "mode": "vo", "scene": "cliff53", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
+]
