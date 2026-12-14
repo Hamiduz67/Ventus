@@ -9,6 +9,13 @@ Read SERIES.md first. All paths below are relative to the Ventus repo root. The 
 - Python needs numpy + pillow + ffmpeg (usually present). The Noto Color Emoji font must exist at /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf.
 - If downloads fail with TLS errors, use the proxy CA bundle (~/.ccr/ca-bundle.crt).
 
+## Money-savers (owner, 2026-12-14 — every run, all series)
+- FIRST step of every run: `python3 studio/elevenlabs_budget.py`. Exit 4 = billing problem (past due / open invoice): do not write or render anything,
+  send a PushNotification at once ("pay the ElevenLabs invoice") and stop.
+- Voice bank: tts.py keeps every generated line in `studio/hamid/voice/bank/` (+ index.tsv). Commit new bank files with the episode.
+  Reuse stock lines word-for-word so they cost 0: check index.tsv before writing a script and copy exact texts when they fit.
+  Write the ending as SEPARATE lines: "آپ ہوتے تو؟" / "<A> یا <B>؟" / "ایک یا دو، کمنٹ کرو!" and the win line "آج بھی بچ گئے!" on its own, so only the A/B part is new.
+
 ## A. Daily reel run (2 per day: posts at 18:00 and 20:00 Asia/Dubai)
 > **2026-11-21 one-off:** the 18:00 slot today is already filled by Day 17 (catch-up of the missed 2026-11-20 20:00 reel, approved by the owner). If you are the 2026-11-21 18:00 run: do NOT make or post a reel; check `buffer_post.py status` for Day 16/17 and report only. The 20:00 run makes Day 18 normally. Also see state.json "slot_override".
 > **Owner, 2026-11-19:** the 13:00 slot is gone (13:00 reels got ~80% fewer views than 20:00 ones on Instagram since Day 6). The early slot now posts at

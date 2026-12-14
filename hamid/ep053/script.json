@@ -9,9 +9,12 @@
 {"who": "S", "mode": "talk", "scene": "proof53", "dev": "[excited] یہ دیکھیں! رات تین بجے فراز کا آدمی!", "rom": "Yeh dekhein! Raat teen baje Faraz ka aadmi!"},
 {"who": "H", "mode": "vo", "scene": "proof53", "dev": "شکایت والا ایف ٹریڈرز… فراز ہی ہے!", "rom": "Shikayat wala F. Traders… Faraz hi hai!"},
 {"who": "M", "mode": "talk", "scene": "proof53", "dev": "جھوٹی شکایت؟ ہزار روپے دو، ٹھیلا واپس!", "rom": "Jhooti shikayat? Hazaar rupay do, thela wapas!"},
-{"who": "H", "mode": "vo", "scene": "win53", "dev": "ٹھیلا واپس! آج بھی بچ گئے!", "rom": "Thela wapas! Aaj bhi bach gaye!"},
+{"who": "H", "mode": "vo", "scene": "win53", "dev": "ٹھیلا واپس!", "rom": "Thela wapas!"},
+{"who": "H", "mode": "vo", "scene": "win53", "dev": "آج بھی بچ گئے!", "rom": "Aaj bhi bach gaye!"},
 {"who": "H", "mode": "beat", "scene": "cliff53", "dev": "", "rom": "", "dur": 0.5},
 {"who": "H", "mode": "vo", "scene": "cliff53", "dev": "پر ٹھیلے پر… فراز خود بیٹھا تھا!", "rom": "Par thele par… Faraz khud baitha tha!"},
-{"who": "H", "mode": "vo", "scene": "cliff53", "dev": "آپ ہوتے تو؟ فراز کی بات سنتے یا بھگا دیتے؟ ایک یا دو، کمنٹ کرو!", "rom": "Aap hote toh? Faraz ki baat sunte ya bhaga dete? 1 ya 2, comment karo!"},
+{"who": "H", "mode": "vo", "scene": "cliff53", "dev": "آپ ہوتے تو؟", "rom": "Aap hote toh?"},
+{"who": "H", "mode": "vo", "scene": "cliff53", "dev": "فراز کی بات سنتے یا بھگا دیتے؟", "rom": "Faraz ki baat sunte ya bhaga dete?"},
+{"who": "H", "mode": "vo", "scene": "cliff53", "dev": "ایک یا دو، کمنٹ کرو!", "rom": "1 ya 2, comment karo!"},
 {"who": "H", "mode": "vo", "scene": "cliff53", "outro": true, "dev": "آگے حامد کیا کرے گا؟ فالو کریں، اگلے پارٹ کے لیے!", "rom": "Agay Hamid kya karega? Follow karein, agle part ke liye!"}
 ]

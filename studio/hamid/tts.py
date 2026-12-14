@@ -23,6 +23,11 @@ VOICES = {
 }
 
 lines = json.load(open(f"{D}/script.json")); used = 0
+# Voice bank (2026-12-14): every line ever generated is kept in studio/hamid/voice/bank/ (committed), keyed by voice + exact text.
+# A line whose exact text was voiced before is reused for 0 characters - so stock phrases ("Aaj bhi bach gaye!", "Aap hote toh?",
+# "1 ya 2, comment karo!") are paid for once. Re-renders never need ElevenLabs again.
+import hashlib
+BANK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice", "bank"); os.makedirs(BANK, exist_ok=True)
 OUTRO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice", "outro_hamid.wav")   # shared, already-paid outro hook
 for i, l in enumerate(lines):
     if l.get("mode") == "beat" or os.path.exists(f"{D}/v{i:02d}.wav"): continue   # wordless beats: no voice
@@ -32,11 +37,17 @@ for i, l in enumerate(lines):
     txt = l["dev"] if tags else re.sub(r"\[[^\]]*\]\s*", "", l["dev"]).strip()
     body = {"text": txt, "model_id": model, "language_code": "ur", "voice_settings": {"stability": stab}}
     out = f"{D}/el{i:02d}.mp3"
+    bk = os.path.join(BANK, l["who"] + "_" + hashlib.sha1((vid + "|" + model + "|" + txt).encode()).hexdigest()[:16] + ".mp3")
+    if os.path.exists(bk):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", bk, "-ar", "24000", "-ac", "1", f"{D}/v{i:02d}.wav"], check=True)
+        print("line", i, l["who"], "reused from voice bank (0 chars)"); continue
     r = subprocess.run(["curl", "-sS", "-m", "300", "-X", "POST", "-H", "xi-api-key: " + KEY, "-H", "Content-Type: application/json",
                         "-o", out, "-w", "%{http_code}", "-d", json.dumps(body),
                         f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128"], capture_output=True, text=True)
     if r.stdout != "200":
         print("ERROR line", i, r.stdout, open(out, "rb").read()[:300]); sys.exit(1)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-ar", "24000", "-ac", "1", f"{D}/v{i:02d}.wav"], check=True)
+    subprocess.run(["cp", out, bk], check=True)
+    with open(os.path.join(BANK, "index.tsv"), "a") as f: f.write(f"{os.path.basename(bk)}\t{l['who']}\t{txt}\n")
     used += len(txt); print("line", i, l["who"], "ok")
 print("characters used:", used)
