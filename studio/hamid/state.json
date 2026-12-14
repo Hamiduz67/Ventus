@@ -817,7 +817,7 @@
  "pending": {
   "day": 53,
   "title": "Thela Zabt",
-  "status": "script ready (hamid/ep053), NOT voiced/posted",
-  "reason": "2026-12-13 run: ElevenLabs returned 401 payment_required (subscription past_due, open invoice). Next run: reuse hamid/ep053/script.json + meta.json (436 chars), add scenes hook53/office53/proof53/win53/cliff53 to hamid_render.py."
+  "status": "script ready + all 16 voice lines generated 2026-12-14 with the new ElevenLabs account (433 chars) and saved in studio/hamid/voice/bank: tts.py reuses them for 0 chars. NOT rendered/posted yet.",
+  "reason": "2026-12-13 run: ElevenLabs returned 401 payment_required (subscription past_due, open invoice). Next run: reuse hamid/ep053/script.json + meta.json (436 chars), add scenes hook53/office53/proof53/win53/cliff53 to hamid_render.py. Fixed 2026-12-14: owner moved to a new paid ElevenLabs Starter account (same voice IDs work)."
  }
 }
