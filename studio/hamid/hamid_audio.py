@@ -36,6 +36,10 @@ _DAY = json.load(open(f"{D}/meta.json")).get("day", 0) if os.path.exists(f"{D}/m
 VOICE_LED = _DAY >= 13
 if VOICE_LED:
     BEAT_MAX = 0.6; SCENE_GAP = 0.04
+# Story-telling pace (owner, 2026-12-14: "tell it like a story, sound human"): meta.json may set "voice_tempo", "gap" (s after
+# every line) and "tail" (s held on the last frame) so a relaxed, personal narration isn't rushed. Defaults keep the old pace.
+_M0 = json.load(open(f"{D}/meta.json")) if os.path.exists(f"{D}/meta.json") else {}
+VOICE_TEMPO = float(_M0.get("voice_tempo", VOICE_TEMPO)); GAP = float(_M0.get("gap", GAP))
 t = INTRO; tl = []; clips = []
 prev_scene = None
 for i, l in enumerate(lines):
@@ -52,7 +56,7 @@ for i, l in enumerate(lines):
     tl.append({**l, "start": t, "end": t + d, "words": rw})
     clips.append((t, v, l["who"], l.get("mode")))
     t += d + GAP; prev_scene = l["scene"]
-TOTAL = t + (0.8 if VOICE_LED else 1.2)
+TOTAL = t + float(_M0.get("tail", 0.8 if VOICE_LED else 1.2))
 if VOICE_LED:
     _beats = [i for i, l in enumerate(lines) if l.get("mode") == "beat"]
     _errs = []

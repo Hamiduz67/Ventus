@@ -11713,9 +11713,9 @@ def faraz_torso49():
 _torso0_49 = torso
 def torso(who):
     return faraz_torso49() if (who == "J" and FARAZ_ON[0]) else _torso0_49(who)
-def draw_faraz(img, x, y, t, mood="n", sc=0.8, arms=(-15, 15)):
+def draw_faraz(img, x, y, t, mood="n", sc=0.8, arms=(-15, 15), hold=None):
     FARAZ_ON[0] = True
-    try: draw_char(img, "J", x, y, t, mood, sc, arms=arms)
+    try: draw_char(img, "J", x, y, t, mood, sc, arms=arms, hold=hold)
     finally: FARAZ_ON[0] = False
 
 @lru_cache(None)
@@ -12494,6 +12494,174 @@ def sc_cliff52(img, t, lt):
 
 SC.update({"hook52": sc_hook52, "sugar52": sc_sugar52, "family52": sc_family52, "cctv52": sc_cctv52, "win52": sc_win52, "cliff52": sc_cliff52})
 
+# ======================= Day 53: Thela Gaya (owner's script 2026-12-14, told by Hamid as a story: the committee took the thela at dawn;
+# the babu didn't even look up - "Hazaar rupay jurmana, warna thela bhool jao"; Hamid paid Rs 1,000 of the Rs 1,200 meant for Ammi (Rs 200);
+# Sadia: "Pagal ho? Ghar kya bhejoge?"; at the godaam Faraz sat next to the thela drinking chai - "Baith Hamid. Baat karni hai.";
+# viewer question 1 = sunte / 2 = bhaga dete. No outro line, no follow card.)
+def empty_spot53(img, x, y, k=1.0):
+    """Where the thela stood: a dashed chalk outline + tyre tracks leading off-screen."""
+    d = ImageDraw.Draw(img); a = int(255 * k)
+    for j in range(14):
+        x0 = x - 230 + j * 34; d.line([(x0, y - 20), (x0 + 18, y - 20)], fill=(250, 250, 240, a), width=7)
+        d.line([(x0, y + 80), (x0 + 18, y + 80)], fill=(250, 250, 240, a), width=7)
+    for yy in (y - 20, y + 80):
+        pass
+    d.line([(x - 230, y - 20), (x - 230, y + 80)], fill=(250, 250, 240, a), width=7); d.line([(x + 240, y - 20), (x + 240, y + 80)], fill=(250, 250, 240, a), width=7)
+    for j in range(9):
+        tx = x + 260 + j * 70
+        d.rectangle([tx, y + 40, tx + 40, y + 52], fill=(70, 60, 55)); d.rectangle([tx + 20, y + 100, tx + 60, y + 112], fill=(70, 60, 55))
+def truck_thela53(img, x, y, t, sc=0.8):
+    """Committee pickup driving off with Hamid's thela on its back."""
+    paste_c(img, thela_img(False, kettle=False), x - 40 * sc, y - 190 * sc, sc * 0.72, rot=-6)
+    tr = committee_truck(); tr = tr.resize((int(tr.width * sc), int(tr.height * sc)), Image.LANCZOS)
+    paste_c(img, tr, x, y, 1.0)
+    fl = (t * 3) % 1 < 0.5
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([x + 120 * sc - 120, y - 130 * sc - 120, x + 120 * sc + 120, y - 130 * sc + 120], fill=((255, 120, 30, 110) if fl else (230, 40, 50, 90)))
+    img.alpha_composite(g.filter(ImageFilter.GaussianBlur(40)))
+@lru_cache(None)
+def akhbar53():
+    """Plain newspaper the babu hides behind (original, no real masthead)."""
+    c = Image.new("RGBA", (360, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+    d.rectangle([0, 0, 359, 259], fill=(238, 234, 222), outline=INK, width=5); d.line([(180, 0), (180, 259)], fill=(170, 165, 150), width=3)
+    d.text((90, 32), "KHABREN", font=fnt("Anton-Regular.ttf", 36), fill=INK, anchor="mm")
+    for k in range(7):
+        d.line([(16, 70 + k * 26), (164, 70 + k * 26)], fill=(160, 160, 165), width=6); d.line([(196, 30 + k * 30), (344, 30 + k * 30)], fill=(160, 160, 165), width=6)
+    return c
+def hold_notes1200(img, x, y, sc): paste_c(img, notes_img("1,200", 220), x + 130 * sc, y + 200 * sc, sc * 0.9, rot=-8)
+def hold_notes200_53(img, x, y, sc): paste_c(img, notes_img(200, 180), x + 140 * sc, y + 200 * sc, sc * 0.75, rot=-12)
+def hold_chai_l53(img, x, y, sc): paste_c(img, cup_img(), x - 236 * sc, y - 70 * sc, sc * 0.9, rot=8); steam(img, x - 236 * sc, y - 130 * sc, T_NOW[0], 2, 0.4 * sc)
+def stool53(img, x, y, sc=1.0):
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([x - 110 * sc, y - 20 * sc, x + 110 * sc, y + 20 * sc], radius=int(14 * sc), fill=(60, 110, 200), outline=INK, width=6)
+    for sx in (-1, 1): d.line([(x + sx * 80 * sc, y + 20 * sc), (x + sx * 110 * sc, y + 190 * sc)], fill=(50, 90, 170), width=int(16 * sc))
+
+def sc_hook53(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("day"))
+    (h0,) = L("hook53")
+    img.alpha_composite(Image.new("RGBA", (W, H), (255, 220, 170, 40)))   # early-morning light
+    empty_spot53(img, 600, 1290)
+    gt = word_t(h0, "gaya", h0["start"] + 2.6); ct = word_t(h0, "committee", h0["start"] + 3.2)
+    tx = lerp(700, 1500, eio((t - 0.3) / 4.0))
+    truck_thela53(img, tx, 1180, t, 0.78)
+    draw_char(img, "H", 260, 1060, t, "shock" if t > gt - 0.3 else "n", 0.86, arms=(-20, -150) if t > gt - 0.3 else (-20, 20))
+    if t > HOOK_LEN - 0.2:
+        paste_c(img, pill("SUBAH 6 BAJE", 50, WHITE, INK), W / 2, 520, eob((t - HOOK_LEN + 0.2) / 0.2), rot=-3)
+    if t > gt - 0.1:
+        paste_c(img, glow_text("THELA GAYA!", "Anton-Regular.ttf", 140, YEL, (230, 60, 70)), W / 2, 670, eob((t - gt + 0.1) / 0.2), rot=-4 + 2 * math.sin(t * 18))
+    if t > ct - 0.1:
+        paste_c(img, pill("COMMITTEE WALE LE GAYE", 50, RED, WHITE), W / 2, 820, eob((t - ct + 0.1) / 0.2), rot=2)
+        paste_c(img, emoji("😨", 100), 900, 960, eob((t - ct) / 0.25))
+
+def sc_office53(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_committee())
+    h1, m2 = L("office53")
+    draw_char(img, "M", 710, 700, t, "n" if t < m2["start"] else "det", 0.62, arms=(-20, 20))
+    if t < m2["start"] + 0.2:   # nose in the newspaper: doesn't even look up
+        paste_c(img, akhbar53(), 710, 640 + 10 * math.sin(t * 2), 1.0, rot=-2)
+    khirki_bars(img)
+    draw_char(img, "H", 230, 1200, t, "sad" if t < m2["start"] else "shock", 0.74, arms=(-20, 20))
+    if t < m2["start"]:
+        k = t - h1["start"]
+        paste_c(img, pill("COMMITTEE DAFTAR", 54, WHITE, INK), W / 2, 170, eob(k / 0.2), rot=-3)
+        dt_ = word_t(h1, "dekha", h1["start"] + 1.8)
+        if t > dt_ - 0.1:
+            paste_c(img, glow_text("DEKHA BHI NAHI…", "Anton-Regular.ttf", 104, WHITE, (90, 160, 255)), W / 2, 300, eob((t - dt_ + 0.1) / 0.2), rot=-3)
+            paste_c(img, emoji("🙄", 100), 960, 420, eob((t - dt_) / 0.25))
+    else:
+        k = t - m2["start"]
+        stamp(img, "Rs 1,000 JURMANA", W / 2, 260, k, RED, -5, 110)
+        wt = word_t(m2, "warna", m2["start"] + 1.6)
+        if t > wt - 0.1:
+            paste_c(img, pill("WARNA THELA BHOOL JAO!", 52, INK, WHITE), W / 2, 1000, eob((t - wt + 0.1) / 0.2), rot=2)
+
+def sc_pay53(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_committee())
+    (h3,) = L("pay53")
+    at = word_t(h3, "ammi", h3["start"] + 1.6); dt_ = word_t(h3, "de", h3["start"] + 3.0)
+    draw_char(img, "M", 710, 700, t, "happy" if t > dt_ else "det", 0.62, arms=(-20, 20))
+    khirki_bars(img)
+    if t > dt_ - 0.1:   # notes slide through the khirki
+        k = eo((t - dt_ + 0.1) / 0.5)
+        paste_c(img, notes_img(1000, 200), lerp(430, 710, k), lerp(1100, 880, k), 0.9 * (1 - 0.3 * k), rot=-8)
+    draw_char(img, "H", 230, 1200, t, "sad", 0.74, arms=(-20, 110), hold=hold_notes1200 if t < dt_ - 0.1 else hold_notes200_53)
+    k = t - h3["start"]
+    paste_c(img, pill("JEB MEIN: Rs 1,200", 56, WHITE, GRN), W / 2, 190, eob(k / 0.2), rot=-3)
+    if t > at - 0.1:
+        paste_c(img, pill("AMMI KO BHEJNE THE…", 50, (230, 90, 140), WHITE), W / 2, 330, eob((t - at + 0.1) / 0.2), rot=2)
+        paste_c(img, emoji("🏠", 90), 930, 330, eob((t - at) / 0.25))
+    if t > dt_ - 0.1:
+        paste_c(img, glow_text("DE DIYE.", "Anton-Regular.ttf", 130, YEL, (230, 60, 70)), W / 2, 1010, eob((t - dt_ + 0.1) / 0.2), rot=-4)
+
+def sc_sadia53(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_rauf("day"))
+    s4, h5 = L("sadia53")
+    empty_spot53(img, 560, 1300, 0.7)
+    draw_char(img, "S", 790, 1080, t, "shock" if t < h5["start"] else "sad", 0.78, arms=(-150, -150) if t < h5["start"] else (-20, 20))
+    draw_char(img, "H", 260, 1070, t, "n" if t < h5["start"] else "happy", 0.8, arms=(-20, 20) if t < h5["start"] else (-150, 20), hold=hold_notes200_53 if t < h5["start"] else None)
+    if t < h5["start"]:
+        k = t - s4["start"]
+        paste_c(img, pill("SADIA • CHAI PARTNER", 40, WHITE, (200, 60, 120)), 740, 200, eob(k / 0.2), rot=3)
+        paste_c(img, bubble([("PAGAL HO?", RED), ("GHAR KYA BHEJOGE?", INK)], 54, tail="right"), 600, 420, eob((k - 0.1) / 0.2))
+        paste_c(img, emoji("😟", 100), 980, 610, eob((k - 0.4) / 0.25))
+    else:
+        k = t - h5["start"]
+        paste_c(img, bubble([("DEKH LENGE YAAR.", INK)], 54, tail="left"), 420, 360, eob(k / 0.2))
+        pt = word_t(h5, "thela", h5["start"] + 1.4)
+        if t > pt - 0.1:
+            paste_c(img, pill("THELA HOGA TOH PAISE BHI AAYENGE", 40, YEL, INK), W / 2, 560, eob((t - pt + 0.1) / 0.2), rot=-2)
+            paste_c(img, emoji("🤞", 90), 920, 700, eob((t - pt) / 0.25))
+
+def sc_yard53(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_godown())
+    bt, h6, h7 = L("yard53")
+    paste_c(img, thela_img(False), 640, 1180, 0.8, rot=2)   # Hamid's thela, outside the fence
+    fm = "happy" if t >= h7["start"] else "det"
+    sip = t >= h6["start"] - 0.2 and t < h7["start"] + 0.6
+    draw_faraz(img, 880, 1130, t, fm, 0.74, arms=(-150, 20) if sip else ((-20, 20) if t < h7["start"] else (-150, 20)), hold=hold_chai_l53 if sip else None)
+    stool53(img, 880, 1330, 0.85)
+    draw_char(img, "H", 230, 1080, t, "shock" if t < h7["start"] else "det", 0.8, arms=(-20, 20))
+    if t < h6["start"]:
+        stamp(img, "GODAAM…", W / 2, 260, t - bt["start"], INK, -6, 130)
+    elif t < h7["start"]:
+        k = t - h6["start"]
+        ft = word_t(h6, "faraz", h6["start"] + 1.8)
+        if t > ft - 0.1:
+            paste_c(img, glow_text("FARAZ!", "Anton-Regular.ttf", 170, YEL, (230, 60, 70)), W / 2, 280, eob((t - ft + 0.1) / 0.2), rot=-4 + 2 * math.sin(t * 18))
+            paste_c(img, emoji("☕", 100), 960, 520, eob((t - ft) / 0.25))
+            paste_c(img, pill("MERE THELE KE PAAS…", 44, WHITE, INK), W / 2, 440, eob((t - ft - 0.3) / 0.2), rot=2)
+    else:
+        k = t - h7["start"]
+        paste_c(img, pill("FARAZ • MUSKURA RAHA THA", 40, WHITE, (20, 20, 26)), 720, 200, eob(k / 0.2), rot=3)
+        bt2 = word_t(h7, "baith", h7["start"] + 1.4)
+        if t > bt2 - 0.1:
+            paste_c(img, bubble([("BAITH HAMID.", INK), ("BAAT KARNI HAI.", RED)], 58, tail="right"), 600, 420, eob((t - bt2 + 0.1) / 0.2))
+            paste_c(img, emoji("😏", 100), 980, 620, eob((t - bt2) / 0.25))
+
+def sc_cliff53(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_godown())
+    h8, h9, h10 = L("cliff53")
+    paste_c(img, thela_img(False), 640, 1180, 0.8, rot=2)
+    draw_faraz(img, 880, 1130, t, "happy", 0.74, arms=(-20, 20))
+    stool53(img, 880, 1330, 0.85)
+    draw_char(img, "H", 230, 1080, t, "det", 0.8, arms=(-20, 20))
+    k = t - h8["start"]
+    img.alpha_composite(Image.new("RGBA", (W, H), (8, 6, 20, int(150 * eo(k / 0.3)))))
+    paste_c(img, glow_text("AAP HOTE TOH?", "Anton-Regular.ttf", 120, WHITE, (90, 160, 255)), W / 2, 330, eob(k / 0.2), rot=-3)
+    a_ = word_t(h9, "sunte", h9["start"] + 0.1); b_ = word_t(h9, "bhaga", h9["start"] + 1.0)
+    if t > a_ - 0.1: paste_c(img, pill("1  SUNTE", 76, (40, 60, 120), WHITE), W / 2, 560, eob((t - a_ + 0.1) / 0.2), rot=-2)
+    if t > b_ - 0.1: paste_c(img, pill("2  BHAGA DETE", 76, RED, WHITE), W / 2, 730, eob((t - b_ + 0.1) / 0.2), rot=2)
+    if t > h10["start"] - 0.1:
+        paste_c(img, pill("COMMENT KARO!", 58, YEL, INK), W / 2, 900, eob((t - h10["start"] + 0.1) / 0.2) * (1 + 0.05 * math.sin(t * 8)))
+        paste_c(img, emoji("👇", 100), W / 2, 1040, eob((t - h10["start"] - 0.2) / 0.25) * (1 + 0.08 * math.sin(t * 10)))
+
+SC.update({"hook53": sc_hook53, "office53": sc_office53, "pay53": sc_pay53, "sadia53": sc_sadia53, "yard53": sc_yard53, "cliff53": sc_cliff53})
+
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.
 # First ~1.5 s: white flash, screen shake, rotating burst behind a slammed-in headline (+ boom/whoosh sting in hamid_audio.py).
@@ -12518,6 +12686,8 @@ def hook_fx(img, t):
     if hk.get("emoji"): paste_c(img, emoji(hk["emoji"], 220), W / 2, 560, eob((t - 0.1) / 0.2) * out, rot=-10 + 6 * math.sin(t * 9))
     paste_c(img, fit_text(hk["text"], 190, YEL, (230, 60, 70), 980), cx, cy, sc * out, rot=-4, alpha=max(0.0, min(1.0, out)))
     if hk.get("sub"): paste_c(img, pill(hk["sub"], 58, RED, WHITE), cx, cy + 190, eob((t - 0.3) / 0.2) * out, rot=3)
+    if hk.get("face"):   # meta hook "face": true - Hamid's big shocked face under the headline
+        hd = head("H", "wide", 3, "up"); paste_c(img, hd, W / 2, cy + 470, 1.15 * (0.9 + 0.1 * eob(t / 0.2)), rot=-4 + 3 * math.sin(t * 9))
     if t < 0.09: img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(255 * (1 - t / 0.09)))))
     return img
 

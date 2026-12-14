@@ -1,1 +1,6 @@
-{"day": 53, "city": "Karachi", "money": 200, "money_start": 1200, "title": "Thela Zabt", "diary_follow": false, "min_len": 30, "max_len": 45, "names": {"M": ["COMMITTEE BABU", [40, 60, 120]]}, "hook": {"text": "THELA UTHA LIYA?!", "emoji": "🚚", "sub": "PERMIT CANCEL"}, "thumb": {"t": 3.0, "l1": "THELA UTHA LIYA", "l2": "AB KYA KAREGA?", "emoji": "🚚", "tag": "PERMIT CANCEL", "mood": "shock"}, "money_steps": [[10, 200, 0.5]]}
+{"day": 53, "city": "Karachi", "money": 200, "money_start": 1200, "title": "Thela Gaya", "diary_follow": false,
+ "min_len": 40, "max_len": 60, "voice_tempo": 1.0, "gap": 0.5, "tail": 2.0,
+ "names": {"M": ["COMMITTEE BABU", [40, 60, 120]]},
+ "hook": {"text": "THELA GAYA!", "emoji": "🚚", "sub": "COMMITTEE LE GAYI", "face": true},
+ "thumb": {"t": 30.0, "l1": "THELA GAYA…", "l2": "AB FARAZ?!", "emoji": "☕", "tag": "Rs 1,000", "mood": "shock"},
+ "money_steps": [[3, 200, 2.9]]}
