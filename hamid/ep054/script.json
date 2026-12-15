@@ -1,0 +1,86 @@
+[
+{
+"who": "H",
+"mode": "vo",
+"scene": "hook54",
+"dev": "میں بیٹھ گیا۔ پتا نہیں کیوں۔ شاید تھک گیا تھا۔",
+"rom": "Main baith gaya. Pata nahi kyun. Shayad thak gaya tha."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "deal54",
+"dev": "فراز بولا، ٹھیلا مجھے بیچ دے، ورنہ روز اٹھواؤں گا۔",
+"rom": "Faraz bola, thela mujhe bech de, warna roz uthwaunga."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "deal54",
+"dev": "میں نے کہا، چائے پی لے فراز، آج آخری فری ہے۔ اور اٹھ گیا۔",
+"rom": "Maine kaha, \"Chai pi le Faraz, aaj aakhri free hai.\" Aur uth gaya."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "video54",
+"dev": "مجھے خبر ہی نہیں تھی کہ سعدیہ ویڈیو بنا رہی تھی۔",
+"rom": "Mujhe khabar hi nahi thi ke Sadia video bana rahi thi."
+},
+{
+"who": "S",
+"mode": "talk",
+"scene": "video54",
+"dev": "[excited] حامد! دیکھو! دس لاکھ لوگ دیکھ چکے!",
+"rom": "Hamid! Dekho! Das lakh log dekh chuke!"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "line54",
+"dev": "شام کو ٹھیلے پہ اتنی لائن تھی۔ اور لائن میں سیٹھ رؤف کھڑا تھا۔",
+"rom": "Shaam ko thele pe itni line thi. Aur line mein Seth Rauf khada tha."
+},
+{
+"who": "R",
+"mode": "talk",
+"scene": "rauf54",
+"dev": "[softly] بیس سال پہلے میرا بھی ٹھیلا اٹھا تھا۔ میرے ساتھ کوئی نہیں تھا۔",
+"rom": "Bees saal pehle mera bhi thela utha tha. Mere saath koi nahi tha."
+},
+{
+"who": "R",
+"mode": "talk",
+"scene": "rauf54",
+"dev": "یہ پانچ لاکھ رکھ۔ دکان کھول۔",
+"rom": "Yeh paanch lakh rakh. Dukaan khol."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "check54",
+"dev": "چیک پکڑا تو ہاتھ کانپ رہے تھے۔",
+"rom": "Check pakda toh haath kaanp rahe the."
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff54",
+"dev": "آپ ہوتے تو؟",
+"rom": "Aap hote toh?"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff54",
+"dev": "سیٹھ کو پارٹنر بناتے، یا ادھار سمجھ کے لوٹاتے؟",
+"rom": "Seth ko partner banate, ya udhaar samajh ke lautate?"
+},
+{
+"who": "H",
+"mode": "vo",
+"scene": "cliff54",
+"dev": "ایک یا دو؟",
+"rom": "1 ya 2."
+}
+]
