@@ -3,10 +3,15 @@ Channel: https://www.youtube.com/channel/UCKZZDdP5gzHI2odbgSxiFFw . One new reel
 
 ## Steps
 1. Read state.json. Run `tools/buffer_road.py list`. If a post is already scheduled or sent for today, stop. Never post twice.
-2. Check Blender responds (get_objects_summary). If not, wait 5 min and retry 3 times, then report and stop. Do not post an old video.
+2. Windows opens Blender at 08:40 (daily_start.blend) and the MCP add-on auto-starts its server. Check it responds (get_objects_summary).
+   If not, wait 5 min and retry 3 times, then report and stop. Do not post an old video.
 3. Pick the next unused topic below. Check every technical fact before writing it.
 4. Script: simple Hindi/Urdu, max about 380 characters (30-35 s). Hook in the first 2 seconds, end asking to follow and comment.
-5. Voice: edge-tts ur-PK-AsadNeural --rate=+5% (pip install edge-tts; SSL_CERT_FILE=~/.ccr/ca-bundle.crt, --proxy "$HTTPS_PROXY"). Use ElevenLabs only if the task prompt says the owner approved it.
+5. Voice: ElevenLabs Rudransh (owner, 2026-12-16): `tools/tts_road.py epNNN_slug "<Urdu script>"`, then atempo=1.1 in the mux.
+   Keep every file: commit voice_bank/ and copy mp3+txt to D:\Claude Videos\Road Layers\voice_bank\.
+   voice_bank/spare_*.mp3 are the emergency stock: use them only if ElevenLabs fails (credits or billing), and tell the owner.
+   When the stock is gone and ElevenLabs still fails, use edge-tts ur-PK-AsadNeural (--rate=+5%, SSL_CERT_FILE=~/.ccr/ca-bundle.crt, --proxy "$HTTPS_PROXY").
+   The Hamid series shares these credits; run ../studio/elevenlabs_budget.py each day and warn under 5000.
 6. Blender: NEW scene named EPnnn in the running session. Never open, close or overwrite the owner's files or other scenes.
    720x1280, 24 fps, EEVEE, camera lens 70. Style reference: scene Road_Layers in D:\Claude Videos\Road Layers\road_layers_v4.blend (read via bpy.data.libraries).
    White + yellow title on a plate, Roman-script captions synced to the voice, objects drop/build in step by step, finished result shown first, follow card at the end.
@@ -21,7 +26,14 @@ Channel: https://www.youtube.com/channel/UCKZZDdP5gzHI2odbgSxiFFw . One new reel
     Title under 100 chars, curiosity hook, ends #shorts. Description: 2 lines + comment question + 6-8 hashtags:
     3-5 topic tags plus 1-2 rotating from #viral #trending #howitsmade #facts. No unrelated people, news or brand tags.
 12. Update state.json, commit, push. Report to the owner: topic, post time, anything that failed.
-Saturday: add a short review (public view and subscriber counts of the channel) and say what to change in hooks or topics.
+13. When the video is saved and scheduled, stop the MCP server: find the add-on's stop operator in bpy.ops (names containing mcp) and call it
+    through bpy.app.timers.register(..., first_interval=3) so the reply still returns. Do not quit Blender or save over the owner's files.
+
+## Daily analysis (every run, before picking the topic)
+Open YouTube Studio for the channel in the built-in browser (already signed in) and read per video: views, stayed to watch vs swiped away,
+average view duration, subscribers gained. Add them to analytics.md with the date. Change one thing at a time (hook, length, topic, post time)
+based on the numbers; the owner gave you full say over topics and format. From 12 videos on, if stayed-to-watch is under 55%, change the format.
+Saturday: send the owner a short honest week report with numbers against the 1000-subscriber goal (end of January 2027).
 
 ## Rules
 No employer drawings, footage or project names. No copyrighted music or characters. No AI badge in Buffer (animated content), but never claim the voice is human.
