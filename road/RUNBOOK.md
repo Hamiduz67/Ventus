@@ -26,7 +26,7 @@ Channel: https://www.youtube.com/channel/UCKZZDdP5gzHI2odbgSxiFFw . One new reel
     Title under 100 chars, curiosity hook, ends #shorts. Description: 2 lines + comment question + 6-8 hashtags:
     3-5 topic tags plus 1-2 rotating from #viral #trending #howitsmade #facts. No unrelated people, news or brand tags.
 12. Update state.json, commit, push. Report to the owner: topic, post time, anything that failed.
-13. When the video is saved and scheduled, stop the MCP server: find the add-on's stop operator in bpy.ops (names containing mcp) and call it
+13. When the video is saved and scheduled, stop the MCP server: call bpy.ops.blmcp.server_stop
     through bpy.app.timers.register(..., first_interval=3) so the reply still returns. Do not quit Blender or save over the owner's files.
 
 ## Daily analysis (every run, before picking the topic)
