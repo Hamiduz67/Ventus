@@ -1,0 +1,13 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook55", "dev": "دکان ملی، کالج کے بالکل سامنے۔", "rom": "Dukaan mili college ke bilkul saamne."},
+{"who": "H", "mode": "vo", "scene": "board55", "dev": "رات کو بلال نے بورڈ پینٹ کیا۔ حامد چائے کی جگہ لکھ دیا، حامد چاۓ۔", "rom": "Raat ko Bilal ne board paint kiya. \"Hamid Chai\" ki jagah likh diya \"Hamid Chae\"."},
+{"who": "L", "mode": "talk", "scene": "board55", "dev": "[excited] یار، یہ سٹائل ہے!", "rom": "Yaar, yeh style hai!"},
+{"who": "H", "mode": "vo", "scene": "shutter55", "dev": "صبح شٹر اٹھاتے ہوئے ڈر لگ رہا تھا۔ کوئی آئے گا بھی؟", "rom": "Subah shutter uthate hue dar lag raha tha. Koi aayega bhi?"},
+{"who": "H", "mode": "vo", "scene": "line55", "dev": "لائن سڑک کے پار تک تھی۔", "rom": "Line sadak ke paar tak thi."},
+{"who": "H", "mode": "vo", "scene": "vcall55", "dev": "رات کو امی کو ویڈیو کال پہ دکان دکھائی۔", "rom": "Raat ko Ammi ko video call pe dukaan dikhayi."},
+{"who": "A", "mode": "talk", "scene": "vcall55", "dev": "[warmly] اچھا ہے بیٹا۔ تو نے کھانا کھایا؟", "rom": "Achha hai beta. Tune khaana khaya?"},
+{"who": "H", "mode": "vo", "scene": "sale55", "dev": "پورے ہفتے میں دو لاکھ کی سیل، اور امی کو بس میرے کھانے کی فکر۔", "rom": "Poore hafte mein do lakh ki sale, aur Ammi ko bas mere khaane ki fikar."},
+{"who": "H", "mode": "vo", "scene": "cliff55", "dev": "آپ ہوتے تو؟", "rom": "Aap hote toh?"},
+{"who": "H", "mode": "vo", "scene": "cliff55", "dev": "پہلی کمائی گھر بھیجتے، یا دوسری دکان کھولتے؟", "rom": "Pehli kamai ghar bhejte, ya doosri dukaan kholte?"},
+{"who": "H", "mode": "vo", "scene": "cliff55", "dev": "ایک یا دو؟", "rom": "1 ya 2."}
+]
