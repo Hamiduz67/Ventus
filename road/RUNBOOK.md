@@ -39,6 +39,7 @@ Saturday: send the owner a short honest week report with numbers against the 100
 No employer drawings, footage or project names. No copyrighted music or characters. No AI badge in Buffer (animated content), but never claim the voice is human.
 
 ## Topics (in order)
+The first six (camber to expansion joint) are reserved for the emergency voice stock: skip them while ElevenLabs works.
 Road camber kyun hota hai; Speed breaker kaise banta hai; Road ke neeche pipes; Manhole gol kyun; Compaction test kya hai;
 Bridge ke expansion joint; Building ki foundation; Concrete mein sariya kyun; Curing kyun zaroori; Slump test;
 Pillar kaise banta hai; Slab casting; Retaining wall; Storm drain; Kerb stone; Road markings raat mein kyun chamakti hain;
