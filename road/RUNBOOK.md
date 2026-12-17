@@ -19,7 +19,7 @@ Channel: https://www.youtube.com/channel/UCKZZDdP5gzHI2odbgSxiFFw . One new reel
    image_settings.media_type 'VIDEO' then file_format FFMPEG; 'IMAGE'/PNG for test stills. Render stills and look at them before the full render.
 7. Save everything to D:\Claude Videos\Road Layers\epNNN\ (C: is nearly full).
 8. Music: `python3 tools/music.py <seconds>` writes music.wav. Mux with ffmpeg: voice loudnorm I=-14 TP=-1.5, apad=whole_dur=<seconds> (plain apad hangs),
-   music loudnorm I=-30, amix duration=first normalize=0, alimiter limit=0.84, aac 160k, video copied.
+   music loudnorm I=-30, amix duration=first normalize=0, alimiter limit=0.84:level=0, aac 160k, video copied.
 9. Check: ffprobe duration and audio, contact sheet of 12 frames, spelling in every caption. Fix before posting.
 10. Commit road/epNNN/<name>.mp4 to the public repo (never keys), use the raw.githubusercontent.com URL.
 11. Schedule today, Dubai time (Buffer slots): Wed 20:38, Thu 19:52, Fri 18:42, Sat 19:19, Mon/Tue 19:30.
