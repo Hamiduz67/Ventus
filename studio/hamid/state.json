@@ -797,7 +797,7 @@
    "day": 55,
    "title": "Pehli Dukaan",
    "file": "hamid/ep055/Hamid_Day55.mp4",
-   "posted_at": "2026-12-16 20:00 Asia/Dubai (scheduled)",
+   "posted_at": "2026-12-16 20:00 Asia/Dubai (Instagram + TikTok); YouTube 2026-12-17 08:52 Asia/Dubai",
    "money_end": 700000,
    "buffer_ids": {
     "youtube": "6b2286c1031c11e150502f89",
@@ -806,7 +806,7 @@
    },
    "elevenlabs_chars": 382,
    "length_s": 41.2,
-   "note": "Scheduled through the Buffer MCP connector: the Buffer API key in the task prompt was rejected (UNAUTHENTICATED)."
+   "note": "Scheduled through the Buffer MCP connector: the Buffer API key in the task prompt was rejected (UNAUTHENTICATED). YouTube failed at 20:00 ('daily posting limit for this channel has been reached'); republished with shareNow on 2026-12-17 08:52 Dubai, sent: https://www.youtube.com/watch?v=gh5fwelSPiI"
   }
  ],
  "weekly": [
