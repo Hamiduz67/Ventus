@@ -13065,6 +13065,168 @@ def sc_cliff55(img, t, lt):
 
 SC.update({"hook55": sc_hook55, "board55": sc_board55, "shutter55": sc_shutter55, "line55": sc_line55, "vcall55": sc_vcall55, "sale55": sc_sale55, "cliff55": sc_cliff55})
 
+# ======================= DAY 56: Naqli Branch (owner's story script) - an angry customer blames "your other branch"; the fake
+# "HAMID CHAI" shop (same name + colour, Faraz inside); Sadia: "is baar chhodna mat"; camera video + old complaint at the thana;
+# Faraz led away: "Tu haarta kyun nahi?" - "Haara tha yaar. Bahut baar." Viewer question: 1 = maaf karte / 2 = andar rehne dete.
+def counter56(img, x0=110, x1=890, y0=1000, y1=1200):
+    """Front counter of a shop_img55 placed at (W/2, 820), redrawn over whoever stands 'inside'."""
+    d = ImageDraw.Draw(img)
+    d.rectangle([x0, y0, x1, y0 + 40], fill=(130, 85, 45), outline=INK, width=6)
+    d.rectangle([x0 + 20, y0 + 40, x1 - 20, y1], fill=(170, 115, 65), outline=INK, width=6)
+    for x in range(x0 + 80, x1 - 20, 90): d.line([(x, y0 + 44), (x, y1)], fill=(140, 92, 50), width=4)
+def hold_belly56(img, x, y, sc):
+    paste_c(img, emoji("🤢", 70), x + 120 * sc, y - 330 * sc, sc, rot=8 * math.sin(T_NOW[0] * 9))
+def hold_cuffs56(img, x, y, sc):
+    paste_c(img, emoji("🔗", 70), x, y + 60 * sc, sc, rot=10 * math.sin(T_NOW[0] * 6))
+@lru_cache(None)
+def cam_card56():
+    """Phone showing camera footage of the fake shop (Faraz behind the HAMID CHAI board)."""
+    w_, h_ = 480, 640
+    fr = Image.new("RGBA", (w_, h_), (0, 0, 0, 0)); d = ImageDraw.Draw(fr)
+    d.rounded_rectangle([0, 0, w_ - 1, h_ - 1], radius=46, fill=(25, 25, 32), outline=INK, width=8)
+    scr = grad((80, 90, 100), (40, 45, 55), h_ - 150).crop((0, 0, w_ - 60, h_ - 150))
+    sh = shop_img55("HAMID CHAI", 1.0, True, False); r = (scr.width - 20) / sh.width
+    sh = sh.resize((int(sh.width * r), int(sh.height * r)), Image.LANCZOS); scr.alpha_composite(sh, (10, scr.height - 20 - sh.height))
+    sd = ImageDraw.Draw(scr)
+    sd.rounded_rectangle([14, 14, 150, 60], radius=10, fill=(230, 30, 40)); sd.text((82, 37), "● REC", font=fnt("Poppins-Black.ttf", 26), fill=WHITE, anchor="mm")
+    sd.text((scr.width - 16, 37), "CAM 2", font=fnt("Poppins-Black.ttf", 24), fill=WHITE, anchor="rm")
+    fr.alpha_composite(scr, (30, 90))
+    d.text((w_ / 2, 50), "CAMERA • VIDEO", font=fnt("Poppins-Black.ttf", 30), fill=WHITE, anchor="mm")
+    return fr
+@lru_cache(None)
+def complaint56():
+    w_, h_ = 360, 440
+    fr = Image.new("RGBA", (w_, h_), (0, 0, 0, 0)); d = ImageDraw.Draw(fr)
+    d.rectangle([0, 0, w_ - 1, h_ - 1], fill=(250, 240, 205), outline=INK, width=6)
+    d.text((w_ / 2, 50), "SHIKAYAT", font=fnt("Anton-Regular.ttf", 54), fill=RED, anchor="mm")
+    d.text((w_ / 2, 100), "PURANI • FARAZ", font=fnt("Poppins-Black.ttf", 26), fill=INK, anchor="mm")
+    for k in range(8): d.line([(36, 150 + k * 32), (w_ - 36 - (k % 3) * 30, 150 + k * 32)], fill=(150, 150, 160), width=5)
+    return fr
+def fake_set56(img, t, faraz=0.0):
+    img.alpha_composite(bg_street("day"))
+    paste_c(img, shop_img55("HAMID CHAI", 1.0, True), W / 2, 820, 1.0)
+    if faraz > 0: draw_faraz(img, 540, lerp(1120, 1000, faraz), t, "happy", 0.62, arms=(-20, 20))
+    counter56(img)
+
+def sc_hook56(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_street("day"))
+    (h0,) = L("hook56")
+    paste_c(img, shop_img55("HAMID CHAE", 1.0, True), W / 2, 820, 1.0)
+    draw_char(img, "H", 760, 1110, t, "shock", 0.8, arms=(-20, -150), hold=hold_kettle_l52 if False else None)
+    gx = lerp(-200, 290, eo((t - 0.2) / 0.5))
+    draw_char(img, "W", gx, 1120, t, "det", 0.82, arms=(-150 + 20 * math.sin(t * 10), 110), hold=hold_belly56)
+    bt = word_t(h0, "doosri", h0["start"] + 1.6)
+    if t > bt - 0.2:
+        paste_c(img, bubble([("TUMHARI DOOSRI BRANCH", INK), ("KI CHAI SE…", RED)], 50, tail="left"), 560, 300, eob((t - bt + 0.2) / 0.2))
+    pt = word_t(h0, "pet", h0["start"] + 3.4)
+    if t > pt - 0.1:
+        paste_c(img, glow_text("PET KHARAB!", "Anton-Regular.ttf", 120, YEL, (230, 60, 70)), W / 2, 1330, eob((t - pt + 0.1) / 0.2), rot=-4 + 2 * math.sin(t * 16))
+
+def sc_branch56(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_street("day"))
+    (h1,) = L("branch56")
+    k = t - h1["start"]
+    paste_c(img, shop_img55("HAMID CHAE", 1.0, True), 700, 900, 0.6)
+    paste_c(img, pill("SIRF 1 DUKAAN", 46, (40, 110, 70), WHITE), 700, 640, eob((k - 0.3) / 0.2), rot=3)
+    draw_char(img, "H", 280, 1110, t, "shock", 0.86, arms=(-150, 150))
+    paste_c(img, glow_text("DOOSRI BRANCH?", "Anton-Regular.ttf", 120, YEL, (230, 60, 70)), W / 2, 260, eob(k / 0.2), rot=-3)
+    for j in range(2): paste_c(img, emoji("❓", 100), (180, 400)[j], (560, 500)[j], eob((k - 0.4 - j * 0.15) / 0.25), rot=12 * math.sin(t * 6 + j))
+    nt = word_t(h1, "nahi", h1["end"] - 0.6)
+    if t > nt - 0.1: paste_c(img, emoji("🤔", 110), 900, 1300, eob((t - nt + 0.1) / 0.25))
+
+def sc_fake56(img, t, lt):
+    T_NOW[0] = t
+    h2, s3 = L("fake56")
+    ft = word_t(h2, "faraz", h2["end"] - 0.7)
+    fake_set56(img, t, eo((t - ft + 0.2) / 0.3) if t > ft - 0.2 else 0.0)
+    draw_char(img, "H", 190, 1150, t, "shock" if t > ft - 0.1 else "det", 0.76, arms=(-20, 20) if t < s3["start"] else (-20, -150))
+    if t > h2["start"] + 0.8 or t > s3["start"]:
+        draw_char(img, "S", 900, 1150, t, "det" if t > s3["start"] else "shock", 0.74, arms=(-150, 20) if t > s3["start"] else (-20, 20))
+    d = ImageDraw.Draw(img)
+    if t < s3["start"]:
+        k = t - h2["start"]
+        paste_c(img, pill("JAA KE DEKHA…", 46, WHITE, INK), W / 2, 220, eob(k / 0.2), rot=-3)
+        nt = word_t(h2, "naam", h2["start"] + 1.4)
+        if t > nt - 0.1:
+            if t > nt + 0.05: d.ellipse([110, 450, 890, 650], outline=RED, width=12)
+            paste_c(img, pill("MERA NAAM!", 54, RED, WHITE), 300, 360, eob((t - nt + 0.1) / 0.2), rot=-4)
+        rt = word_t(h2, "rang", h2["start"] + 2.4)
+        if t > rt - 0.1: paste_c(img, pill("MERA RANG!", 54, (30, 110, 70), WHITE), 780, 360, eob((t - rt + 0.1) / 0.2), rot=4)
+        if t > ft - 0.1:
+            paste_c(img, glow_text("ANDAR FARAZ!", "Anton-Regular.ttf", 130, YEL, (230, 60, 70)), W / 2, 1420, eob((t - ft + 0.1) / 0.2), rot=-3)
+            paste_c(img, emoji("😡", 100), 190, 760, eob((t - ft) / 0.25))
+    else:
+        k = t - s3["start"]
+        paste_c(img, bubble([("IS BAAR", INK), ("CHHODNA MAT, HAMID.", RED)], 54, tail="right"), 560, 380, eob((k - 0.1) / 0.2))
+        paste_c(img, emoji("✊", 100), 980, 1340, eob((k - 0.3) / 0.25))
+
+def sc_thana56(img, t, lt):
+    T_NOW[0] = t
+    thana_base(img, t)
+    (h4,) = L("thana56")
+    lockup49(img)
+    ct = word_t(h4, "camera", h4["start"] + 1.3)
+    pt = word_t(h4, "purani", h4["start"] + 2.8)
+    tt = word_t(h4, "thanedar", h4["start"] + 4.2)
+    draw_char(img, "X", 520, 1040, t, "shock" if t > tt - 0.1 else "det", 0.8, arms=(-20, 20) if t < tt else (-150, 20))
+    desk49(img)
+    draw_char(img, "H", 860, 1080, t, "det", 0.8, arms=(-150, 20) if ct - 0.2 < t else (-20, 20))
+    k = t - h4["start"]
+    paste_c(img, glow_text("NAHI CHHODA!", "Anton-Regular.ttf", 120, YEL, (40, 160, 90)), W / 2, 250, eob(k / 0.2), rot=-3)
+    if t > ct - 0.2: paste_c(img, cam_card56(), 300, 700, 0.8 * eob((t - ct + 0.2) / 0.25), rot=-5)
+    if t > pt - 0.2:
+        paste_c(img, complaint56(), 790, 680, 0.85 * eob((t - pt + 0.2) / 0.25), rot=5)
+    if t > tt - 0.1:
+        stamp(img, "SAB SAAMNE!", W / 2, 1330, t - tt + 0.1, RED, -5, 100)
+
+def sc_arrest56(img, t, lt):
+    T_NOW[0] = t
+    h5, h6 = L("arrest56")
+    img.alpha_composite(bg_street("night")); police_light(img, t, 900, 330)
+    k = t - h5["start"]
+    walk = eio((t - h5["start"]) / (h6["end"] - h5["start"]))
+    fx = lerp(820, 600, walk)
+    draw_char(img, "X", fx + 230, 1110, t, "det", 0.78, arms=(-150, 20))
+    draw_faraz(img, fx, 1110, t, "sad" if t < h6["start"] else "shock", 0.76, arms=(-120, 120), hold=hold_cuffs56)
+    draw_char(img, "H", 220, 1110, t, "det" if t < h6["start"] else "sad", 0.8, arms=(-20, 20))
+    if t < h6["start"]:
+        paste_c(img, pill("LE JAATE HUE…", 46, WHITE, INK), W / 2, 220, eob(k / 0.2), rot=-3)
+        qt = word_t(h5, "tu", h5["start"] + 1.8)
+        if t > qt - 0.2:
+            paste_c(img, bubble([("TU HAARTA", INK), ("KYUN NAHI?", RED)], 64, tail="right"), 620, 470, eob((t - qt + 0.2) / 0.2))
+    else:
+        k6 = t - h6["start"]
+        paste_c(img, bubble([("HAARA THA YAAR.", INK), ("BAHUT BAAR.", (40, 60, 120))], 60, tail="left"), 470, 330, eob(k6 / 0.2))
+        # his old losses flash by: dummy phones, the lifted thela, the rain, the empty wallet
+        for j, e in enumerate(("📱", "🛒", "🌧", "👛")):
+            a = eob((k6 - 0.5 - j * 0.3) / 0.2)
+            if a <= 0: continue
+            x = 170 + j * 245
+            paste_c(img, emoji(e, 100), x, 620, a)
+            if k6 > 0.65 + j * 0.3:
+                dd = ImageDraw.Draw(img); dd.line([(x - 55, 565), (x + 55, 675)], fill=RED, width=12); dd.line([(x + 55, 565), (x - 55, 675)], fill=RED, width=12)
+
+def sc_cliff56(img, t, lt):
+    T_NOW[0] = t
+    thana_base(img, t)
+    h7, h8, h9 = L("cliff56")
+    draw_faraz(img, 200, 1100, t, "sad", 0.72, arms=(-20, 20))
+    lockup49(img)
+    draw_char(img, "H", 800, 1110, t, "det", 0.8, arms=(-20, 20))
+    k = t - h7["start"]
+    img.alpha_composite(Image.new("RGBA", (W, H), (8, 6, 20, int(150 * eo(k / 0.3)))))
+    paste_c(img, glow_text("AAP HOTE TOH?", "Anton-Regular.ttf", 120, WHITE, (90, 160, 255)), W / 2, 330, eob(k / 0.2), rot=-3)
+    a_ = word_t(h8, "maaf", h8["start"] + 0.2); b_ = word_t(h8, "andar", h8["start"] + 1.4)
+    if t > a_ - 0.2: paste_c(img, pill("1  MAAF KARTE", 70, (40, 60, 120), WHITE), W / 2, 560, eob((t - a_ + 0.2) / 0.2), rot=-2)
+    if t > b_ - 0.1: paste_c(img, pill("2  ANDAR REHNE DETE", 66, RED, WHITE), W / 2, 730, eob((t - b_ + 0.1) / 0.2), rot=2)
+    if t > h9["start"] - 0.1:
+        paste_c(img, pill("1 YA 2? COMMENT KARO!", 54, YEL, INK), W / 2, 900, eob((t - h9["start"] + 0.1) / 0.2) * (1 + 0.05 * math.sin(t * 8)))
+        paste_c(img, emoji("👇", 100), W / 2, 1040, eob((t - h9["start"] - 0.2) / 0.25) * (1 + 0.08 * math.sin(t * 10)))
+
+SC.update({"hook56": sc_hook56, "branch56": sc_branch56, "fake56": sc_fake56, "thana56": sc_thana56, "arrest56": sc_arrest56, "cliff56": sc_cliff56})
+
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.
 # First ~1.5 s: white flash, screen shake, rotating burst behind a slammed-in headline (+ boom/whoosh sting in hamid_audio.py).

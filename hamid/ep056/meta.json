@@ -1,0 +1,3 @@
+{"day": 56, "city": "Karachi", "money": 700000, "money_start": 700000, "title": "Naqli Branch", "diary_follow": false, "min_len": 40, "max_len": 60, "voice_tempo": 1.0, "gap": 0.5, "tail": 2.0,
+ "hook": {"text": "NAQLI BRANCH?!", "emoji": "🤢", "sub": "PET KHARAB HO GAYA!", "face": true},
+ "thumb": {"t": 12.0, "l1": "MERA NAAM…", "l2": "ANDAR KAUN?", "emoji": "🏪", "tag": "NAQLI BRANCH", "mood": "shock"}}

@@ -1,0 +1,12 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook56", "dev": "ایک گاہک غصے میں آیا۔ تمہاری دوسری برانچ کی چائے سے پیٹ خراب ہو گیا!", "rom": "Ek gahak gusse mein aaya. \"Tumhari doosri branch ki chai se pet kharab ho gaya!\""},
+{"who": "H", "mode": "vo", "scene": "branch56", "dev": "میری تو کوئی دوسری برانچ تھی ہی نہیں۔", "rom": "Meri toh koi doosri branch thi hi nahi."},
+{"who": "H", "mode": "vo", "scene": "fake56", "dev": "جا کے دیکھا۔ میرا نام، میرا رنگ، اور اندر فراز۔", "rom": "Jaa ke dekha. Mera naam, mera rang, aur andar Faraz."},
+{"who": "S", "mode": "talk", "scene": "fake56", "dev": "[firmly] اس بار چھوڑنا مت، حامد۔", "rom": "Is baar chhodna mat, Hamid."},
+{"who": "H", "mode": "vo", "scene": "thana56", "dev": "میں نے نہیں چھوڑا۔ کیمرے والا ویڈیو، پرانی شکایت، سب تھانیدار کے سامنے رکھ دیا۔", "rom": "Maine nahi chhoda. Camera wala video, purani shikayat, sab thanedar ke saamne rakh diya."},
+{"who": "H", "mode": "vo", "scene": "arrest56", "dev": "لے جاتے ہوئے فراز نے پوچھا، تو ہارتا کیوں نہیں؟", "rom": "Le jaate hue Faraz ne poocha, \"Tu haarta kyun nahi?\""},
+{"who": "H", "mode": "vo", "scene": "arrest56", "dev": "میں نے کہا، ہارا تھا یار۔ بہت بار۔", "rom": "Maine kaha, \"Haara tha yaar. Bahut baar.\""},
+{"who": "H", "mode": "vo", "scene": "cliff56", "dev": "آپ ہوتے تو؟", "rom": "Aap hote toh?"},
+{"who": "H", "mode": "vo", "scene": "cliff56", "dev": "معاف کرتے، یا اندر رہنے دیتے؟", "rom": "Maaf karte, ya andar rehne dete?"},
+{"who": "H", "mode": "vo", "scene": "cliff56", "dev": "ایک یا دو؟", "rom": "1 ya 2."}
+]
