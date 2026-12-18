@@ -25,6 +25,8 @@ Channel: https://www.youtube.com/channel/UCKZZDdP5gzHI2odbgSxiFFw . One new reel
 11. Schedule today, Dubai time (Buffer slots): Wed 20:38, Thu 19:52, Fri 18:42, Sat 19:19, Mon/Tue 19:30.
     Title under 100 chars, curiosity hook, ends #shorts. Description: 2 lines + comment question + 6-8 hashtags:
     3-5 topic tags plus 1-2 rotating from #viral #trending #howitsmade #facts. No unrelated people, news or brand tags.
+11a. Buffer allows ONE YouTube post per Dubai calendar day (account timezone Asia/Dubai). A late-night retry (after 00:00) uses the next day's slot,
+    so retry before 23:30 or the next day's reel has to move a day.
 11b. Put url/title/text of the post into the episode in state.json (the watchdog `buffer_road.py ensure` needs them). Buffer sometimes rejects a scheduled
     YouTube post at send time ("daily posting limit", transient; a retry works). A watchdog task runs Mon-Sat 21:07 Dubai and calls `buffer_road.py ensure`
     (retries once, 3 min ahead, only if rejected). Also run `buffer_road.py list` in the next morning run and report any error.
