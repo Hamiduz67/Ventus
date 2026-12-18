@@ -27,6 +27,8 @@ Channel: https://www.youtube.com/channel/UCKZZDdP5gzHI2odbgSxiFFw . One new reel
     3-5 topic tags plus 1-2 rotating from #viral #trending #howitsmade #facts. No unrelated people, news or brand tags.
 11a. Buffer allows ONE YouTube post per Dubai calendar day (account timezone Asia/Dubai). A late-night retry (after 00:00) uses the next day's slot,
     so retry before 23:30 or the next day's reel has to move a day.
+11c. If Buffer refuses a same-day YouTube post (1 per Dubai day), the owner approved (2026-12-18) uploading directly in YouTube Studio in the built-in browser: open
+    studio.youtube.com/channel/<id>/videos/upload?d=ud, load the mp4 into the file input from raw.githubusercontent.com with fetch+DataTransfer in javascript_tool, fill title/description, Not made for kids, Schedule (GMT+0400). Only do this when the owner asks.
 11b. Put url/title/text of the post into the episode in state.json (the watchdog `buffer_road.py ensure` needs them). Buffer sometimes rejects a scheduled
     YouTube post at send time ("daily posting limit", transient; a retry works). A watchdog task runs Mon-Sat 21:07 Dubai and calls `buffer_road.py ensure`
     (retries once, 3 min ahead, only if rejected). Also run `buffer_road.py list` in the next morning run and report any error.
