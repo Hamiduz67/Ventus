@@ -6,7 +6,12 @@ Channel: https://www.youtube.com/channel/UCKZZDdP5gzHI2odbgSxiFFw . One new reel
 2. Windows opens Blender at 08:40 (daily_start.blend) and the MCP add-on auto-starts its server. Check it responds (get_objects_summary).
    If not, wait 5 min and retry 3 times, then report and stop. Do not post an old video.
 3. Pick the next unused topic below. Check every technical fact before writing it.
-4. Script: simple Hindi/Urdu, max about 380 characters (30-35 s). Hook in the first 2 seconds, end asking to follow and comment.
+4. Script (owner's format, 2026-12-18): LONG and INFORMATIVE, 60-75 s (about 700-900 characters), as a story chain, not a fact list. Start with a plain question or situation
+   that the viewer pictures at once, then repeat: "So you do X. But Y goes wrong. So you fix it with Z." Every 3-5 s a new fact, number or small joke; each scene fixes the
+   previous scene's problem and creates the next. One running scenario (e.g. one house/driveway/building) and one recurring character. Close by returning to the opening question.
+   Captions word-by-word synced (current word highlighted), big, centred. Ask to follow and comment in the last 3 s only.
+   Reference the owner liked (structure only, never copy words, characters or art): instagram reel DhDToPuhzI5 by The World Decoded, 1:42, concrete/driveway story.
+   Do NOT go back to 20-25 s fact cards. Test this for 5 reels, compare stayed-to-watch and average view duration with ep001-ep003.
 5. Voice: ElevenLabs Rudransh (owner, 2026-12-16): `tools/tts_road.py epNNN_slug "<Urdu script>"`, then atempo=1.1 in the mux.
    Keep every file: commit voice_bank/ and copy mp3+txt to D:\Claude Videos\Road Layers\voice_bank\.
    voice_bank/spare_*.mp3 are the emergency stock: use them only if ElevenLabs fails (credits or billing), and tell the owner.
