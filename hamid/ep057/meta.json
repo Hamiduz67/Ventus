@@ -1,0 +1,5 @@
+{"day": 57, "city": "Karachi", "money": 4000000, "money_start": 700000, "title": "Wahi Babu", "diary_follow": false, "min_len": 40, "max_len": 60, "voice_tempo": 0.97, "gap": 0.8, "tail": 2.5,
+ "names": {"M": ["COMMITTEE BABU", [40, 60, 120]]},
+ "hook": {"text": "10 DUKAANEIN!", "emoji": "☕", "sub": "AUR WAHI BABU AAYA…", "face": true},
+ "thumb": {"t": 16.5, "l1": "WAHI BABU…", "l2": "KAAM DOGE?", "emoji": "🎒", "tag": "Rs 1,000", "mood": "shock"},
+ "money_steps": [[0, 4000000, 1.4]]}

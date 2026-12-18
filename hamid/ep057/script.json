@@ -1,0 +1,13 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook57", "dev": "چھ مہینے بعد کراچی میں دس حامد چائے ہیں۔", "rom": "Chhe mahine baad Karachi mein das \"Hamid Chai\" hain."},
+{"who": "H", "mode": "vo", "scene": "bilal57", "dev": "بلال مینیجر بن گیا۔ ٹائی پہنتا ہے۔ الٹی۔", "rom": "Bilal manager ban gaya. Tie pehenta hai. Ulti."},
+{"who": "L", "mode": "talk", "scene": "bilal57", "dev": "[proudly] اب مجھے سر بولو۔", "rom": "Ab mujhe sir bolo."},
+{"who": "H", "mode": "vo", "scene": "babu57", "dev": "اور ایک دن وہی کمیٹی والا بابو آیا۔ کام مانگنے۔", "rom": "Aur ek din wahi committee wala babu aaya. Kaam maangne."},
+{"who": "M", "mode": "talk", "scene": "babu57", "dev": "[hesitantly] حامد صاحب، بیٹی کی فیس دینی ہے۔", "rom": "Hamid sahab, beti ki fees deni hai."},
+{"who": "H", "mode": "vo", "scene": "flash57", "dev": "اسی نے مجھ سے ہزار روپے لیے تھے۔ مجھے سب یاد تھا۔", "rom": "Isi ne mujhse hazaar rupay liye the. Mujhe sab yaad tha."},
+{"who": "H", "mode": "vo", "scene": "fee57", "dev": "پھر مجھے اپنی فیس یاد آ گئی۔", "rom": "Phir mujhe apni fees yaad aa gayi."},
+{"who": "H", "mode": "vo", "scene": "kal57", "dev": "میں نے کہا، کل سے آ جاؤ۔ فیس کی فکر مت کرو۔", "rom": "Maine kaha, \"Kal se aa jao. Fees ki fikar mat karo.\""},
+{"who": "H", "mode": "vo", "scene": "cliff57", "dev": "آپ ہوتے تو؟", "rom": "Aap hote toh?"},
+{"who": "H", "mode": "vo", "scene": "cliff57", "dev": "کام دیتے، یا منع کرتے؟", "rom": "Kaam dete, ya mana karte?"},
+{"who": "H", "mode": "vo", "scene": "cliff57", "dev": "ایک یا دو؟", "rom": "1 ya 2."}
+]
