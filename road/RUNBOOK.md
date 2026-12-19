@@ -57,3 +57,9 @@ Bridge ke expansion joint; Building ki foundation; Concrete mein sariya kyun; Cu
 Pillar kaise banta hai; Slab casting; Retaining wall; Storm drain; Kerb stone; Road markings raat mein kyun chamakti hain;
 Flyover ke girder; Pile foundation; Waterproofing; Brick bond; Plaster ke cracks; Tunnel kaise bante hain; Roundabout;
 Cube test; Excavation aur shoring; Backfilling in layers; Traffic signal ke sensor; Septic tank; Roof slope; Scaffolding.
+
+## Lesson 2026-12-19
+bpy.ops.render.render('INVOKE_DEFAULT') renders the WINDOW scene, ignoring temp_override(scene=). First attempt re-rendered Road_Layers over road_layers_v4_silent.mp4
+(restored from the video stream of road_layers_v4.mp4; the re-render is kept as road_layers_v4_silent_rerender_by_claude.mp4). Always set window.scene = the EP scene before
+rendering, set it back to Road_Layers afterwards. Stills: use animation=True with frame_start=frame_end=N (frame_set/frame_current stills render the wrong frame).
+device_commit_files can lag several seconds: re-check the file on D: before running it. Scene builder: D:\Claude Videos\Road Layers\ep004\build_ep004.py (exec it in Blender).
