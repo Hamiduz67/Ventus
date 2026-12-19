@@ -844,17 +844,17 @@
    "day": 58,
    "title": "Ek Crore",
    "file": "hamid/ep058/Hamid_Day58.mp4",
-   "posted_at": "2026-12-19 20:00 Asia/Dubai (scheduled: YouTube Shorts + TikTok + Instagram Reel via Buffer)",
+   "posted_at": "2026-12-19 20:02 Asia/Dubai (sent: YouTube Shorts + TikTok + Instagram Reel via Buffer)",
    "money_end": 10000000,
    "buffer_ids": {
-    "youtube": "6b267aaeb69b913abbc6ca0b",
+    "youtube": "6b26aa77c7a6e541bdd295e9",
     "tiktok": "6b267aaeb69b913abbc6ca13",
     "instagram": "6b267aaf26775268ff4f0e64"
    },
    "elevenlabs_chars": 373,
    "length_s": 43.8,
    "commit": "f13fe0760c7c32e8703b280fcf2cb61fd318c65c",
-   "note": "Owner's 2026-12-14 script word for word; no outro/follow card. One 0.6 s beat after 'Aapka, Abbu.'. Pace: voice_tempo 0.97 / gap 0.8 / tail 2.5. Hook 'EK CRORE?!' + face. YouTube title 'Ek Crore Aaya, Abbu Ne Kya Kaha? | Hamid Day 58'. Scheduled via the Buffer connector (Buffer API key in the prompt still UNAUTHENTICATED). Day 57 status at run start: sent on all 3. New reusable: sms58 (bank alert phone), ticket58 (LAHORE->KARACHI), bg_house58 (new house), apron_old58, box58."
+   "note": "Owner's 2026-12-14 script word for word; no outro/follow card. One 0.6 s beat after 'Aapka, Abbu.'. Pace: voice_tempo 0.97 / gap 0.8 / tail 2.5. Hook 'EK CRORE?!' + face. YouTube title 'Ek Crore Aaya, Abbu Ne Kya Kaha? | Hamid Day 58'. Scheduled via the Buffer connector (Buffer API key in the prompt still UNAUTHENTICATED). Day 57 status at run start: sent on all 3. New reusable: sms58 (bank alert phone), ticket58 (LAHORE->KARACHI), bg_house58 (new house), apron_old58, box58. YouTube scheduled post 6b267aaeb69b913abbc6ca0b failed at 20:00 ('daily posting limit'); immediate shareNow retry sent at 20:02 Dubai. Instagram 20:02, TikTok 20:02 sent."
   }
  ],
  "weekly": [
