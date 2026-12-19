@@ -1,0 +1,14 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook58", "dev": "بینک کا میسج آیا۔ میں نے زیرو تین بار گنے۔ ایک کروڑ۔", "rom": "Bank ka message aaya. Maine zero teen baar gine. Ek crore."},
+{"who": "H", "mode": "vo", "scene": "tick58", "dev": "کسی کو نہیں بتایا۔ بس لاہور دو ٹکٹ بھیج دی۔", "rom": "Kisi ko nahi bataya. Bas Lahore do ticket bhej di."},
+{"who": "H", "mode": "vo", "scene": "door58", "dev": "ابو نئے گھر کے دروازے پہ رک گئے۔", "rom": "Abbu naye ghar ke darwaze pe ruk gaye."},
+{"who": "B", "mode": "talk", "scene": "door58", "dev": "[surprised] یہ کس کا گھر ہے؟", "rom": "Yeh kiska ghar hai?"},
+{"who": "H", "mode": "talk", "scene": "door58", "dev": "آپ کا، ابو۔", "rom": "Aapka, Abbu."},
+{"who": "H", "mode": "beat", "scene": "apron58", "dev": "", "rom": "", "dur": 0.6},
+{"who": "H", "mode": "vo", "scene": "apron58", "dev": "وہ دیر تک چپ رہے۔ پھر میرا پرانا ایپرن اٹھا لیا، جو میں پھینکنے والا تھا۔", "rom": "Woh der tak chup rahe. Phir mera purana apron utha liya, jo main phenkne wala tha."},
+{"who": "B", "mode": "talk", "scene": "sorry58", "dev": "[emotional] میں نے کہا تھا چائے سے کچھ نہیں ہوگا۔ میں غلط تھا، بیٹا۔", "rom": "Maine kaha tha chai se kuch nahi hoga. Main ghalat tha, beta."},
+{"who": "H", "mode": "vo", "scene": "hug58", "dev": "مجھ سے کچھ بولا ہی نہیں گیا۔", "rom": "Mujhse kuch bola hi nahi gaya."},
+{"who": "H", "mode": "vo", "scene": "cliff58", "dev": "آپ ہوتے تو؟", "rom": "Aap hote toh?"},
+{"who": "H", "mode": "vo", "scene": "cliff58", "dev": "گھر کا پہلے بتا دیتے، یا سرپرائز دیتے؟", "rom": "Ghar ka pehle bata dete, ya surprise dete?"},
+{"who": "H", "mode": "vo", "scene": "cliff58", "dev": "ایک یا دو؟", "rom": "1 ya 2."}
+]

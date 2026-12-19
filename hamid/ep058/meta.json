@@ -1,0 +1,4 @@
+{"day": 58, "city": "Karachi", "money": 10000000, "money_start": 4000000, "title": "Ek Crore", "diary_follow": false, "min_len": 40, "max_len": 60, "voice_tempo": 0.97, "gap": 0.8, "tail": 2.5,
+ "hook": {"text": "EK CRORE?!", "emoji": "💰", "sub": "ZERO TEEN BAAR GINE", "face": true},
+ "thumb": {"t": 14.2, "l1": "YEH KISKA", "l2": "GHAR HAI?", "emoji": "🏠", "tag": "Rs 1 CRORE", "mood": "shock"},
+ "money_steps": [[0, 10000000, 4.2]]}

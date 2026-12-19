@@ -13420,6 +13420,222 @@ def sc_cliff57(img, t, lt):
 
 SC.update({"hook57": sc_hook57, "bilal57": sc_bilal57, "babu57": sc_babu57, "flash57": sc_flash57, "fee57": sc_fee57, "kal57": sc_kal57, "cliff57": sc_cliff57})
 
+# ======================= DAY 58: Ek Crore (owner's story script) - a bank SMS: Rs 1,00,00,000 (he counts the zeros three times);
+# tells no one, sends two tickets to Lahore; Abbu stops at the door of the new house ("Yeh kiska ghar hai?" - "Aapka, Abbu.");
+# Abbu picks up Hamid's old apron from the throw-away box: "Maine kaha tha chai se kuch nahi hoga. Main ghalat tha, beta."
+# Viewer question: 1 = ghar ka pehle bata dete / 2 = surprise dete.
+def sms58(prog=0.0):
+    """Original bank-alert phone (no real bank name). prog 0..1 reveals the zero highlight."""
+    w, h = 600, 940; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=60, fill=(25, 25, 30), outline=INK, width=6)
+    d.rounded_rectangle([20, 20, w - 21, h - 21], radius=44, fill=(245, 247, 252))
+    d.rectangle([20, 70, w - 21, 190], fill=(30, 110, 70))
+    d.text((50, 100), "BANK ALERT", font=fnt("Poppins-Black.ttf", 40), fill=WHITE)
+    d.rounded_rectangle([44, 230, w - 44, 700], radius=30, fill=(225, 240, 230), outline=(30, 110, 70), width=5)
+    d.text((74, 260), "A/C ****58 CREDITED", font=fnt("Poppins-Black.ttf", 30), fill=(60, 70, 80))
+    d.text((w / 2, 400), "Rs 1,00,00,000", font=fnt("Anton-Regular.ttf", 84), fill=(30, 110, 70), anchor="mm")
+    d.text((74, 480), "Hamid Chai (10 branches)", font=fnt("Poppins-Black.ttf", 28), fill=(60, 70, 80))
+    d.text((74, 530), "Available balance:", font=fnt("Poppins-Black.ttf", 28), fill=(120, 120, 130))
+    d.text((74, 580), "Rs 1,00,00,000", font=fnt("Poppins-Black.ttf", 40), fill=INK)
+    return im
+
+@lru_cache(None)
+def ticket58(name):
+    """Plain original ticket LAHORE -> KARACHI."""
+    s = SS; im = Image.new("RGBA", (360 * s, 190 * s), (0, 0, 0, 0)); d = ImageDraw.Draw(im); P = lambda *xy: [v * s for v in xy]
+    d.rounded_rectangle(P(4, 4, 356, 186), radius=14 * s, fill=(255, 248, 228), outline=INK, width=6 * s)
+    d.rectangle(P(6, 6, 354, 56), fill=(40, 70, 170))
+    d.text(P(180, 31), "LAHORE → KARACHI", font=fnt("Anton-Regular.ttf", 36 * s), fill=WHITE, anchor="mm")
+    d.text(P(180, 100), name, font=fnt("Anton-Regular.ttf", 54 * s), fill=INK, anchor="mm")
+    d.text(P(180, 154), "1 SEAT • PAID", font=fnt("Poppins-Black.ttf", 24 * s), fill=RED, anchor="mm")
+    for y in range(60, 184, 16): d.line(P(268, y, 268, y + 8), fill=INK, width=3 * s)
+    return ssf(im)
+
+@lru_cache(None)
+def bg_house58():
+    """Bright day, a new two-storey house (original): cream walls, green door, plants, small gate."""
+    s = SS; im = Image.new("RGBA", (W * s, H * s)); d = ImageDraw.Draw(im); P = lambda *xy: [v * s for v in xy]
+    for y in range(0, 1250 * s, 4): d.rectangle([0, y, W * s, y + 4], fill=mixc((120, 190, 250), (210, 235, 255), y / (1250 * s)))
+    d.ellipse(P(820, 110, 960, 250), fill=(255, 235, 140))
+    for cx, cy in ((180, 200), (620, 150)):
+        for dx, r in ((0, 50), (55, 64), (115, 48)): d.ellipse(P(cx + dx - r, cy - r, cx + dx + r, cy + r), fill=(250, 252, 255))
+    d.rectangle(P(90, 380, 990, 1250), fill=(250, 238, 210), outline=INK, width=8)       # house
+    d.rectangle(P(70, 340, 1010, 400), fill=(200, 110, 80), outline=INK, width=8)        # roof slab
+    d.rectangle(P(90, 760, 990, 790), fill=(220, 200, 165), outline=INK, width=5)        # floor band
+    for wx in (150, 760):   # windows
+        for wy in (450, 860):
+            d.rectangle(P(wx, wy, wx + 170, wy + 200), fill=(170, 215, 245), outline=INK, width=7)
+            d.line(P(wx + 85, wy, wx + 85, wy + 200), fill=INK, width=5); d.line(P(wx, wy + 100, wx + 170, wy + 100), fill=INK, width=5)
+    d.rectangle(P(420, 450, 660, 650), fill=(170, 215, 245), outline=INK, width=7)       # balcony window
+    d.rectangle(P(400, 650, 680, 690), fill=(120, 90, 70), outline=INK, width=5)
+    for x in range(410, 680, 30): d.line(P(x, 600, x, 650), fill=INK, width=4)
+    d.rectangle(P(420, 860, 660, 1250), fill=(30, 110, 70), outline=INK, width=8)       # door
+    d.rectangle(P(440, 880, 640, 1060), outline=(20, 80, 50), width=6); d.rectangle(P(440, 1080, 640, 1230), outline=(20, 80, 50), width=6)
+    d.ellipse(P(612, 1060, 632, 1080), fill=(240, 200, 60), outline=INK, width=3)
+    d.rectangle(P(380, 1250, 700, 1290), fill=(200, 190, 175), outline=INK, width=5)      # step
+    d.rectangle(P(0, 1290, W, H), fill=(120, 175, 90))                                   # lawn
+    d.rectangle(P(0, 1250, 380, 1290), fill=(120, 175, 90)); d.rectangle(P(700, 1250, W, 1290), fill=(120, 175, 90))
+    for px in (60, 300, 760, 980):   # pots
+        d.polygon(P(px - 40, 1230, px + 40, 1230, px + 28, 1300, px - 28, 1300), fill=(190, 100, 60), outline=INK)
+        for a in range(5): d.ellipse(P(px - 50 + a * 22, 1150 - (a % 2) * 30, px - 10 + a * 22, 1230), fill=(60, 150, 70), outline=INK, width=3)
+    return ssf(im)
+
+@lru_cache(None)
+def apron_old58():
+    """Hamid's first, worn apron (stains + patch) - original."""
+    a = apron57().copy(); d = ImageDraw.Draw(a)
+    for (x, y, r) in ((70, 190, 18), (150, 210, 14), (120, 60, 10), (170, 170, 9)): d.ellipse([x - r, y - r, x + r, y + r], fill=(120, 90, 60, 150))
+    d.rectangle([40, 170, 90, 230], fill=(90, 130, 100), outline=INK, width=3)
+    for k in range(4): d.line([(42, 175 + k * 14), (88, 175 + k * 14)], fill=INK, width=2)
+    return a
+
+@lru_cache(None)
+def box58():
+    im = Image.new("RGBA", (420, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([20, 110, 400, 290], fill=(200, 150, 95), outline=INK, width=6)
+    d.polygon([(20, 110), (0, 40), (150, 30), (180, 110)], fill=(215, 165, 110), outline=INK)
+    d.polygon([(400, 110), (420, 40), (270, 30), (240, 110)], fill=(215, 165, 110), outline=INK)
+    d.text((210, 215), "PHENKNA HAI", font=fnt("Anton-Regular.ttf", 50), fill=RED, anchor="mm")
+    return im
+
+def hold_apron58(img, x, y, sc):
+    paste_c(img, apron_old58(), x + 200 * sc, y + 150 * sc, sc * 0.85, rot=-6)
+
+def sc_hook58(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("night"))
+    (h0,) = L("hook58")
+    k = t - h0["start"]
+    paste_c(img, sms58(), W / 2 + 140, 820, 0.95 * eob(k / 0.3), rot=4 + 1.5 * math.sin(t * 3))
+    draw_char(img, "H", 230, 1270, t, "shock", 0.72, arms=(-20, -120))
+    zt = word_t(h0, "zero", h0["start"] + 2.4); tt = word_t(h0, "teen", zt + 0.4); bt = word_t(h0, "baar", tt + 0.4)
+    gt = word_t(h0, "gine", bt + 0.4); et = word_t(h0, "ek", h0["end"] - 0.8)
+    d = ImageDraw.Draw(img)
+    if zt - 0.1 < t < et:   # circle the zeros, count 1-2-3
+        n = 1 + (t > tt - 0.05) + (t > bt - 0.05)
+        cx = W / 2 + 140 + 40
+        d.ellipse([cx - 230 - 8 * n, 780 - 70 - 4 * n, cx + 190 + 8 * n, 780 + 70 + 4 * n], outline=RED, width=10)
+        paste_c(img, glow_text(f"{n}…", "Anton-Regular.ttf", 150, YEL, (230, 60, 70)), 250, 560, 1.0, rot=-6)
+        paste_c(img, emoji("🧐", 100), 420, 880, 1.0)
+    if t >= et - 0.1:
+        q = eob((t - et + 0.1) / 0.2)
+        paste_c(img, glow_text("EK CRORE!", "Anton-Regular.ttf", 170, YEL, (40, 160, 90)), W / 2, 300, q * (1 + 0.04 * math.sin(t * 10)), rot=-4)
+        for j in range(6):
+            a = t * 3 + j; paste_c(img, emoji("💸", 70), 110 + (j % 2) * 130 + 20 * math.sin(a), 480 + (j * 90 + t * 260) % 400, q)
+    elif t > HOOK_LEN - 0.1:
+        paste_c(img, pill("BANK KA MESSAGE…", 52, WHITE, INK), W / 2, 260, eob((t - HOOK_LEN + 0.1) / 0.2), rot=-3)
+
+def sc_tick58(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("day"))
+    (h1,) = L("tick58")
+    k = t - h1["start"]
+    draw_char(img, "H", 300, 1120, t, "happy", 0.82, arms=(-20, -140))
+    paste_c(img, emoji("🤫", 130), 130, 760, eob(k / 0.25), rot=-6)
+    paste_c(img, glow_text("KISI KO NAHI BATAYA", "Anton-Regular.ttf", 96, WHITE, (90, 160, 255)), W / 2, 240, eob(k / 0.2), rot=-3)
+    lt_ = word_t(h1, "lahore", h1["start"] + 1.7); dt = word_t(h1, "do", lt_ + 0.4)
+    if t > lt_ - 0.1:
+        paste_c(img, pill("LAHORE", 60, RED, WHITE), 760, 420, eob((t - lt_ + 0.1) / 0.2), rot=3)
+    for j, nm in enumerate(("ABBU", "AMMI")):
+        q = eo((t - dt - j * 0.25) / 0.7)
+        if t < dt + j * 0.25 - 0.05: continue
+        x = lerp(420, 700 + j * 120, q); y = lerp(1100, 700 + j * 210, q)
+        paste_c(img, ticket58(nm), x, y, lerp(0.3, 0.9, q), rot=lerp(-20, -6 + j * 12, q))
+    if t > dt + 0.6:
+        paste_c(img, pill("2 TICKET • BHEJ DI", 54, YEL, INK), W / 2, 1480, eob((t - dt - 0.6) / 0.2), rot=-2)
+        paste_c(img, emoji("✈️", 90), 900, 1470, eob((t - dt - 0.7) / 0.2))
+
+def sc_door58(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_house58())
+    h2, b3, h4 = L("door58")
+    k = t - h2["start"]
+    ax = lerp(1300, 680, eo(k / 1.0))
+    draw_char(img, "A", ax + 220, 1150, t, "shock" if t > b3["start"] else "happy", 0.62, arms=(-20, 20))
+    draw_char(img, "B", ax, 1120, t, "shock" if t < h4["start"] + 0.4 else "sad", 0.74, arms=(-20, 20))
+    draw_char(img, "H", 230, 1130, t, "happy", 0.78, arms=(-20, -120 if t > h4["start"] else 20))
+    if t < b3["start"]:
+        paste_c(img, glow_text("NAYA GHAR", "Anton-Regular.ttf", 130, YEL, (40, 160, 90)), W / 2, 250, eob(k / 0.2), rot=-3)
+        rt = word_t(h2, "ruk", h2["end"] - 0.6)
+        if t > rt - 0.1: paste_c(img, pill("ABBU RUK GAYE…", 52, WHITE, INK), W / 2, 1480, eob((t - rt + 0.1) / 0.2), rot=2)
+    elif t < h4["start"]:
+        paste_c(img, bubble([("YEH KISKA", INK), ("GHAR HAI?", RED)], 64, tail="right"), 560, 300, eob((t - b3["start"]) / 0.2))
+        paste_c(img, emoji("😳", 100), 900, 640, eob((t - b3["start"] - 0.2) / 0.25))
+    else:
+        q = t - h4["start"]
+        paste_c(img, bubble([("AAPKA,", INK), ("ABBU.", (30, 110, 70))], 70, tail="left"), 420, 300, eob(q / 0.2))
+        paste_c(img, emoji("🔑", 110), 420, 820, eob((q - 0.2) / 0.25), rot=10 * math.sin(t * 5))
+        paste_c(img, emoji("🏠", 100), 880, 560, eob((q - 0.4) / 0.25))
+
+def sc_apron58(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("day"))
+    h5 = [l for l in L("apron58") if l["mode"] != "beat"][0]
+    pt = word_t(h5, "phir", h5["start"] + 1.6); ut = word_t(h5, "utha", pt + 1.4); pk = word_t(h5, "phenkne", h5["end"] - 1.2)
+    picked = t > ut - 0.1
+    paste_c(img, box58(), 820, 1280, 0.9)
+    if not picked: paste_c(img, apron_old58(), 800, 1150, 0.7, rot=-20)
+    draw_char(img, "B", 560, 1100, t, "sad", 0.8, arms=(-20, -60) if picked else (-20, 20), hold=hold_apron58 if picked else None)
+    draw_char(img, "H", 190, 1160, t, "n", 0.66, arms=(-20, 20))
+    if t < pt:
+        paste_c(img, pill("DER TAK CHUP…", 54, WHITE, INK), W / 2, 260, eob(lt / 0.25), rot=-3)
+        paste_c(img, emoji("🤐", 100), 560, 700, 1.0)
+    else:
+        paste_c(img, glow_text("PURANA APRON", "Anton-Regular.ttf", 120, YEL, (230, 60, 70)), W / 2, 260, eob((t - pt) / 0.2), rot=-3)
+        if picked: d = ImageDraw.Draw(img); d.ellipse([620, 1020, 920, 1380], outline=RED, width=10)
+    if t > pk - 0.1:
+        paste_c(img, pill("JO MAIN PHENKNE WALA THA", 50, RED, WHITE), W / 2, 400, eob((t - pk + 0.1) / 0.2), rot=2)
+
+def sc_sorry58(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("day"))
+    (b6,) = L("sorry58")
+    gt = word_t(b6, "ghalat", b6["end"] - 1.2)
+    draw_char(img, "B", 640, 1080, t, "sad", 0.92, arms=(-20, -60), hold=hold_apron58)
+    tears(img, 640, 1020, t, 30)
+    draw_char(img, "A", 190, 1180, t, "sad", 0.6, arms=(-20, -110))
+    k = t - b6["start"]
+    if t < gt - 0.1:
+        paste_c(img, pill("CHAI SE KUCH NAHI HOGA", 62, (225, 205, 170), INK), W / 2, 300, eob(k / 0.25), rot=-3)
+        paste_c(img, pill("ABBU NE KAHA THA…", 38, INK, WHITE), W / 2, 200, eob(k / 0.25), rot=-3)
+    else:
+        q = t - gt
+        paste_c(img, pill("CHAI SE KUCH NAHI HOGA", 62, (225, 205, 170), INK), W / 2, 300, 1.0, rot=-3)
+        d = ImageDraw.Draw(img); e = eo(q / 0.3)
+        d.line([(160, 330), (160 + 760 * e, 270)], fill=RED, width=16)
+        paste_c(img, glow_text("MAIN GHALAT THA, BETA.", "Anton-Regular.ttf", 96, YEL, (230, 60, 70)), W / 2, 450, eob((q - 0.1) / 0.2), rot=-2)
+
+def sc_hug58(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_room("day"))
+    (h7,) = L("hug58")
+    k = t - h7["start"]
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([140, 520, 940, 1500], fill=(255, 220, 140, 90))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(60)))
+    draw_char(img, "B", 640, 1080, t, "happy", 0.86, arms=(-130, 60), hold=hold_apron58)
+    draw_char(img, "H", 430, 1110, t, "sad", 0.84, arms=(110, 20))
+    tears(img, 430, 1050, t, 30)
+    paste_c(img, pill("KUCH BOLA HI NAHI GAYA…", 54, WHITE, INK), W / 2, 280, eob(k / 0.2), rot=-3)
+    paste_c(img, emoji("🥹", 110), 860, 640, eob((k - 0.3) / 0.25))
+
+def sc_cliff58(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_house58())
+    h8, h9, h10 = L("cliff58")
+    draw_char(img, "B", 760, 1120, t, "happy", 0.74, arms=(-20, 20))
+    draw_char(img, "H", 300, 1130, t, "happy", 0.78, arms=(-20, 20))
+    k = t - h8["start"]
+    img.alpha_composite(Image.new("RGBA", (W, H), (8, 6, 20, int(150 * eo(k / 0.3)))))
+    paste_c(img, glow_text("AAP HOTE TOH?", "Anton-Regular.ttf", 120, WHITE, (90, 160, 255)), W / 2, 330, eob(k / 0.2), rot=-3)
+    a_ = word_t(h9, "pehle", h9["start"] + 0.5); b_ = word_t(h9, "surprise", h9["start"] + 2.0)
+    if t > a_ - 0.1: paste_c(img, pill("1  PEHLE BATA DETE", 70, (40, 60, 120), WHITE), W / 2, 560, eob((t - a_ + 0.1) / 0.2), rot=-2)
+    if t > b_ - 0.1: paste_c(img, pill("2  SURPRISE DETE", 70, RED, WHITE), W / 2, 730, eob((t - b_ + 0.1) / 0.2), rot=2)
+    if t > h10["start"] - 0.1:
+        paste_c(img, pill("1 YA 2? COMMENT KARO!", 54, YEL, INK), W / 2, 900, eob((t - h10["start"] + 0.1) / 0.2) * (1 + 0.05 * math.sin(t * 8)))
+        paste_c(img, emoji("👇", 100), W / 2, 1040, eob((t - h10["start"] - 0.2) / 0.25) * (1 + 0.08 * math.sin(t * 10)))
+
+SC.update({"hook58": sc_hook58, "tick58": sc_tick58, "door58": sc_door58, "apron58": sc_apron58, "sorry58": sc_sorry58, "hug58": sc_hug58, "cliff58": sc_cliff58})
+
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.
 # First ~1.5 s: white flash, screen shake, rotating burst behind a slammed-in headline (+ boom/whoosh sting in hamid_audio.py).
