@@ -63,3 +63,4 @@ bpy.ops.render.render('INVOKE_DEFAULT') renders the WINDOW scene, ignoring temp_
 (restored from the video stream of road_layers_v4.mp4; the re-render is kept as road_layers_v4_silent_rerender_by_claude.mp4). Always set window.scene = the EP scene before
 rendering, set it back to Road_Layers afterwards. Stills: use animation=True with frame_start=frame_end=N (frame_set/frame_current stills render the wrong frame).
 device_commit_files can lag several seconds: re-check the file on D: before running it. Scene builder: D:\Claude Videos\Road Layers\ep004\build_ep004.py (exec it in Blender).
+Owner feedback 2026-12-19 (ep004): captions must stay small (CSIZE 0.2, plate 0.34, title plate 0.56) so the scene stays visible; do NOT use tools/music.py (owner says it sounds AI): voice only until the owner supplies real music; keep reels fast (atempo 1.12).
