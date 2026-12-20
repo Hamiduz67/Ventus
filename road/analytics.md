@@ -15,3 +15,7 @@ Buffer: ep002 post at 19:52 on 12-17 was rejected ("daily posting limit"), retry
 | 2026-12-19 08:51 | ep003 Sariya (26 s) | ~14 h | 708 | 50.1% / 49.9% | ~0:09 (1.7 h watch) | 0 |
 
 Read 12-19: the 44 s reel still holds viewers best (66.6% stayed vs 50.1% and 27.5% for the 23-26 s ones), so the short fact-card format lost. Today (ep004) is the first long story-chain reel (60-75 s, runbook format of 12-18); the one change tested is length/format. Subs still 0 on all three: conversion remains the open problem (follow ask only in last 3 s).
+| 2026-12-20 16:12 | ep004 Curing (57 s, v2, voice only, via Buffer) | ~21 h | 0 | no data (0 impressions) | - | 0 |
+| 2026-12-20 16:12 | ep001 / ep002 / ep003 | 4 d / 2.6 d / 2.9 d | 1,216 / 49 / 1,091 | - | - | 0 |
+
+Read 12-20: ep004 is Public, plays, no notices, Not made for Kids, Buffer shows sent on time 19:19 12-19, but YouTube gave it zero views and no reach data in 21 h (ep001-003 all got views in the first hours). Not a quality/retention problem: it was never shown. SD flag is not the cause (ep003 is SD too and got 1,091). Cause unknown; do not re-upload blindly. Next reel (Mon) is the test: if it also gets ~0, the problem is channel-level.
