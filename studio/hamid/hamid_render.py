@@ -13636,6 +13636,225 @@ def sc_cliff58(img, t, lt):
 
 SC.update({"hook58": sc_hook58, "tick58": sc_tick58, "door58": sc_door58, "apron58": sc_apron58, "sorry58": sc_sorry58, "hug58": sc_hug58, "cliff58": sc_cliff58})
 
+# ======================= DAY 59: Matlab Haan? (owner's story script) - Hamid goes to Sadia's house, the same house he was sent
+# away from with a "shukriya". Rasheed Sahab: "Paisa aa gaya toh rishta yaad aa gaya?" - "Yaad toh tab bhi tha, uncle. Himmat ab aayi hai."
+# "Aur kal paisa chala gaya toh?" Sadia: he paid my fees when he had nothing. Uncle stares at the chai, sips: "Cheeni kam hai.
+# Agli baar dhyan rakhna." - "Agli baar! Matlab haan?" Viewer question: 1 = uncle ko maaf karte / 2 = purani baat yaad dilate.
+@lru_cache(None)
+def bg_gate59():
+    """Evening: boundary wall + iron gate of a modest two-storey house with lit windows, small nameplate (original)."""
+    s = SS; im = Image.new("RGBA", (W * s, H * s)); d = ImageDraw.Draw(im); P = lambda *xy: [v * s for v in xy]
+    for y in range(0, 1300 * s, 4): d.rectangle([0, y, W * s, y + 4], fill=mixc((70, 60, 130), (250, 150, 110), y / (1300 * s)))
+    d.ellipse(P(800, 160, 900, 260), fill=(255, 230, 180))
+    d.rectangle(P(160, 300, 920, 1000), fill=(225, 215, 195), outline=INK, width=8)        # house
+    d.rectangle(P(140, 270, 940, 320), fill=(150, 90, 70), outline=INK, width=7)
+    for wx in (230, 640):
+        for wy in (380, 660):
+            d.rectangle(P(wx, wy, wx + 200, wy + 190), fill=(255, 215, 120), outline=INK, width=7)
+            d.line(P(wx + 100, wy, wx + 100, wy + 190), fill=INK, width=5)
+    d.rectangle(P(0, 900, W, 1300), fill=(200, 175, 150), outline=INK, width=8)            # boundary wall
+    for x in range(0, W, 90): d.line(P(x, 900, x, 1300), fill=(170, 145, 120), width=3)
+    d.rectangle(P(0, 880, W, 910), fill=(170, 150, 130), outline=INK, width=5)
+    d.rectangle(P(360, 820, 720, 1300), fill=(40, 45, 55), outline=INK, width=8)            # iron gate
+    for x in range(380, 720, 34): d.line(P(x, 840, x, 1290), fill=(90, 95, 110), width=7)
+    d.line(P(540, 820, 540, 1300), fill=INK, width=8); d.line(P(360, 1000, 720, 1000), fill=(90, 95, 110), width=8)
+    d.rectangle(P(770, 960, 960, 1040), fill=(250, 248, 240), outline=INK, width=5)          # nameplate
+    d.text(P(865, 1000), "RASHEED", font=fnt("Anton-Regular.ttf", 40 * s), fill=INK, anchor="mm")
+    d.ellipse(P(300, 900, 340, 940), fill=(255, 240, 160), outline=INK, width=3)             # gate lamp
+    d.rectangle(P(0, 1300, W, H), fill=(120, 110, 110))
+    for x in range(0, W, 160): d.line(P(x, 1300, x - 120, H), fill=(105, 95, 95), width=4)
+    return ssf(im)
+
+@lru_cache(None)
+def bg_drawing59():
+    """Middle-class drawing room: patterned wall, curtains, framed calligraphy-like pattern (abstract), sofa, rug."""
+    s = SS; im = Image.new("RGBA", (W * s, H * s)); d = ImageDraw.Draw(im); P = lambda *xy: [v * s for v in xy]
+    d.rectangle(P(0, 0, W, 1180), fill=(235, 215, 180))
+    for x in range(30, W, 90):
+        for y in range(40, 1180, 110): d.ellipse(P(x - 6, y - 6, x + 6, y + 6), fill=(220, 195, 155))
+    d.rectangle(P(0, 1180, W, H), fill=(150, 100, 70))
+    d.rectangle(P(140, 1260, 940, 1600), fill=(160, 40, 50), outline=INK, width=6)          # rug
+    d.rectangle(P(180, 1300, 900, 1560), outline=(240, 200, 120), width=6)
+    d.rectangle(P(700, 250, 1000, 760), fill=(170, 215, 245), outline=INK, width=8)         # window
+    d.polygon(P(680, 220, 790, 220, 740, 820, 670, 820), fill=(140, 40, 60), outline=INK)   # curtains
+    d.polygon(P(1020, 220, 910, 220, 960, 820, 1030, 820), fill=(140, 40, 60), outline=INK)
+    d.rectangle(P(660, 200, 1040, 232), fill=(120, 90, 60), outline=INK, width=4)
+    d.rectangle(P(120, 280, 420, 520), fill=(250, 240, 210), outline=(150, 110, 50), width=14)   # frame (abstract pattern)
+    for k in range(4): d.arc(P(150 + k * 50, 330, 270 + k * 50, 470), 200, 340, fill=(40, 90, 70), width=6)
+    d.rounded_rectangle(P(60, 820, 1020, 1000), radius=40 * s, fill=(90, 120, 110), outline=INK, width=8)   # sofa back
+    d.rectangle(P(60, 960, 1020, 1140), fill=(100, 135, 120), outline=INK, width=8)
+    d.rounded_rectangle(P(20, 900, 110, 1160), radius=30 * s, fill=(80, 110, 100), outline=INK, width=7)
+    d.rounded_rectangle(P(970, 900, 1060, 1160), radius=30 * s, fill=(80, 110, 100), outline=INK, width=7)
+    return ssf(im)
+
+def tea_table59(img, cups=2):
+    d = ImageDraw.Draw(img)
+    d.rectangle([260, 1330, 820, 1380], fill=(120, 80, 50), outline=INK, width=6)
+    d.rectangle([290, 1380, 320, 1520], fill=(100, 65, 40), outline=INK, width=4); d.rectangle([760, 1380, 790, 1520], fill=(100, 65, 40), outline=INK, width=4)
+    for j in range(cups): paste_c(img, cup_img(), 540 + j * 110, 1300, 0.6)
+
+@lru_cache(None)
+def mithai59():
+    im = Image.new("RGBA", (360, 220), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([10, 40, 350, 210], fill=(240, 120, 40), outline=INK, width=6)
+    d.rectangle([10, 10, 350, 60], fill=(250, 200, 60), outline=INK, width=6)
+    d.line([(180, 10), (180, 210)], fill=(200, 30, 50), width=10)
+    d.text((180, 140), "MITHAI", font=fnt("Anton-Regular.ttf", 64), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=INK)
+    return im
+
+def hold_mithai59(img, x, y, sc): paste_c(img, mithai59(), x + 160 * sc, y + 170 * sc, sc * 0.75, rot=-4 + 3 * math.sin(T_NOW[0] * 11))
+
+@lru_cache(None)
+def fee_slip59():
+    im = Image.new("RGBA", (420, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([6, 6, 414, 294], fill=(255, 252, 235), outline=INK, width=6)
+    d.rectangle([6, 6, 414, 70], fill=(40, 70, 170))
+    d.text((210, 38), "COLLEGE FEE", font=fnt("Anton-Regular.ttf", 44), fill=WHITE, anchor="mm")
+    d.text((30, 100), "Name: SADIA", font=fnt("Poppins-Black.ttf", 30), fill=INK)
+    d.text((30, 150), "Paid by: HAMID", font=fnt("Poppins-Black.ttf", 30), fill=(200, 40, 60))
+    d.ellipse([250, 180, 400, 285], outline=(30, 140, 70), width=7)
+    d.text((325, 232), "PAID", font=fnt("Anton-Regular.ttf", 44), fill=(30, 140, 70), anchor="mm")
+    return im
+
+def hold_fee59(img, x, y, sc): paste_c(img, fee_slip59(), x - 190 * sc, y + 30 * sc, sc * 0.85, rot=8 + 3 * math.sin(T_NOW[0] * 7))
+
+def sc_hook59(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_gate59())
+    (h0,) = L("hook59")
+    draw_char(img, "H", 300, 1240, t, "det" if t < 2.0 else "shock", 0.9, arms=(-20, 110), hold=hold_mithai59)
+    st = word_t(h0, "sadia", h0["start"] + 1.8)
+    if HOOK_LEN - 0.1 < t < st - 0.1:
+        paste_c(img, pill("EK KAAM BAAKI THA…", 56, WHITE, INK), W / 2, 260, eob((t - HOOK_LEN + 0.1) / 0.2), rot=-3)
+    if t >= st - 0.1:
+        q = eob((t - st + 0.1) / 0.2)
+        paste_c(img, glow_text("SADIA KE GHAR", "Anton-Regular.ttf", 140, YEL, (230, 60, 140)), W / 2, 260, q, rot=-3)
+        paste_c(img, emoji("💍", 110), 860, 560, q * (1 + 0.06 * math.sin(t * 9)))
+        paste_c(img, emoji("😬", 100), 620, 760, eob((t - st - 0.2) / 0.25))
+
+def sc_gate59(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_gate59())
+    (h1,) = L("gate59")
+    sk = word_t(h1, "shukriya", h1["start"] + 1.6)
+    # flashback: Rasheed Sahab at the gate, Hamid with his tray turning away (sepia)
+    draw_char(img, "F", 760, 1150, t, "det", 0.8, arms=(-20, -120 if t > sk - 0.1 else 20))
+    hx = lerp(380, 220, eio((t - sk - 0.3) / 1.5))
+    draw_char(img, "H", hx, 1200, t, "sad", 0.82, arms=(-20, 110), hold=hold_tray20)
+    sepia57(img, 1.0)
+    paste_c(img, pill("WAHI GHAR…", 58, WHITE, INK), W / 2, 240, eob(lt / 0.2), rot=-3)
+    paste_c(img, pill("PEHLE", 40, (180, 140, 90), INK), 160, 150, eob(lt / 0.2), rot=-6)
+    if t > sk - 0.1:
+        paste_c(img, bubble([("BETA…", INK), ("SHUKRIYA.", (40, 140, 80))], 60, tail="right"), 650, 560, eob((t - sk + 0.1) / 0.2))
+        if t > sk + 0.9: stamp(img, "BAHAR!", 300, 900, t - sk - 0.9, RED, -8, 120)
+
+def sc_room59(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_drawing59())
+    f2, h3, f4 = L("room59")
+    draw_char(img, "F", 790, 1050, t, "det" if t < f4["start"] else "shock" if False else "det", 0.86,
+              arms=(-150, 20) if (f2["start"] < t < f2["end"] or t > f4["start"]) else (-20, 20))
+    hm = "shock" if t < h3["start"] else ("det" if t < f4["start"] else "shock")
+    draw_char(img, "H", 270, 1070, t, hm, 0.84, arms=(-20, 110), hold=hold_mithai59)
+    tea_table59(img, 0)
+    if t < h3["start"]:
+        k = t - f2["start"]
+        paste_c(img, pill("RASHEED SAHAB • SADIA KE ABBU", 38, WHITE, INK), W / 2, 210, eob(k / 0.2), rot=-2)
+        paste_c(img, bubble([("PAISA AAYA TOH", INK), ("RISHTA YAAD AAYA?", RED)], 56, tail="right"), 600, 400, eob((k - 0.1) / 0.2))
+        paste_c(img, emoji("🤨", 100), 980, 700, eob((k - 0.3) / 0.25))
+    elif t < f4["start"]:
+        k = t - h3["start"]; ht = word_t(h3, "himmat", h3["start"] + 1.8)
+        paste_c(img, bubble([("YAAD TOH TAB", INK), ("BHI THA, UNCLE.", INK)], 56, tail="left"), 430, 400, eob(k / 0.2))
+        if t > ht - 0.1:
+            paste_c(img, glow_text("HIMMAT AB AAYI HAI", "Anton-Regular.ttf", 104, YEL, (230, 60, 70)), W / 2, 680, eob((t - ht + 0.1) / 0.2), rot=-3)
+            paste_c(img, emoji("💪", 90), 160, 780, eob((t - ht) / 0.25))
+    else:
+        k = t - f4["start"]
+        paste_c(img, bubble([("AUR KAL PAISA", INK), ("CHALA GAYA TOH?", RED)], 58, tail="right"), 600, 400, eob(k / 0.2))
+        for j in range(5):
+            q = (k * 0.6 + j * 0.2) % 1.0
+            paste_c(img, emoji("💸", 80), 300 + j * 120 + 40 * math.sin(t * 4 + j), lerp(900, 560, q), (1 - q) * eob((k - 0.4) / 0.2))
+        sweat = ImageDraw.Draw(img)
+        if k > 0.6: paste_c(img, emoji("😰", 90), 130, 760, eob((k - 0.6) / 0.2))
+
+def sc_fees59(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_drawing59())
+    (s5,) = L("fees59")
+    k = t - s5["start"]; ft = word_t(s5, "fees", s5["end"] - 1.6)
+    draw_char(img, "F", 820, 1050, t, "shock" if t > ft else "det", 0.86, arms=(-20, 20))
+    draw_char(img, "H", 190, 1070, t, "shock", 0.8, arms=(-20, 110), hold=hold_mithai59)
+    sx = lerp(-150, 520, eo(k / 0.6))
+    draw_char(img, "S", sx, 1060, t, "det", 0.82, arms=(-150, 20) if t > ft - 0.3 else (-20, 20), hold=hold_fee59 if t > ft - 0.3 else None)
+    tea_table59(img, 0)
+    if t < ft - 0.1:
+        paste_c(img, bubble([("ABBU, JAB ISKE PAAS", INK), ("KUCH NAHI THA…", RED)], 52, tail="left"), 560, 330, eob((k - 0.2) / 0.2))
+    else:
+        q = t - ft
+        paste_c(img, glow_text("MERI FEES", "Anton-Regular.ttf", 130, YEL, (230, 60, 140)), W / 2, 240, eob(q / 0.2), rot=-3)
+        paste_c(img, pill("YEH BHAR RAHA THA!", 60, (220, 70, 140), WHITE), W / 2, 400, eob((q - 0.15) / 0.2), rot=2)
+        paste_c(img, emoji("😳", 90), 960, 640, eob((q - 0.3) / 0.25))
+
+def sc_chai59(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_drawing59())
+    h6, f7 = L("chai59")
+    gt = word_t(h6, "phir", h6["start"] + 2.2)
+    sip = t > gt + 0.4
+    draw_char(img, "S", 180, 1070, t, "shock" if t < f7["start"] else "happy", 0.72, arms=(-20, 20))
+    draw_char(img, "H", 380, 1080, t, "shock", 0.76, arms=(-20, 20))
+    fy = 1050 - (40 * math.sin(min(1, (t - gt - 0.4) / 0.4) * math.pi) if gt + 0.4 < t < gt + 0.8 else 0)
+    draw_char(img, "F", 790, fy, t, "det" if t < f7["start"] else "n", 0.9, arms=(-20, -40 if sip and t < f7["start"] else 110), hold=hold_cup)
+    tea_table59(img, 1)
+    if t < gt:
+        paste_c(img, pill("DER TAK… CHAI DEKHTE RAHE", 50, WHITE, INK), W / 2, 240, eob(lt / 0.2), rot=-3)
+        clock(img, 160, 560, 6.0 + (t - h6["start"]) * 0.8)
+        paste_c(img, emoji("😶", 90), 600, 620, 1.0)
+    elif t < f7["start"]:
+        paste_c(img, glow_text("EK GHOONT…", "Anton-Regular.ttf", 140, YEL, (90, 160, 255)), W / 2, 260, eob((t - gt) / 0.2), rot=-3)
+        paste_c(img, emoji("🫣", 90), 180, 720, 1.0)
+    else:
+        k = t - f7["start"]; at = word_t(f7, "agli", f7["start"] + 1.6)
+        paste_c(img, bubble([("CHEENI KAM HAI.", INK)], 60, tail="right"), 620, 340, eob(k / 0.2))
+        paste_c(img, emoji("🍬", 90), 960, 560, eob((k - 0.2) / 0.25))
+        if t > at - 0.1:
+            paste_c(img, pill("AGLI BAAR DHYAN RAKHNA", 58, RED, WHITE), W / 2, 560, eob((t - at + 0.1) / 0.2), rot=-2)
+
+def sc_haan59(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_drawing59())
+    (h8,) = L("haan59")
+    k = t - h8["start"]; mt = word_t(h8, "matlab", h8["start"] + 1.2)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([60, 600, 1020, 1500], fill=(255, 210, 230, 110))
+    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(70)))
+    draw_char(img, "F", 860, 1050, t, "n", 0.8, arms=(-20, 110), hold=hold_cup)
+    draw_char(img, "S", 560, 1060, t, "happy", 0.82, arms=(-150, -150) if t > mt else (-20, 20))
+    draw_char(img, "H", 250, 1070, t, "shock" if t < mt else "happy", 0.84, arms=(-150, -150) if t > mt else (-20, 20))
+    paste_c(img, glow_text("AGLI BAAR!", "Anton-Regular.ttf", 150, YEL, (230, 60, 140)), W / 2, 250, eob(k / 0.2) * (1 + 0.04 * math.sin(t * 10)), rot=-4)
+    if t > mt - 0.1:
+        q = eob((t - mt + 0.1) / 0.2)
+        paste_c(img, glow_text("MATLAB HAAN?!", "Anton-Regular.ttf", 130, WHITE, (40, 160, 90)), W / 2, 420, q, rot=3)
+        for j in range(7):
+            paste_c(img, emoji("❤️" if j % 2 else "💍", 70), 110 + j * 145, 620 + ((j * 97 + (t - mt) * 300) % 300), q)
+
+def sc_cliff59(img, t, lt):
+    T_NOW[0] = t
+    img.alpha_composite(bg_drawing59())
+    h9, h10, h11 = L("cliff59")
+    draw_char(img, "F", 820, 1050, t, "det", 0.82, arms=(-20, 110), hold=hold_cup)
+    draw_char(img, "H", 300, 1070, t, "happy", 0.8, arms=(-20, 20))
+    k = t - h9["start"]
+    img.alpha_composite(Image.new("RGBA", (W, H), (8, 6, 20, int(150 * eo(k / 0.3)))))
+    paste_c(img, glow_text("AAP HOTE TOH?", "Anton-Regular.ttf", 120, WHITE, (90, 160, 255)), W / 2, 330, eob(k / 0.2), rot=-3)
+    a_ = word_t(h10, "maaf", h10["start"] + 0.6); b_ = word_t(h10, "purani", h10["start"] + 1.8)
+    if t > a_ - 0.1: paste_c(img, pill("1  MAAF KARTE", 70, (40, 60, 120), WHITE), W / 2, 560, eob((t - a_ + 0.1) / 0.2), rot=-2)
+    if t > b_ - 0.1: paste_c(img, pill("2  PURANI BAAT YAAD DILATE", 58, RED, WHITE), W / 2, 730, eob((t - b_ + 0.1) / 0.2), rot=2)
+    if t > h11["start"] - 0.1:
+        paste_c(img, pill("1 YA 2? COMMENT KARO!", 54, YEL, INK), W / 2, 900, eob((t - h11["start"] + 0.1) / 0.2) * (1 + 0.05 * math.sin(t * 8)))
+        paste_c(img, emoji("👇", 100), W / 2, 1040, eob((t - h11["start"] - 0.2) / 0.25) * (1 + 0.08 * math.sin(t * 10)))
+
+SC.update({"hook59": sc_hook59, "gate59": sc_gate59, "room59": sc_room59, "fees59": sc_fees59, "chai59": sc_chai59, "haan59": sc_haan59, "cliff59": sc_cliff59})
+
 # ======================= COLD-OPEN HOOK (owner, 2026-11-19: "add an eye / ear catching hook in the start so people won't skip")
 # Day 15+: meta.json "hook": {"text": "<2-4 BIG Roman words: the problem>", "emoji": "<object at stake>", "sub": "<optional small red line>"}.
 # First ~1.5 s: white flash, screen shake, rotating burst behind a slammed-in headline (+ boom/whoosh sting in hamid_audio.py).

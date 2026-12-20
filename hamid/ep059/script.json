@@ -1,0 +1,14 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook59", "dev": "ایک کام باقی تھا۔ سعدیہ کے گھر جانا۔", "rom": "Ek kaam baaki tha. Sadia ke ghar jaana."},
+{"who": "H", "mode": "vo", "scene": "gate59", "dev": "وہی گھر، جہاں سے مجھے شکریہ بول کے بھیجا گیا تھا۔", "rom": "Wahi ghar, jahan se mujhe \"shukriya\" bol ke bheja gaya tha."},
+{"who": "F", "mode": "talk", "scene": "room59", "dev": "[sarcastic] پیسہ آ گیا تو رشتہ یاد آ گیا؟", "rom": "Paisa aa gaya toh rishta yaad aa gaya?"},
+{"who": "H", "mode": "talk", "scene": "room59", "dev": "یاد تو تب بھی تھا، انکل۔ ہمت اب آئی ہے۔", "rom": "Yaad toh tab bhi tha, uncle. Himmat ab aayi hai."},
+{"who": "F", "mode": "talk", "scene": "room59", "dev": "[serious] اور کل پیسہ چلا گیا تو؟", "rom": "Aur kal paisa chala gaya toh?"},
+{"who": "S", "mode": "talk", "scene": "fees59", "dev": "[firm] ابو، جب اس کے پاس کچھ نہیں تھا، تب بھی یہ میری فیس بھر رہا تھا۔", "rom": "Abbu, jab iske paas kuch nahi tha, tab bhi yeh meri fees bhar raha tha."},
+{"who": "H", "mode": "vo", "scene": "chai59", "dev": "انکل دیر تک چائے دیکھتے رہے۔ پھر ایک گھونٹ لیا۔", "rom": "Uncle der tak chai dekhte rahe. Phir ek ghoont liya."},
+{"who": "F", "mode": "talk", "scene": "chai59", "dev": "[gruff] چینی کم ہے۔ اگلی بار دھیان رکھنا۔", "rom": "Cheeni kam hai. Agli baar dhyan rakhna."},
+{"who": "H", "mode": "vo", "scene": "haan59", "dev": "اگلی بار! مطلب ہاں؟", "rom": "Agli baar! Matlab haan?"},
+{"who": "H", "mode": "vo", "scene": "cliff59", "dev": "آپ ہوتے تو؟", "rom": "Aap hote toh?"},
+{"who": "H", "mode": "vo", "scene": "cliff59", "dev": "انکل کو معاف کرتے، یا پرانی بات یاد دلاتے؟", "rom": "Uncle ko maaf karte, ya purani baat yaad dilate?"},
+{"who": "H", "mode": "vo", "scene": "cliff59", "dev": "ایک یا دو؟", "rom": "1 ya 2."}
+]

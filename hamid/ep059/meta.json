@@ -1,0 +1,4 @@
+{"day": 59, "city": "Karachi", "money": 10000000, "money_start": 10000000, "title": "Matlab Haan?", "diary_follow": false, "min_len": 40, "max_len": 60, "voice_tempo": 0.97, "gap": 0.8, "tail": 2.5,
+ "hook": {"text": "SADIA KA GHAR?", "emoji": "💍", "sub": "WAHI GHAR…", "face": true},
+ "thumb": {"t": 10.0, "l1": "PAISA AAYA TOH", "l2": "RISHTA YAAD?", "emoji": "💍", "tag": "SADIA KE ABBU", "mood": "shock"},
+ "money_steps": []}
