@@ -19,3 +19,8 @@ Read 12-19: the 44 s reel still holds viewers best (66.6% stayed vs 50.1% and 27
 | 2026-12-20 16:12 | ep001 / ep002 / ep003 | 4 d / 2.6 d / 2.9 d | 1,216 / 49 / 1,091 | - | - | 0 |
 
 Read 12-20: ep004 is Public, plays, no notices, Not made for Kids, Buffer shows sent on time 19:19 12-19, but YouTube gave it zero views and no reach data in 21 h (ep001-003 all got views in the first hours). Not a quality/retention problem: it was never shown. SD flag is not the cause (ep003 is SD too and got 1,091). Cause unknown; do not re-upload blindly. Next reel (Mon) is the test: if it also gets ~0, the problem is channel-level.
+| 2026-12-21 08:15 | ep004 Curing (57 s story) | ~1.5 d | 6 (4 search, 2 Shorts feed) | 100% / 0% (no data) | - | 0 |
+| 2026-12-21 08:15 | ep005 Slump (61 s story) | ~12 h | 1 | - | - | 0 |
+| 2026-12-21 08:15 | ep001 / ep002 / ep003 | | 1,217 / 49 / 1,100 | | | 0 |
+
+Read 12-21 (diagnosis): ep001 and ep003 each got a ~1.1k test batch within hours. ep002 (23 s) got 49. ep004 and ep005 (57-61 s story chains) got almost nothing: never entered the Shorts feed test. File checks show no technical difference (all 720x1280 h264/aac, -16 LUFS, no notices, Public, not made for kids, same Buffer path). The only systematic difference is format: 2 of 2 long story reels = no reach; 2 of 3 short fact reels = ~1.1k reach. Small sample, so format is the best hypothesis, not proven. Corrective test: next reels are 30-40 s again.

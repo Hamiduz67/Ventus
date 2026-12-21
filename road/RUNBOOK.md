@@ -64,3 +64,9 @@ bpy.ops.render.render('INVOKE_DEFAULT') renders the WINDOW scene, ignoring temp_
 rendering, set it back to Road_Layers afterwards. Stills: use animation=True with frame_start=frame_end=N (frame_set/frame_current stills render the wrong frame).
 device_commit_files can lag several seconds: re-check the file on D: before running it. Scene builder: D:\Claude Videos\Road Layers\ep004\build_ep004.py (exec it in Blender).
 Owner feedback 2026-12-19 (ep004): captions must stay small (CSIZE 0.2, plate 0.34, title plate 0.56) so the scene stays visible; do NOT use tools/music.py (owner says it sounds AI): voice only until the owner supplies real music; keep reels fast (atempo 1.12).
+
+## Correction 2026-12-21 (after ep004 = 6 views, ep005 = 1 view)
+The 60-75 s story-chain format (step 4) got no Shorts reach twice (ep004, ep005). The 26-44 s reels got ~1.1k views each (ep001, ep003). Until a long reel proves otherwise:
+- Length 30-40 s (about 350-450 Urdu characters), one question, 3-4 facts, one number, no long story. Keep the fixes: small captions, no tools/music.py, atempo 1.12.
+- Hook in the first 2 seconds (result or surprise first), CTA in last 3 s only.
+- One change per reel; log stayed/avg view in analytics.md the next morning.
