@@ -1,0 +1,4 @@
+{"day": 60, "city": "Karachi", "money": 10000000, "money_start": 10000000, "title": "Bees Crore Ya Naam?", "diary_follow": false, "min_len": 40, "max_len": 60, "voice_tempo": 0.97, "gap": 0.8, "tail": 2.5,
+ "hook": {"text": "DUBAI SE CALL!", "emoji": "📞", "sub": "BEES CRORE?", "face": true},
+ "thumb": {"t": 8.0, "l1": "BEES CRORE", "l2": "YA APNA NAAM?", "emoji": "💰", "tag": "Rs 20 CRORE", "mood": "shock"},
+ "money_steps": []}

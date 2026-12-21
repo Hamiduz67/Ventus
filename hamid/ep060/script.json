@@ -1,0 +1,14 @@
+[
+{"who": "H", "mode": "vo", "scene": "hook60", "dev": "شادی کے تین دن بعد دبئی سے کال آئی۔", "rom": "Shaadi ke teen din baad Dubai se call aayi."},
+{"who": "H", "mode": "vo", "scene": "deal60", "dev": "ایک کمپنی۔ پچاس دکانیں۔ بیس کروڑ۔", "rom": "Ek company. Pachaas dukaanein. Bees crore."},
+{"who": "H", "mode": "vo", "scene": "shart60", "dev": "بس ایک شرط۔ حامد چائے نام نہیں رہے گا۔", "rom": "Bas ek shart. \"Hamid Chai\" naam nahi rahega."},
+{"who": "L", "mode": "talk", "scene": "bilal60", "dev": "[excited] بیس کروڑ میں میرا نام بھی بدل دو!", "rom": "Bees crore mein mera naam bhi badal do!"},
+{"who": "S", "mode": "talk", "scene": "sadia60", "dev": "[soft] یہ نام ٹھیلے سے آیا ہے، حامد۔ سوچ لو۔", "rom": "Yeh naam thele se aaya hai, Hamid. Soch lo."},
+{"who": "H", "mode": "vo", "scene": "night60", "dev": "رات بھر نیند نہیں آئی۔", "rom": "Raat bhar neend nahi aayi."},
+{"who": "H", "mode": "vo", "scene": "apron60", "dev": "صبح امی نے نیا ایپرن دیا۔ اوپر ہاتھ سے کڑھا تھا، حامد چائے۔", "rom": "Subah Ammi ne naya apron diya. Upar haath se kadha tha, \"Hamid Chai\"."},
+{"who": "H", "mode": "vo", "scene": "call60", "dev": "میں نے فون کیا۔ دکان دبئی میں کھلے گی۔ نام یہی رہے گا۔", "rom": "Maine phone kiya. \"Dukaan Dubai mein khulegi. Naam yahi rahega.\""},
+{"who": "H", "mode": "vo", "scene": "reply60", "dev": "ادھر سے کافی دیر بعد آواز آئی۔ ٹھیک ہے۔ ٹکٹ بھیج رہے ہیں۔", "rom": "Udhar se kaafi der baad awaaz aayi. \"Theek hai. Ticket bhej rahe hain.\""},
+{"who": "H", "mode": "vo", "scene": "cliff60", "dev": "آپ ہوتے تو؟", "rom": "Aap hote toh?"},
+{"who": "H", "mode": "vo", "scene": "cliff60", "dev": "بیس کروڑ لیتے، یا اپنا نام رکھتے؟", "rom": "Bees crore lete, ya apna naam rakhte?"},
+{"who": "H", "mode": "vo", "scene": "cliff60", "dev": "ایک یا دو؟", "rom": "1 ya 2."}
+]
