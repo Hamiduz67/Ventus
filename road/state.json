@@ -15,7 +15,7 @@
       "slot": "00:06",
       "note": "17th 19:52 rejected: Buffer daily posting limit; reposted on owner request",
       "url": "https://raw.githubusercontent.com/Hamiduz67/ventus/main/road/ep002/building_foundation.mp4",
-      "title": "Poori building ka wazan kahan jata hai? 🏗️ #shorts",
+      "title": "Poori building ka wazan kahan jata hai? \ud83c\udfd7\ufe0f #shorts",
       "text": "Building ke neeche kya hota hai? Soil test se footing aur backfill tak, foundation 22 second mein.\nAgla topic kya ho: sariya, curing ya slab? Comment karein!\n\n#shorts #foundation #construction #civilengineering #building #howitsmade #facts",
       "retried": "2026-12-18 00:06",
       "day": "Thu"
@@ -27,7 +27,7 @@
       "topic": "Concrete mein sariya kyun",
       "slot": "18:42",
       "url": "https://raw.githubusercontent.com/Hamiduz67/ventus/main/road/ep003/concrete_sariya.mp4",
-      "title": "Building mein sariya kyun daalte hain? 🏗️ #shorts",
+      "title": "Building mein sariya kyun daalte hain? \ud83c\udfd7\ufe0f #shorts",
       "text": "Concrete dabane par mazboot, khinchne par kamzor. Sariya beam ke neeche ka khinchao sehta hai.\nRoz ek naya civil topic. Agla topic kya ho: curing, slump ya slab? Comment karein!\n\n#shorts #concrete #rebar #civilengineering #construction #howitsmade #facts",
       "note": "Owner asked for same-day post. Buffer refused (YouTube 1 post/day: ep002 retry at 00:07 used 18 Dec), so uploaded directly in YouTube Studio (scheduled public 2026-12-18 18:42 Dubai). Saturday Buffer post deleted. Not in Buffer: do not retry via ensure.",
       "channel": "youtube-studio"
@@ -40,7 +40,7 @@
       "post_id": "6b261aa8a35e6e409da27b06",
       "slot": "19:19",
       "url": "https://raw.githubusercontent.com/Hamiduz67/ventus/main/road/ep004/curing_roof_v2.mp4",
-      "title": "Chhat ki concrete ko 7 din paani kyun dete hain? 🏗️ #shorts",
+      "title": "Chhat ki concrete ko 7 din paani kyun dete hain? \ud83c\udfd7\ufe0f #shorts",
       "text": "Concrete sookhne se nahin, paani se pakta hai. Rahim ki chhat ki curing ki kahani.\nOPC mein kam se kam 7 din, PPC cement mein 10 din.\nAapki chhat par curing kitne din hui? Comment karein!\n\n#shorts #curing #concrete #civilengineering #construction #trending #facts",
       "note": "v2 after owner feedback 12-19: captions smaller, no synthetic music (voice only), faster (atempo 1.12, 57 s). First post replaced before sending."
     },
@@ -63,6 +63,18 @@
       "url": "https://raw.githubusercontent.com/Hamiduz67/ventus/main/road/ep006/pillar_column.mp4",
       "title": "Pillar ke andar sariya aur challe kyun? #shorts",
       "notes": "first SHORT format (29 s) after ep004/ep005 long reels got ~0 reach; voice only"
+    },
+    {
+      "n": 7,
+      "date": "2026-12-22",
+      "day": "Tue",
+      "topic": "Slab casting",
+      "post_id": "6b2a7c10ccfad1b20c61a15a",
+      "slot": "19:30",
+      "url": "https://raw.githubusercontent.com/Hamiduz67/ventus/main/road/ep007/slab_casting.mp4",
+      "title": "Chhat ki slab kaise dalti hai? #shorts",
+      "text": "Shuttering, sariye ki jaali, ek hi baar mein concrete aur 7 din paani. Chhat ki slab ke 6 steps 28 second mein.\nAapki chhat ki shuttering kitne din baad khuli? Comment karein!\n\n#shorts #slab #concrete #civilengineering #construction #howitsmade #facts",
+      "notes": "28.6 s short, voice only; Blender MCP was down ~15 min at start, reconnected after owner restart"
     }
   ]
 }
