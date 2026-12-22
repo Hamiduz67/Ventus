@@ -24,3 +24,8 @@ Read 12-20: ep004 is Public, plays, no notices, Not made for Kids, Buffer shows 
 | 2026-12-21 08:15 | ep001 / ep002 / ep003 | | 1,217 / 49 / 1,100 | | | 0 |
 
 Read 12-21 (diagnosis): ep001 and ep003 each got a ~1.1k test batch within hours. ep002 (23 s) got 49. ep004 and ep005 (57-61 s story chains) got almost nothing: never entered the Shorts feed test. File checks show no technical difference (all 720x1280 h264/aac, -16 LUFS, no notices, Public, not made for kids, same Buffer path). The only systematic difference is format: 2 of 2 long story reels = no reach; 2 of 3 short fact reels = ~1.1k reach. Small sample, so format is the best hypothesis, not proven. Corrective test: next reels are 30-40 s again.
+| 2026-12-22 17:40 Dubai | ep006 Pillar (30 s short) | ~21 h | 647 | not read (Studio analytics pages return "Oops" in the pane) | - | 0 |
+| 2026-12-22 17:40 Dubai | ep005 Slump (61 s) / ep004 Curing (58 s) | | 2 / 8 | | | 0 |
+| 2026-12-22 17:40 Dubai | ep001 / ep002 / ep003 | | 1,217 / 49 / 1,132 | | | 0 |
+
+Read 12-22: the diagnosis holds. The 30 s short (ep006) reached 647 views in ~21 h and is still growing; the two 58-61 s story reels got 2 and 8. Short format confirmed (3 of 4 short reels got reach, 0 of 2 long ones). Subscribers still 0 on all six: conversion is the next problem. ep007 (Slab casting, 28 s) keeps the format and CTA unchanged; the only change is the topic (a house-owner topic, Rahim's slab), so compare views and subs per 1k views against ep006.
