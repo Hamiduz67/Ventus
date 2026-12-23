@@ -29,3 +29,8 @@ Read 12-21 (diagnosis): ep001 and ep003 each got a ~1.1k test batch within hours
 | 2026-12-22 17:40 Dubai | ep001 / ep002 / ep003 | | 1,217 / 49 / 1,132 | | | 0 |
 
 Read 12-22: the diagnosis holds. The 30 s short (ep006) reached 647 views in ~21 h and is still growing; the two 58-61 s story reels got 2 and 8. Short format confirmed (3 of 4 short reels got reach, 0 of 2 long ones). Subscribers still 0 on all six: conversion is the next problem. ep007 (Slab casting, 28 s) keeps the format and CTA unchanged; the only change is the topic (a house-owner topic, Rahim's slab), so compare views and subs per 1k views against ep006.
+| 2026-12-23 09:15 Dubai | ep007 Slab (29 s) | ~13 h | 591 | not read (Studio analytics pages still "Oops") | - | 0 |
+| 2026-12-23 09:15 Dubai | ep006 Pillar (30 s) | ~1.7 d | 953 | | | 0 |
+| 2026-12-23 09:15 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,217 | | | 0 |
+
+Read 12-23: second 28-30 s short in a row got reach (ep007 591 in 13 h, ep006 953 in 1.7 d). Short format stays. Subs still 0 everywhere. Next change (one at a time): none to format; ep008 tests the topic only.
