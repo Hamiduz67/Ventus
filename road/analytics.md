@@ -34,3 +34,8 @@ Read 12-22: the diagnosis holds. The 30 s short (ep006) reached 647 views in ~21
 | 2026-12-23 09:15 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,217 | | | 0 |
 
 Read 12-23: second 28-30 s short in a row got reach (ep007 591 in 13 h, ep006 953 in 1.7 d). Short format stays. Subs still 0 everywhere. Next change (one at a time): none to format; ep008 tests the topic only.
+| 2026-12-24 08:55 Dubai | ep008 Retaining wall (30 s) | ~12 h | 254 | not read (retention pages not opened) | - | 0 (not read) |
+| 2026-12-24 08:55 Dubai | ep007 Slab (29 s) / ep006 Pillar (30 s) | ~1.5 d / ~2.5 d | 991 / 960 | | | 0 |
+| 2026-12-24 08:55 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,217 | | | 0 |
+
+Read 12-24: 3 short reels in a row (ep006-008) are in the ~250-1000 range, so reach per short is stable at roughly 1k within 1-2 days. Channel comments still 0 on all videos; subs not confirmed above 0. Format unchanged; ep009 (Storm drain) tests the topic only.
