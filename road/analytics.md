@@ -39,3 +39,8 @@ Read 12-23: second 28-30 s short in a row got reach (ep007 591 in 13 h, ep006 95
 | 2026-12-24 08:55 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,217 | | | 0 |
 
 Read 12-24: 3 short reels in a row (ep006-008) are in the ~250-1000 range, so reach per short is stable at roughly 1k within 1-2 days. Channel comments still 0 on all videos; subs not confirmed above 0. Format unchanged; ep009 (Storm drain) tests the topic only.
+| 2026-12-25 09:00 Dubai | ep009 Storm drain (30 s) | ~14 h | 393 | not read (analytics pages return "Oops") | - | 0 (not read) |
+| 2026-12-25 09:00 Dubai | ep008 Retaining wall / ep007 Slab / ep006 Pillar | ~1.5 d / 2.5 d / 3.5 d | 437 / 1,003 / 973 | | | 0 |
+| 2026-12-25 09:00 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
+
+Read 12-25: shorts (ep006-009) stay at roughly 400-1000 views each; no growth in reach per reel and Studio retention/subscriber pages still "Oops", so stayed-to-watch and subs are unread. Format unchanged (30 s short). ep010 (Kerb stone) changes the topic only.
