@@ -44,3 +44,8 @@ Read 12-24: 3 short reels in a row (ep006-008) are in the ~250-1000 range, so re
 | 2026-12-25 09:00 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
 
 Read 12-25: shorts (ep006-009) stay at roughly 400-1000 views each; no growth in reach per reel and Studio retention/subscriber pages still "Oops", so stayed-to-watch and subs are unread. Format unchanged (30 s short). ep010 (Kerb stone) changes the topic only.
+| 2026-12-26 08:55 Dubai | ep010 Kerb stone (30 s) | ~15 h | 338 | not read (Studio analytics pages "Oops" again) | - | 0 (not read) |
+| 2026-12-26 08:55 Dubai | ep009 Storm drain / ep008 Retaining wall / ep007 Slab / ep006 Pillar | ~2 d / 3 d / 4 d / 5 d | 1,171 / 534 / 1,008 / 978 | | | 0 |
+| 2026-12-26 08:55 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
+
+Read 12-26: 30 s shorts stay at ~350-1,200 views in 1-2 days (ep009 best at 1,171); no format change needed. Retention and subscriber pages still "Oops", so stayed-to-watch and subs unread (0 comments on every video). ep011 (Road marking, 32 s) keeps format; changes only the topic (night/headlight visual with a car and glowing beads).
