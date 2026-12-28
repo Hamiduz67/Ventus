@@ -49,3 +49,8 @@ Read 12-25: shorts (ep006-009) stay at roughly 400-1000 views each; no growth in
 | 2026-12-26 08:55 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
 
 Read 12-26: 30 s shorts stay at ~350-1,200 views in 1-2 days (ep009 best at 1,171); no format change needed. Retention and subscriber pages still "Oops", so stayed-to-watch and subs unread (0 comments on every video). ep011 (Road marking, 32 s) keeps format; changes only the topic (night/headlight visual with a car and glowing beads).
+| 2026-12-28 09:00 Dubai | ep011 Road marking (33 s) | ~1 d (posted Sun 09:22) | 401 | not read (Studio analytics pages return "Oops" in the pane) | - | 0 (not read) |
+| 2026-12-28 09:00 Dubai | ep010 Kerb stone / ep009 Storm drain / ep008 Retaining wall / ep007 Slab / ep006 Pillar | ~3 d / 4 d / 5 d / 6 d / 7 d | 614 / 1,176 / 534 / 1,010 / 987 | | | 0 |
+| 2026-12-28 09:00 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
+
+Read 12-28: reach per 30 s short is stable at ~400-1,200 views, no growth, 0 comments on every video, so the follow/comment ask is not converting. Stayed-to-watch and subs still unread (Studio analytics pages not opened). Format unchanged; ep012 (Flyover girder) changes only the topic.
