@@ -59,3 +59,4 @@ Read 12-28: reach per 30 s short is stable at ~400-1,200 views, no growth, 0 com
 | 2026-12-29 08:55 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
 
 Read 12-29: ep012 at 196 in ~14 h is the slowest start so far (ep009 393, ep010 338 at the same age), still inside the ~200-1,200 band. 0 comments on all 12 videos. Stayed-to-watch and subs not read (list view only). Format unchanged; ep013 (Pile foundation) changes only the topic.
+Note 12-29: Buffer createPost refused ep013 for both 12-29 and 12-30 with "maximum number of posts YouTube allows in a day (0)": quota shows 0, not a per-day clash. ep013 is ready (raw URL 200) but unscheduled.
