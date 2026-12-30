@@ -60,3 +60,8 @@ Read 12-28: reach per 30 s short is stable at ~400-1,200 views, no growth, 0 com
 
 Read 12-29: ep012 at 196 in ~14 h is the slowest start so far (ep009 393, ep010 338 at the same age), still inside the ~200-1,200 band. 0 comments on all 12 videos. Stayed-to-watch and subs not read (list view only). Format unchanged; ep013 (Pile foundation) changes only the topic.
 Note 12-29: Buffer createPost refused ep013 for both 12-29 and 12-30 with "maximum number of posts YouTube allows in a day (0)": quota shows 0, not a per-day clash. ep013 is ready (raw URL 200) but unscheduled.
+| 2026-12-30 09:05 Dubai | ep013 Pile foundation (31 s) | ~13 h (Studio upload 12-29 19:30) | 83 | not read (list view only) | - | 0 (not read) |
+| 2026-12-30 09:05 Dubai | ep012 Flyover / ep011 Road marking / ep010 Kerb / ep009 Storm drain / ep008 Wall / ep007 Slab / ep006 Pillar | | 232 / 469 / 615 / 1,176 / 534 / 1,010 / 993 | | | 0 |
+| 2026-12-30 09:05 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
+
+Read 12-30: ep013 at 83 views in ~13 h is the weakest start of the short series (ep012 196 at 14 h); ep012 only 232 after 2 d. Reach per short is falling (last three: 469, 232, 83). 0 comments on all 13 videos. Hypothesis: topics are getting generic and the hook is weak; stayed-to-watch still unread. One change for ep014 (Waterproofing): hook in the first 2 s is a failure/result image (leaking ceiling) with a direct question. Format/length unchanged.
