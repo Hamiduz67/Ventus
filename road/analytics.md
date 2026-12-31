@@ -65,3 +65,9 @@ Note 12-29: Buffer createPost refused ep013 for both 12-29 and 12-30 with "maxim
 | 2026-12-30 09:05 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
 
 Read 12-30: ep013 at 83 views in ~13 h is the weakest start of the short series (ep012 196 at 14 h); ep012 only 232 after 2 d. Reach per short is falling (last three: 469, 232, 83). 0 comments on all 13 videos. Hypothesis: topics are getting generic and the hook is weak; stayed-to-watch still unread. One change for ep014 (Waterproofing): hook in the first 2 s is a failure/result image (leaking ceiling) with a direct question. Format/length unchanged.
+| 2026-12-31 08:55 Dubai | ep014 Waterproofing (27 s) | ~12 h | 69 | 14.1% / 85.9% | 0.1 h watch | 0 |
+| 2026-12-31 08:55 Dubai | ep013 Pile foundation (31 s) | ~1.6 d | 84-85 | 18.2% / 81.8% | 0.1 h watch | 0 |
+| 2026-12-31 08:55 Dubai | ep012 / ep011 / ep010 / ep009 / ep008 / ep007 / ep006 | | 240 / 469 / 619 / 1,176 / 534 / 1,010 / 995 | | | 0 |
+| 2026-12-31 08:55 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
+
+Read 12-31 (first retention read since 12-19): the last two shorts keep only 14-18% of viewers vs 66.6% for ep001 (44 s) and 50.1% for ep003, and reach is falling (240, 84, 69). Under the 55% rule the format must change. The 26-31 s fact reels are swiped away at the start, so the hook and shape are the problem, not the topic. ep015 (Brick bond) changes ONE thing: length back to ~38 s with a single wall built course by course (closest to ep001, the only reel that held viewers) and an open "what if" question as hook. CTA/captions/voice unchanged. Compare stayed % and avg view duration against ep013/ep014 tomorrow.
