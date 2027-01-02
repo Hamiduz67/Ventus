@@ -71,3 +71,8 @@ Read 12-30: ep013 at 83 views in ~13 h is the weakest start of the short series 
 | 2026-12-31 08:55 Dubai | ep005 / ep004 / ep003 / ep002 / ep001 | | 2 / 8 / 1,132 / 49 / 1,219 | | | 0 |
 
 Read 12-31 (first retention read since 12-19): the last two shorts keep only 14-18% of viewers vs 66.6% for ep001 (44 s) and 50.1% for ep003, and reach is falling (240, 84, 69). Under the 55% rule the format must change. The 26-31 s fact reels are swiped away at the start, so the hook and shape are the problem, not the topic. ep015 (Brick bond) changes ONE thing: length back to ~38 s with a single wall built course by course (closest to ep001, the only reel that held viewers) and an open "what if" question as hook. CTA/captions/voice unchanged. Compare stayed % and avg view duration against ep013/ep014 tomorrow.
+| 2027-01-02 08:58 Dubai | ep015 Brick bond (38 s) | ~1.5 d | 1,262 | 58.4% / 41.6% | 6.0 h watch | 0 |
+| 2027-01-02 08:58 Dubai | ep014 / ep013 / ep012 / ep011 / ep010 | | 114 / 86 / 241 / 472 / 620 | | | 0 |
+| 2027-01-02 08:58 Dubai | ep009 / ep008 / ep007 / ep006 / ep003 / ep001 | | 1,177 / 535 / 1,010 / ~995 / 1,132 / 1,219 | | | 0 |
+
+Read 01-02: the length change worked. ep015 (38 s, one wall built course by course, question hook) got 1,262 views and 58.4% stayed (vs 14.1% and 18.2% for the two before it), 6.0 h watch, 98% Shorts feed, India 59%, Pakistan 18%, Nepal 8%. Above the 55% bar for the first time since ep001. Subscribers still 0 and 0 comments: conversion remains the open problem. No reel was made on Fri 01-01 (Blender session was not available); today's run was also late because Blender was not started at 08:40. ep016 (Plaster ke cracks, 34.7 s) keeps the format unchanged and changes only the topic.
